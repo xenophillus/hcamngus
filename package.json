@@ -1,13 +1,18 @@
 {
   "name": "healthcare-crew",
-  "version": "0.17.0",
+  "version": "0.18.0",
   "private": true,
   "type": "module",
   "description": "Cooperative Among Us-style healthcare careers review game for Medical Investigations classes.",
   "scripts": {
     "assets": "node scripts/fetch-assets.mjs",
-    "dev": "npm run assets && vite",
-    "build": "npm run assets && vite build",
+    "content": "node scripts/build-bank.mjs",
+    "content:snapshot": "node scripts/snapshot-explorer.mjs && node scripts/build-bank.mjs",
+    "content:verify-live": "node scripts/verify-live.mjs",
+    "answer-key": "node scripts/answer-key.mjs",
+    "test": "node scripts/build-bank.mjs && node scripts/test-missions.mjs",
+    "dev": "npm run assets && npm run content && vite",
+    "build": "npm run assets && npm run content && node scripts/test-missions.mjs && vite build",
     "preview": "vite preview"
   },
   "dependencies": {

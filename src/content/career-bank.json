@@ -1,0 +1,3759 @@
+{
+ "source": "https://healthcare-career-explorer.vercel.app",
+ "snapshotFetchedAt": "2026-12-14T21:24:18.392Z",
+ "pathways": [
+  "Therapeutic Services",
+  "Diagnostic Services",
+  "Health Informatics",
+  "Support Services",
+  "Biotechnology Research and Development"
+ ],
+ "eduLevels": {
+  "1": "Training program, certificate or on-the-job training (no college degree)",
+  "2": "Associate degree",
+  "3": "Bachelor's degree",
+  "4": "Master's degree",
+  "5": "Doctoral or professional doctorate (for example PharmD, MD/DO, DDS, Au.D.)"
+ },
+ "careers": {
+  "acupuncturist": {
+   "title": "Acupuncturist",
+   "pathway": "Therapeutic Services",
+   "pathways": [
+    "Therapeutic Services"
+   ],
+   "tier": 3,
+   "twin": null,
+   "url": "https://healthcare-career-explorer.vercel.app/#career-map/acupuncturist",
+   "pay": {
+    "amount": 76040,
+    "display": "$76,040 per year · 2025 U.S. median",
+    "scope": "Acupuncturists"
+   },
+   "growth": null,
+   "edu": null,
+   "duties": []
+  },
+  "admittingclerk": {
+   "title": "Admitting Clerk",
+   "pathway": "Health Informatics",
+   "pathways": [
+    "Health Informatics"
+   ],
+   "tier": 1,
+   "twin": null,
+   "url": "https://healthcare-career-explorer.vercel.app/#career-map/admittingclerk",
+   "pay": {
+    "amount": 45920,
+    "display": "$45,920 annual median",
+    "scope": "Interviewers, Except Eligibility and Loan; includes admitting and other interviewing work."
+   },
+   "growth": null,
+   "edu": {
+    "level": 1,
+    "quote": "High school plus workplace training in registration, computer systems, and clerical procedures."
+   },
+   "duties": []
+  },
+  "advancedcardiacsonographeracs": {
+   "title": "Advanced Cardiac Sonographer (ACS)",
+   "pathway": "Diagnostic Services",
+   "pathways": [
+    "Diagnostic Services"
+   ],
+   "tier": 3,
+   "twin": null,
+   "url": "https://healthcare-career-explorer.vercel.app/#career-map/advancedcardiacsonographeracs",
+   "pay": {
+    "amount": 96590,
+    "display": "$96,590 per year · U.S. median · 2025",
+    "scope": "Broader occupational group: Diagnostic medical sonographers."
+   },
+   "growth": null,
+   "edu": null,
+   "duties": []
+  },
+  "anesthesiologistassistant": {
+   "title": "Anesthesiologist Assistant",
+   "pathway": "Therapeutic Services",
+   "pathways": [
+    "Therapeutic Services"
+   ],
+   "tier": 3,
+   "twin": null,
+   "url": "https://healthcare-career-explorer.vercel.app/#career-map/anesthesiologistassistant",
+   "pay": null,
+   "growth": null,
+   "edu": null,
+   "duties": []
+  },
+  "appliedresearcher": {
+   "title": "Applied Researcher",
+   "pathway": "Health Informatics",
+   "pathways": [
+    "Health Informatics"
+   ],
+   "tier": 3,
+   "twin": null,
+   "url": "https://healthcare-career-explorer.vercel.app/#career-map/appliedresearcher",
+   "pay": {
+    "amount": 120230,
+    "display": "$120,230 annual median",
+    "scope": "Data Scientists across industries; a comparison for quantitative applied research."
+   },
+   "growth": null,
+   "edu": null,
+   "duties": []
+  },
+  "artmusicdancetherapists": {
+   "title": "Art/Music/Dance Therapist(s)",
+   "pathway": "Therapeutic Services",
+   "pathways": [
+    "Therapeutic Services"
+   ],
+   "tier": 3,
+   "twin": null,
+   "url": "https://healthcare-career-explorer.vercel.app/#career-map/artmusicdancetherapists",
+   "pay": null,
+   "growth": null,
+   "edu": null,
+   "duties": []
+  },
+  "athletictrainer": {
+   "title": "Athletic Trainer",
+   "pathway": "Therapeutic Services",
+   "pathways": [
+    "Therapeutic Services"
+   ],
+   "tier": 1,
+   "twin": null,
+   "url": "https://healthcare-career-explorer.vercel.app/#career-map/athletictrainer",
+   "pay": {
+    "amount": 62520,
+    "display": "$62,520 per year · 2025 U.S. median",
+    "scope": "Athletic trainers"
+   },
+   "growth": {
+    "pct": 13,
+    "period": "2025–2035",
+    "quote": "Employment for this occupational group is projected to grow 13% from 2025 to 2035."
+   },
+   "edu": {
+    "level": 4,
+    "quote": "Bachelor's degree followed by a professional master's in athletic training; integrated bachelor's/master's routes are also available."
+   },
+   "duties": [
+    {
+     "label": "Return to activity",
+     "text": "Evaluate recovery and functional readiness, guide reconditioning, and coordinate a safe return to sports, work, or other physical activities",
+     "quote": "Evaluate recovery and functional readiness, guide reconditioning, and coordinate a safe return to sports, work, or other physical activities."
+    }
+   ]
+  },
+  "audiologist": {
+   "title": "Audiologist",
+   "pathway": null,
+   "pathways": [
+    "Therapeutic Services",
+    "Diagnostic Services"
+   ],
+   "tier": 1,
+   "twin": null,
+   "url": "https://healthcare-career-explorer.vercel.app/#career-map/audiologist",
+   "pay": {
+    "amount": 95780,
+    "display": "$95,780 per year · 2025 U.S. median",
+    "scope": "Audiologists"
+   },
+   "growth": null,
+   "edu": {
+    "level": 5,
+    "quote": "Bachelor's degree followed by a Doctor of Audiology (Au.D.)."
+   },
+   "duties": []
+  },
+  "behavioraldisordercounselor": {
+   "title": "Behavioral Disorder Counselor",
+   "pathway": "Support Services",
+   "pathways": [
+    "Support Services"
+   ],
+   "tier": 2,
+   "twin": "counselor",
+   "url": "https://healthcare-career-explorer.vercel.app/#career-map/behavioraldisordercounselor",
+   "pay": {
+    "amount": 59350,
+    "display": "$59,350 a year",
+    "scope": "Substance abuse, behavioral disorder, and mental health counselors combined."
+   },
+   "growth": {
+    "pct": 18,
+    "period": "2025–2035",
+    "quote": "Employment in this group is projected to grow 18% from 2025 to 2035."
+   },
+   "edu": {
+    "level": 3,
+    "quote": "A bachelor’s degree is a common route. Counseling requirements also depend on the role and state; supervised experience helps build professional skills."
+   },
+   "duties": []
+  },
+  "biochemist": {
+   "title": "Biochemist",
+   "pathway": "Biotechnology Research and Development",
+   "pathways": [
+    "Biotechnology Research and Development"
+   ],
+   "tier": 1,
+   "twin": "biochem",
+   "url": "https://healthcare-career-explorer.vercel.app/#career-map/biochemist",
+   "pay": {
+    "amount": 127410,
+    "display": "$127,410 per year · U.S. median · 2025",
+    "scope": "Broader occupational group: Biochemists and Biophysicists."
+   },
+   "growth": null,
+   "edu": null,
+   "duties": [
+    {
+     "label": "Investigate molecules and reactions",
+     "text": "Study the structure, composition or activity of substances involved in a biological process",
+     "quote": "Study the structure, composition or activity of substances involved in a biological process."
+    }
+   ]
+  },
+  "bioinformaticsassociate": {
+   "title": "Bioinformatics Associate",
+   "pathway": "Biotechnology Research and Development",
+   "pathways": [
+    "Biotechnology Research and Development"
+   ],
+   "tier": 3,
+   "twin": null,
+   "url": "https://healthcare-career-explorer.vercel.app/#career-map/bioinformaticsassociate",
+   "pay": {
+    "amount": 98920,
+    "display": "$98,920 per year · U.S. median · 2025",
+    "scope": "Broader occupational group: Biological Scientists, All Other."
+   },
+   "growth": null,
+   "edu": null,
+   "duties": []
+  },
+  "bioinformaticsscientist": {
+   "title": "Bioinformatics Scientist",
+   "pathway": "Biotechnology Research and Development",
+   "pathways": [
+    "Biotechnology Research and Development"
+   ],
+   "tier": 1,
+   "twin": "biosci",
+   "url": "https://healthcare-career-explorer.vercel.app/#career-map/bioinformaticsscientist",
+   "pay": {
+    "amount": 98920,
+    "display": "$98,920 per year · U.S. median · 2025",
+    "scope": "Broader occupational group: Biological Scientists, All Other."
+   },
+   "growth": null,
+   "edu": null,
+   "duties": [
+    {
+     "label": "Develop and test tools",
+     "text": "Write or adapt software, evaluate its output and check changes before relying on an updated method",
+     "quote": "Write or adapt software, evaluate its output and check changes before relying on an updated method."
+    }
+   ]
+  },
+  "bioinformaticsspecialist": {
+   "title": "Bioinformatics Specialist",
+   "pathway": "Biotechnology Research and Development",
+   "pathways": [
+    "Biotechnology Research and Development"
+   ],
+   "tier": 3,
+   "twin": null,
+   "url": "https://healthcare-career-explorer.vercel.app/#career-map/bioinformaticsspecialist",
+   "pay": {
+    "amount": 98920,
+    "display": "$98,920 per year · U.S. median · 2025",
+    "scope": "Broader occupational group: Biological Scientists, All Other."
+   },
+   "growth": null,
+   "edu": null,
+   "duties": []
+  },
+  "biomedicalchemist": {
+   "title": "Biomedical Chemist",
+   "pathway": "Biotechnology Research and Development",
+   "pathways": [
+    "Biotechnology Research and Development"
+   ],
+   "tier": 1,
+   "twin": "chem",
+   "url": "https://healthcare-career-explorer.vercel.app/#career-map/biomedicalchemist",
+   "pay": {
+    "amount": 91240,
+    "display": "$91,240 per year · U.S. median · 2025",
+    "scope": "Broader occupational group: Chemists."
+   },
+   "growth": null,
+   "edu": {
+    "level": 3,
+    "quote": "A bachelor's degree in chemistry or a related field is typical entry preparation; some research roles call for graduate study."
+   },
+   "duties": []
+  },
+  "biomedicalclinicalengineer": {
+   "title": "Biomedical/Clinical Engineer",
+   "pathway": null,
+   "pathways": [
+    "Support Services",
+    "Biotechnology Research and Development"
+   ],
+   "tier": 3,
+   "twin": null,
+   "url": "https://healthcare-career-explorer.vercel.app/#career-map/biomedicalclinicalengineer",
+   "pay": {
+    "amount": 109370,
+    "display": "$109,370 a year",
+    "scope": "Bioengineers and biomedical engineers."
+   },
+   "growth": null,
+   "edu": null,
+   "duties": []
+  },
+  "biomedicalclinicaltechnician": {
+   "title": "Biomedical/Clinical Technician",
+   "pathway": null,
+   "pathways": [
+    "Support Services",
+    "Biotechnology Research and Development"
+   ],
+   "tier": 3,
+   "twin": null,
+   "url": "https://healthcare-career-explorer.vercel.app/#career-map/biomedicalclinicaltechnician",
+   "pay": {
+    "amount": 61660,
+    "display": "$61,660 a year",
+    "scope": "Medical equipment repairers, including biomedical equipment service."
+   },
+   "growth": null,
+   "edu": null,
+   "duties": []
+  },
+  "biostatistician": {
+   "title": "Biostatistician",
+   "pathway": "Biotechnology Research and Development",
+   "pathways": [
+    "Biotechnology Research and Development"
+   ],
+   "tier": 1,
+   "twin": null,
+   "url": "https://healthcare-career-explorer.vercel.app/#career-map/biostatistician",
+   "pay": {
+    "amount": 105650,
+    "display": "$105,650 per year · U.S. median · 2025",
+    "scope": "Broader occupational group: Statisticians."
+   },
+   "growth": null,
+   "edu": {
+    "level": 4,
+    "quote": "A master's degree in statistics or a related field is typical; some entry positions accept a bachelor's degree."
+   },
+   "duties": [
+    {
+     "label": "Design studies",
+     "text": "Work with investigators to select measurements, comparisons and sample-size assumptions that address the research question",
+     "quote": "Work with investigators to select measurements, comparisons and sample-size assumptions that address the research question."
+    }
+   ]
+  },
+  "biotechnicianassistant": {
+   "title": "Biotechnician Assistant",
+   "pathway": "Biotechnology Research and Development",
+   "pathways": [
+    "Biotechnology Research and Development"
+   ],
+   "tier": 2,
+   "twin": "biotech",
+   "url": "https://healthcare-career-explorer.vercel.app/#career-map/biotechnicianassistant",
+   "pay": {
+    "amount": 57510,
+    "display": "$57,510 per year · U.S. median · 2025",
+    "scope": "Broader occupational group: Biological Technicians."
+   },
+   "growth": null,
+   "edu": null,
+   "duties": []
+  },
+  "bloodbanktechnician": {
+   "title": "Blood Bank Technician",
+   "pathway": "Diagnostic Services",
+   "pathways": [
+    "Diagnostic Services"
+   ],
+   "tier": 3,
+   "twin": null,
+   "url": "https://healthcare-career-explorer.vercel.app/#career-map/bloodbanktechnician",
+   "pay": null,
+   "growth": null,
+   "edu": null,
+   "duties": []
+  },
+  "cancerregistrar": {
+   "title": "Cancer Registrar",
+   "pathway": "Health Informatics",
+   "pathways": [
+    "Health Informatics"
+   ],
+   "tier": 1,
+   "twin": "registrar",
+   "url": "https://healthcare-career-explorer.vercel.app/#career-map/cancerregistrar",
+   "pay": {
+    "amount": 68020,
+    "display": "$68,020 annual median",
+    "scope": "Health Information Technologists and Medical Registrars combined group."
+   },
+   "growth": {
+    "pct": 16,
+    "period": "2025–2035",
+    "quote": "Employment for the combined group is projected to grow 16% from 2025 to 2035, with about 3,000 openings per year, on average."
+   },
+   "edu": null,
+   "duties": [
+    {
+     "label": "Quality review",
+     "text": "Check completeness and consistency, resolve discrepancies, and combine information from different sources appropriately",
+     "quote": "Check completeness and consistency, resolve discrepancies, and combine information from different sources appropriately."
+    }
+   ]
+  },
+  "cardiovasculartechnologist": {
+   "title": "Cardiovascular Technologist",
+   "pathway": "Diagnostic Services",
+   "pathways": [
+    "Diagnostic Services"
+   ],
+   "tier": 2,
+   "twin": null,
+   "url": "https://healthcare-career-explorer.vercel.app/#career-map/cardiovasculartechnologist",
+   "pay": {
+    "amount": 74310,
+    "display": "$74,310 per year · U.S. median · 2025",
+    "scope": "Broader occupational group: Cardiovascular technologists and technicians combined."
+   },
+   "growth": null,
+   "edu": null,
+   "duties": []
+  },
+  "cellbiologist": {
+   "title": "Cell Biologist",
+   "pathway": "Biotechnology Research and Development",
+   "pathways": [
+    "Biotechnology Research and Development"
+   ],
+   "tier": 2,
+   "twin": "biochem",
+   "url": "https://healthcare-career-explorer.vercel.app/#career-map/cellbiologist",
+   "pay": {
+    "amount": 127410,
+    "display": "$127,410 per year · U.S. median · 2025",
+    "scope": "Related occupational benchmark: Biochemists and Biophysicists."
+   },
+   "growth": null,
+   "edu": null,
+   "duties": []
+  },
+  "centralservicemanager": {
+   "title": "Central Service Manager",
+   "pathway": "Support Services",
+   "pathways": [
+    "Support Services"
+   ],
+   "tier": 3,
+   "twin": null,
+   "url": "https://healthcare-career-explorer.vercel.app/#career-map/centralservicemanager",
+   "pay": null,
+   "growth": null,
+   "edu": null,
+   "duties": []
+  },
+  "centralserviceorsterileprocessingtechnician": {
+   "title": "Central Service or Sterile Processing Technician",
+   "pathway": "Support Services",
+   "pathways": [
+    "Support Services"
+   ],
+   "tier": 1,
+   "twin": null,
+   "url": "https://healthcare-career-explorer.vercel.app/#career-map/centralserviceorsterileprocessingtechnician",
+   "pay": {
+    "amount": 47700,
+    "display": "$47,700 a year",
+    "scope": "Medical equipment preparers, including sterile processing."
+   },
+   "growth": null,
+   "edu": null,
+   "duties": [
+    {
+     "label": "Inspection and equipment care",
+     "text": "Examine instruments for cleanliness, damage, and proper function",
+     "quote": "Examine instruments for cleanliness, damage, and proper function; remove unsuitable items from service; and arrange repairs when needed."
+    }
+   ]
+  },
+  "certifiedcardiogenictechniciancct": {
+   "title": "Certified Cardiogenic Technician (CCT)",
+   "pathway": "Diagnostic Services",
+   "pathways": [
+    "Diagnostic Services"
+   ],
+   "tier": 3,
+   "twin": null,
+   "url": "https://healthcare-career-explorer.vercel.app/#career-map/certifiedcardiogenictechniciancct",
+   "pay": {
+    "amount": 74310,
+    "display": "$74,310 per year · U.S. median · 2025",
+    "scope": "Broader occupational group: Cardiovascular technologists and technicians combined."
+   },
+   "growth": null,
+   "edu": null,
+   "duties": []
+  },
+  "certifiedcompliancetechnician": {
+   "title": "Certified Compliance Technician",
+   "pathway": "Health Informatics",
+   "pathways": [
+    "Health Informatics"
+   ],
+   "tier": 3,
+   "twin": null,
+   "url": "https://healthcare-career-explorer.vercel.app/#career-map/certifiedcompliancetechnician",
+   "pay": {
+    "amount": 48500,
+    "display": "$48,500 annual median",
+    "scope": "Billing and Posting Clerks across industries; a comparison for billing-focused roles."
+   },
+   "growth": null,
+   "edu": null,
+   "duties": []
+  },
+  "certifiednursingassistant": {
+   "title": "Certified Nursing Assistant",
+   "pathway": "Therapeutic Services",
+   "pathways": [
+    "Therapeutic Services"
+   ],
+   "tier": 1,
+   "twin": null,
+   "url": "https://healthcare-career-explorer.vercel.app/#career-map/certifiednursingassistant",
+   "pay": {
+    "amount": 42260,
+    "display": "$42,260 per year · 2025 U.S. median",
+    "scope": "Nursing assistants across credential levels"
+   },
+   "growth": {
+    "pct": 3,
+    "period": "2025–2035",
+    "quote": "Employment for this occupational group is projected to grow 3% from 2025 to 2035."
+   },
+   "edu": {
+    "level": 1,
+    "quote": "Approved nurse-aide training followed by the competency test."
+   },
+   "duties": []
+  },
+  "certifiedrhythmanalysistechniciancrat": {
+   "title": "Certified Rhythm Analysis Technician (CRAT)",
+   "pathway": "Diagnostic Services",
+   "pathways": [
+    "Diagnostic Services"
+   ],
+   "tier": 3,
+   "twin": null,
+   "url": "https://healthcare-career-explorer.vercel.app/#career-map/certifiedrhythmanalysistechniciancrat",
+   "pay": null,
+   "growth": null,
+   "edu": null,
+   "duties": []
+  },
+  "certifiedrnanesthetistcrna": {
+   "title": "Certified RN Anesthetist (CRNA)",
+   "pathway": "Therapeutic Services",
+   "pathways": [
+    "Therapeutic Services"
+   ],
+   "tier": 3,
+   "twin": null,
+   "url": "https://healthcare-career-explorer.vercel.app/#career-map/certifiedrnanesthetistcrna",
+   "pay": {
+    "amount": 236590,
+    "display": "$236,590 per year · 2025 U.S. median",
+    "scope": "Nurse anesthetists"
+   },
+   "growth": null,
+   "edu": null,
+   "duties": []
+  },
+  "chiropractor": {
+   "title": "Chiropractor",
+   "pathway": "Therapeutic Services",
+   "pathways": [
+    "Therapeutic Services"
+   ],
+   "tier": 1,
+   "twin": null,
+   "url": "https://healthcare-career-explorer.vercel.app/#career-map/chiropractor",
+   "pay": {
+    "amount": 79200,
+    "display": "$79,200 per year · 2025 U.S. median",
+    "scope": "Chiropractors"
+   },
+   "growth": {
+    "pct": 9,
+    "period": "2025–2035",
+    "quote": "Employment for this occupational group is projected to grow 9% from 2025 to 2035."
+   },
+   "edu": {
+    "level": 5,
+    "quote": "Doctor of Chiropractic (D.C.) after undergraduate preparation."
+   },
+   "duties": []
+  },
+  "clinicalaccountmanager": {
+   "title": "Clinical Account Manager",
+   "pathway": "Health Informatics",
+   "pathways": [
+    "Health Informatics"
+   ],
+   "tier": 3,
+   "twin": null,
+   "url": "https://healthcare-career-explorer.vercel.app/#career-map/clinicalaccountmanager",
+   "pay": {
+    "amount": 105770,
+    "display": "$105,770 annual median",
+    "scope": "Medical and Health Services Managers in physician offices."
+   },
+   "growth": null,
+   "edu": null,
+   "duties": []
+  },
+  "clinicalaccounttechnician": {
+   "title": "Clinical Account Technician",
+   "pathway": "Health Informatics",
+   "pathways": [
+    "Health Informatics"
+   ],
+   "tier": 3,
+   "twin": null,
+   "url": "https://healthcare-career-explorer.vercel.app/#career-map/clinicalaccounttechnician",
+   "pay": null,
+   "growth": null,
+   "edu": null,
+   "duties": []
+  },
+  "clinicalcoder": {
+   "title": "Clinical Coder",
+   "pathway": "Health Informatics",
+   "pathways": [
+    "Health Informatics"
+   ],
+   "tier": 2,
+   "twin": "records",
+   "url": "https://healthcare-career-explorer.vercel.app/#career-map/clinicalcoder",
+   "pay": {
+    "amount": 51140,
+    "display": "$51,140 annual median",
+    "scope": "Medical Records Specialists, including coders and other records roles."
+   },
+   "growth": null,
+   "edu": null,
+   "duties": []
+  },
+  "clinicaldatamanagementassociateconsultant": {
+   "title": "Clinical Data Management Associate/Consultant",
+   "pathway": "Biotechnology Research and Development",
+   "pathways": [
+    "Biotechnology Research and Development"
+   ],
+   "tier": 3,
+   "twin": null,
+   "url": "https://healthcare-career-explorer.vercel.app/#career-map/clinicaldatamanagementassociateconsultant",
+   "pay": {
+    "amount": 120230,
+    "display": "$120,230 per year · U.S. median · 2025",
+    "scope": "Broader occupational benchmark: Data Scientists."
+   },
+   "growth": null,
+   "edu": null,
+   "duties": []
+  },
+  "clinicaldatamanagementspecialist": {
+   "title": "Clinical Data Management Specialist",
+   "pathway": "Health Informatics",
+   "pathways": [
+    "Health Informatics"
+   ],
+   "tier": 3,
+   "twin": null,
+   "url": "https://healthcare-career-explorer.vercel.app/#career-map/clinicaldatamanagementspecialist",
+   "pay": {
+    "amount": 120230,
+    "display": "$120,230 annual median",
+    "scope": "Data Scientists across industries; a broader data-analysis comparison."
+   },
+   "growth": null,
+   "edu": null,
+   "duties": []
+  },
+  "clinicaldataminer": {
+   "title": "Clinical Data Miner",
+   "pathway": "Health Informatics",
+   "pathways": [
+    "Health Informatics"
+   ],
+   "tier": 3,
+   "twin": null,
+   "url": "https://healthcare-career-explorer.vercel.app/#career-map/clinicaldataminer",
+   "pay": {
+    "amount": 120230,
+    "display": "$120,230 annual median",
+    "scope": "Data Scientists across industries; a broader data-analysis comparison."
+   },
+   "growth": null,
+   "edu": null,
+   "duties": []
+  },
+  "clinicaldataspecialist": {
+   "title": "Clinical Data Specialist",
+   "pathway": "Health Informatics",
+   "pathways": [
+    "Health Informatics"
+   ],
+   "tier": 3,
+   "twin": null,
+   "url": "https://healthcare-career-explorer.vercel.app/#career-map/clinicaldataspecialist",
+   "pay": {
+    "amount": 120230,
+    "display": "$120,230 annual median",
+    "scope": "Data Scientists across industries; a broader data-analysis comparison."
+   },
+   "growth": null,
+   "edu": null,
+   "duties": []
+  },
+  "clinicallaboratorytechnician": {
+   "title": "Clinical Laboratory Technician",
+   "pathway": "Diagnostic Services",
+   "pathways": [
+    "Diagnostic Services"
+   ],
+   "tier": 3,
+   "twin": null,
+   "url": "https://healthcare-career-explorer.vercel.app/#career-map/clinicallaboratorytechnician",
+   "pay": {
+    "amount": 62930,
+    "display": "$62,930 per year · U.S. median · 2025",
+    "scope": "Broader occupational group: Clinical laboratory technologists and technicians combined."
+   },
+   "growth": null,
+   "edu": null,
+   "duties": []
+  },
+  "clinicalpharmacologist": {
+   "title": "Clinical Pharmacologist",
+   "pathway": "Biotechnology Research and Development",
+   "pathways": [
+    "Biotechnology Research and Development"
+   ],
+   "tier": 3,
+   "twin": null,
+   "url": "https://healthcare-career-explorer.vercel.app/#career-map/clinicalpharmacologist",
+   "pay": {
+    "amount": 103410,
+    "display": "$103,410 per year · U.S. median · 2025",
+    "scope": "Broader occupational group: Medical Scientists, Except Epidemiologists."
+   },
+   "growth": null,
+   "edu": null,
+   "duties": []
+  },
+  "clinicalsimulatortechnician": {
+   "title": "Clinical Simulator Technician",
+   "pathway": "Support Services",
+   "pathways": [
+    "Support Services"
+   ],
+   "tier": 3,
+   "twin": null,
+   "url": "https://healthcare-career-explorer.vercel.app/#career-map/clinicalsimulatortechnician",
+   "pay": null,
+   "growth": null,
+   "edu": null,
+   "duties": []
+  },
+  "clinicaltrialsmonitor": {
+   "title": "Clinical Trials Monitor",
+   "pathway": "Biotechnology Research and Development",
+   "pathways": [
+    "Biotechnology Research and Development"
+   ],
+   "tier": 3,
+   "twin": null,
+   "url": "https://healthcare-career-explorer.vercel.app/#career-map/clinicaltrialsmonitor",
+   "pay": null,
+   "growth": null,
+   "edu": null,
+   "duties": []
+  },
+  "clinicaltrialsresearchassociate": {
+   "title": "Clinical Trials Research Associate",
+   "pathway": "Biotechnology Research and Development",
+   "pathways": [
+    "Biotechnology Research and Development"
+   ],
+   "tier": 3,
+   "twin": null,
+   "url": "https://healthcare-career-explorer.vercel.app/#career-map/clinicaltrialsresearchassociate",
+   "pay": null,
+   "growth": null,
+   "edu": null,
+   "duties": []
+  },
+  "clinicaltrialsresearchcoordinator": {
+   "title": "Clinical Trials Research Coordinator",
+   "pathway": "Biotechnology Research and Development",
+   "pathways": [
+    "Biotechnology Research and Development"
+   ],
+   "tier": 3,
+   "twin": null,
+   "url": "https://healthcare-career-explorer.vercel.app/#career-map/clinicaltrialsresearchcoordinator",
+   "pay": null,
+   "growth": null,
+   "edu": null,
+   "duties": []
+  },
+  "communityhealthworker": {
+   "title": "Community Health Worker",
+   "pathway": "Support Services",
+   "pathways": [
+    "Support Services"
+   ],
+   "tier": 1,
+   "twin": null,
+   "url": "https://healthcare-career-explorer.vercel.app/#career-map/communityhealthworker",
+   "pay": {
+    "amount": 51850,
+    "display": "$51,850 a year",
+    "scope": "Community health workers."
+   },
+   "growth": {
+    "pct": 13,
+    "period": "2025–2035",
+    "quote": "Employment is projected to grow 13% from 2025 to 2035, with about 7,000 openings a year, including replacement needs."
+   },
+   "edu": {
+    "level": 1,
+    "quote": "High-school preparation and on-the-job training are common. Some programs add a community-health-worker course and supervised community experience."
+   },
+   "duties": [
+    {
+     "label": "Navigation and follow-up",
+     "text": "Help someone understand a referral, identify transportation or other resources, and check whether the connection actually worked",
+     "quote": "Help someone understand a referral, identify transportation or other resources, and check whether the connection actually worked."
+    }
+   ]
+  },
+  "communityservicesspecialist": {
+   "title": "Community Services Specialist",
+   "pathway": "Health Informatics",
+   "pathways": [
+    "Health Informatics"
+   ],
+   "tier": 3,
+   "twin": null,
+   "url": "https://healthcare-career-explorer.vercel.app/#career-map/communityservicesspecialist",
+   "pay": null,
+   "growth": null,
+   "edu": null,
+   "duties": []
+  },
+  "computertomographycttechnologist": {
+   "title": "Computer Tomography (CT) Technologist",
+   "pathway": "Diagnostic Services",
+   "pathways": [
+    "Diagnostic Services"
+   ],
+   "tier": 2,
+   "twin": "radiography",
+   "url": "https://healthcare-career-explorer.vercel.app/#career-map/computertomographycttechnologist",
+   "pay": {
+    "amount": 80110,
+    "display": "$80,110 per year · U.S. median · 2025",
+    "scope": "Broader occupational group: Radiologic technologists and technicians."
+   },
+   "growth": {
+    "pct": 5,
+    "period": "2025–2035",
+    "quote": "Projected employment growth for that group is 5% from 2025 to 2035."
+   },
+   "edu": null,
+   "duties": []
+  },
+  "cytogenetictechnologist": {
+   "title": "Cytogenetic Technologist",
+   "pathway": "Diagnostic Services",
+   "pathways": [
+    "Diagnostic Services"
+   ],
+   "tier": 3,
+   "twin": null,
+   "url": "https://healthcare-career-explorer.vercel.app/#career-map/cytogenetictechnologist",
+   "pay": {
+    "amount": 62930,
+    "display": "$62,930 per year · U.S. median · 2025",
+    "scope": "Broader occupational group: clinical laboratory technologists and technicians."
+   },
+   "growth": null,
+   "edu": null,
+   "duties": []
+  },
+  "cytotechnologist": {
+   "title": "Cytotechnologist",
+   "pathway": "Diagnostic Services",
+   "pathways": [
+    "Diagnostic Services"
+   ],
+   "tier": 3,
+   "twin": null,
+   "url": "https://healthcare-career-explorer.vercel.app/#career-map/cytotechnologist",
+   "pay": {
+    "amount": 62930,
+    "display": "$62,930 per year · U.S. median · 2025",
+    "scope": "Broader occupational group: clinical laboratory technologists and technicians."
+   },
+   "growth": null,
+   "edu": null,
+   "duties": []
+  },
+  "dataqualitymanager": {
+   "title": "Data Quality Manager",
+   "pathway": "Health Informatics",
+   "pathways": [
+    "Health Informatics"
+   ],
+   "tier": 3,
+   "twin": null,
+   "url": "https://healthcare-career-explorer.vercel.app/#career-map/dataqualitymanager",
+   "pay": {
+    "amount": 68020,
+    "display": "$68,020 annual median",
+    "scope": "Health Information Technologists and Medical Registrars; related health-data work."
+   },
+   "growth": null,
+   "edu": null,
+   "duties": []
+  },
+  "decisionsupportanalyst": {
+   "title": "Decision Support Analyst",
+   "pathway": "Health Informatics",
+   "pathways": [
+    "Health Informatics"
+   ],
+   "tier": 3,
+   "twin": null,
+   "url": "https://healthcare-career-explorer.vercel.app/#career-map/decisionsupportanalyst",
+   "pay": {
+    "amount": 120230,
+    "display": "$120,230 annual median",
+    "scope": "Data Scientists across industries; a broader data-analysis comparison."
+   },
+   "growth": null,
+   "edu": null,
+   "duties": []
+  },
+  "dentalassistant": {
+   "title": "Dental Assistant",
+   "pathway": "Therapeutic Services",
+   "pathways": [
+    "Therapeutic Services"
+   ],
+   "tier": 1,
+   "twin": null,
+   "url": "https://healthcare-career-explorer.vercel.app/#career-map/dentalassistant",
+   "pay": {
+    "amount": 48070,
+    "display": "$48,070 per year · 2025 U.S. median",
+    "scope": "Dental assistants"
+   },
+   "growth": {
+    "pct": 7,
+    "period": "2025–2035",
+    "quote": "Employment for this occupational group is projected to grow 7% from 2025 to 2035."
+   },
+   "edu": {
+    "level": 1,
+    "quote": "Dental-assisting education or supervised workplace training where state rules permit."
+   },
+   "duties": [
+    {
+     "label": "Chairside support",
+     "text": "Prepare instruments and materials, pass instruments during treatment, and use suction to help keep the working area clear",
+     "quote": "Prepare instruments and materials, pass instruments during treatment, and use suction to help keep the working area clear."
+    }
+   ]
+  },
+  "dentalhygienist": {
+   "title": "Dental Hygienist",
+   "pathway": "Therapeutic Services",
+   "pathways": [
+    "Therapeutic Services"
+   ],
+   "tier": 1,
+   "twin": null,
+   "url": "https://healthcare-career-explorer.vercel.app/#career-map/dentalhygienist",
+   "pay": {
+    "amount": 98100,
+    "display": "$98,100 per year · 2025 U.S. median",
+    "scope": "Dental hygienists"
+   },
+   "growth": {
+    "pct": 8,
+    "period": "2025–2035",
+    "quote": "Employment for this occupational group is projected to grow 8% from 2025 to 2035."
+   },
+   "edu": {
+    "level": 2,
+    "quote": "Associate-level professional preparation is a common entry route; bachelor's programs are also available."
+   },
+   "duties": []
+  },
+  "dentallabtechnician": {
+   "title": "Dental Lab Technician",
+   "pathway": "Therapeutic Services",
+   "pathways": [
+    "Therapeutic Services"
+   ],
+   "tier": 3,
+   "twin": null,
+   "url": "https://healthcare-career-explorer.vercel.app/#career-map/dentallabtechnician",
+   "pay": {
+    "amount": 49610,
+    "display": "$49,610 per year · 2025 U.S. median",
+    "scope": "Dental laboratory technicians"
+   },
+   "growth": null,
+   "edu": null,
+   "duties": []
+  },
+  "dentist": {
+   "title": "Dentist",
+   "pathway": "Therapeutic Services",
+   "pathways": [
+    "Therapeutic Services"
+   ],
+   "tier": 1,
+   "twin": null,
+   "url": "https://healthcare-career-explorer.vercel.app/#career-map/dentist",
+   "pay": {
+    "amount": 176110,
+    "display": "$176,110 per year · 2025 U.S. median",
+    "scope": "Dentists overall, including general dentists and several specialties"
+   },
+   "growth": {
+    "pct": 6,
+    "period": "2025–2035",
+    "quote": "Employment for this occupational group is projected to grow 6% from 2025 to 2035."
+   },
+   "edu": {
+    "level": 5,
+    "quote": "Undergraduate preparation followed by a DDS or DMD professional degree."
+   },
+   "duties": []
+  },
+  "diagnosticmedicalsonographer": {
+   "title": "Diagnostic Medical Sonographer",
+   "pathway": "Diagnostic Services",
+   "pathways": [
+    "Diagnostic Services"
+   ],
+   "tier": 1,
+   "twin": "sono",
+   "url": "https://healthcare-career-explorer.vercel.app/#career-map/diagnosticmedicalsonographer",
+   "pay": {
+    "amount": 96590,
+    "display": "$96,590 per year · U.S. median · 2025",
+    "scope": "Occupation: diagnostic medical sonographers."
+   },
+   "growth": null,
+   "edu": null,
+   "duties": [
+    {
+     "label": "Ultrasound examination and image acquisition",
+     "text": "Select appropriate equipment and scanning techniques, operate the transducer and imaging system, and obtain images of the required anatomy",
+     "quote": "Select appropriate equipment and scanning techniques, operate the transducer and imaging system, and obtain images of the required anatomy."
+    }
+   ]
+  },
+  "dialysistechnician": {
+   "title": "Dialysis Technician",
+   "pathway": "Therapeutic Services",
+   "pathways": [
+    "Therapeutic Services"
+   ],
+   "tier": 3,
+   "twin": null,
+   "url": "https://healthcare-career-explorer.vercel.app/#career-map/dialysistechnician",
+   "pay": null,
+   "growth": null,
+   "edu": null,
+   "duties": []
+  },
+  "dietaryaide": {
+   "title": "Dietary Aide",
+   "pathway": "Support Services",
+   "pathways": [
+    "Support Services"
+   ],
+   "tier": 3,
+   "twin": null,
+   "url": "https://healthcare-career-explorer.vercel.app/#career-map/dietaryaide",
+   "pay": null,
+   "growth": null,
+   "edu": null,
+   "duties": []
+  },
+  "dietarymanager": {
+   "title": "Dietary Manager",
+   "pathway": "Support Services",
+   "pathways": [
+    "Support Services"
+   ],
+   "tier": 1,
+   "twin": null,
+   "url": "https://healthcare-career-explorer.vercel.app/#career-map/dietarymanager",
+   "pay": {
+    "amount": 69390,
+    "display": "$69,390 a year",
+    "scope": "Broader food-service-manager benchmark across industries."
+   },
+   "growth": {
+    "pct": 6,
+    "period": "2025–2035",
+    "quote": "Employment is projected to grow 6% from 2025 to 2035, with about 38,800 openings a year."
+   },
+   "edu": null,
+   "duties": []
+  },
+  "dietetictechnician": {
+   "title": "Dietetic Technician",
+   "pathway": "Therapeutic Services",
+   "pathways": [
+    "Therapeutic Services"
+   ],
+   "tier": 3,
+   "twin": null,
+   "url": "https://healthcare-career-explorer.vercel.app/#career-map/dietetictechnician",
+   "pay": {
+    "amount": 37640,
+    "display": "$37,640 per year · 2025 U.S. median",
+    "scope": "Dietetic technicians across credential levels"
+   },
+   "growth": null,
+   "edu": null,
+   "duties": []
+  },
+  "dietitiannutritionist": {
+   "title": "Dietitian/Nutritionist",
+   "pathway": null,
+   "pathways": [
+    "Therapeutic Services"
+   ],
+   "tier": 3,
+   "twin": null,
+   "url": "https://healthcare-career-explorer.vercel.app/#career-map/dietitiannutritionist",
+   "pay": {
+    "amount": 76400,
+    "display": "$76,400 per year · 2025 U.S. median",
+    "scope": "Combined dietitian-and-nutritionist occupational group."
+   },
+   "growth": null,
+   "edu": null,
+   "duties": []
+  },
+  "dosimetrist": {
+   "title": "Dosimetrist",
+   "pathway": "Therapeutic Services",
+   "pathways": [
+    "Therapeutic Services"
+   ],
+   "tier": 2,
+   "twin": null,
+   "url": "https://healthcare-career-explorer.vercel.app/#career-map/dosimetrist",
+   "pay": {
+    "amount": 147470,
+    "display": "$147,470 per year · 2025 U.S. median",
+    "scope": "Medical dosimetrists"
+   },
+   "growth": {
+    "pct": 5,
+    "period": "2025–2035",
+    "quote": "Employment for this occupational group is projected to grow 5% from 2025 to 2035."
+   },
+   "edu": null,
+   "duties": [
+    {
+     "label": "Design dose delivery",
+     "text": "Use planning software and calculations to compare ways of delivering the prescribed radiation while limiting exposure to other tissues",
+     "quote": "Use planning software and calculations to compare ways of delivering the prescribed radiation while limiting exposure to other tissues."
+    }
+   ]
+  },
+  "electrocardiographicecgorekgtechnician": {
+   "title": "Electrocardiographic (ECG or EKG) Technician",
+   "pathway": "Diagnostic Services",
+   "pathways": [
+    "Diagnostic Services"
+   ],
+   "tier": 3,
+   "twin": null,
+   "url": "https://healthcare-career-explorer.vercel.app/#career-map/electrocardiographicecgorekgtechnician",
+   "pay": {
+    "amount": 74310,
+    "display": "$74,310 per year · U.S. median · 2025",
+    "scope": "Broader occupational group: cardiovascular technologists and technicians."
+   },
+   "growth": null,
+   "edu": null,
+   "duties": []
+  },
+  "emergencymedicaltechnician": {
+   "title": "Emergency Medical Technician",
+   "pathway": "Therapeutic Services",
+   "pathways": [
+    "Therapeutic Services"
+   ],
+   "tier": 1,
+   "twin": "ems",
+   "url": "https://healthcare-career-explorer.vercel.app/#career-map/emergencymedicaltechnician",
+   "pay": {
+    "amount": 44470,
+    "display": "$44,470 per year · 2025 U.S. median",
+    "scope": "EMTs"
+   },
+   "growth": {
+    "pct": 6,
+    "period": "2025–2035",
+    "quote": "Employment for this occupational group is projected to grow 6% from 2025 to 2035."
+   },
+   "edu": {
+    "level": 1,
+    "quote": "State-approved EMT education, examination and skills requirements."
+   },
+   "duties": [
+    {
+     "label": "Stabilization and transport",
+     "text": "Help position, move, and secure patients safely",
+     "quote": "Help position, move, and secure patients safely; monitor their condition during transport; and reassess as needed."
+    }
+   ]
+  },
+  "environmentalservices": {
+   "title": "Environmental Services",
+   "pathway": "Support Services",
+   "pathways": [
+    "Support Services"
+   ],
+   "tier": 3,
+   "twin": null,
+   "url": "https://healthcare-career-explorer.vercel.app/#career-map/environmentalservices",
+   "pay": null,
+   "growth": null,
+   "edu": null,
+   "duties": []
+  },
+  "epidemiologist": {
+   "title": "Epidemiologist",
+   "pathway": "Health Informatics",
+   "pathways": [
+    "Health Informatics"
+   ],
+   "tier": 1,
+   "twin": null,
+   "url": "https://healthcare-career-explorer.vercel.app/#career-map/epidemiologist",
+   "pay": {
+    "amount": 87220,
+    "display": "$87,220 annual median",
+    "scope": "Epidemiologists across experience levels."
+   },
+   "growth": {
+    "pct": 19,
+    "period": "2025–2035",
+    "quote": "Employment is projected to grow 19% from 2025 to 2035, with about 800 openings per year on average, including replacement openings."
+   },
+   "edu": {
+    "level": 4,
+    "quote": "A master’s degree is typical; some research or leadership roles involve doctoral or medical study."
+   },
+   "duties": []
+  },
+  "ethicist": {
+   "title": "Ethicist",
+   "pathway": "Health Informatics",
+   "pathways": [
+    "Health Informatics"
+   ],
+   "tier": 3,
+   "twin": null,
+   "url": "https://healthcare-career-explorer.vercel.app/#career-map/ethicist",
+   "pay": null,
+   "growth": null,
+   "edu": null,
+   "duties": []
+  },
+  "exercisephysiologist": {
+   "title": "Exercise Physiologist",
+   "pathway": "Diagnostic Services",
+   "pathways": [
+    "Diagnostic Services"
+   ],
+   "tier": 1,
+   "twin": null,
+   "url": "https://healthcare-career-explorer.vercel.app/#career-map/exercisephysiologist",
+   "pay": {
+    "amount": 59460,
+    "display": "$59,460 per year · U.S. median · 2025",
+    "scope": "Occupation: exercise physiologists."
+   },
+   "growth": {
+    "pct": 13,
+    "period": "2025–2035",
+    "quote": "Employment is projected to grow 13% from 2025 to 2035, with about 1,400 openings per year on average."
+   },
+   "edu": {
+    "level": 3,
+    "quote": "Typical entry education is at least a bachelor's degree in exercise physiology, exercise science, kinesiology, or a related field."
+   },
+   "duties": []
+  },
+  "facilitiesmanager": {
+   "title": "Facilities Manager",
+   "pathway": "Support Services",
+   "pathways": [
+    "Support Services"
+   ],
+   "tier": 1,
+   "twin": null,
+   "url": "https://healthcare-career-explorer.vercel.app/#career-map/facilitiesmanager",
+   "pay": {
+    "amount": 98190,
+    "display": "$98,190 a year",
+    "scope": "Facilities managers in healthcare and social assistance."
+   },
+   "growth": {
+    "pct": 5,
+    "period": "2025–2035",
+    "quote": "Employment for facilities managers is projected to grow 5% from 2025 to 2035."
+   },
+   "edu": {
+    "level": 3,
+    "quote": "A bachelor’s degree plus related experience is typical. Building maintenance, business operations, and project work can lead toward facilities leadership."
+   },
+   "duties": []
+  },
+  "geneticcounselorhistotechnician": {
+   "title": "Genetic Counselor Histotechnician",
+   "pathway": "Diagnostic Services",
+   "pathways": [
+    "Diagnostic Services"
+   ],
+   "tier": 3,
+   "twin": null,
+   "url": "https://healthcare-career-explorer.vercel.app/#career-map/geneticcounselorhistotechnician",
+   "pay": {
+    "amount": 100040,
+    "display": "$100,040 per year · U.S. median · 2025",
+    "scope": "Career component: genetic counselors."
+   },
+   "growth": null,
+   "edu": null,
+   "duties": []
+  },
+  "geneticist": {
+   "title": "Geneticist",
+   "pathway": "Biotechnology Research and Development",
+   "pathways": [
+    "Biotechnology Research and Development"
+   ],
+   "tier": 1,
+   "twin": "biosci",
+   "url": "https://healthcare-career-explorer.vercel.app/#career-map/geneticist",
+   "pay": {
+    "amount": 98920,
+    "display": "$98,920 per year · U.S. median · 2025",
+    "scope": "Broader occupational group: Biological Scientists, All Other."
+   },
+   "growth": null,
+   "edu": null,
+   "duties": []
+  },
+  "healtheducator": {
+   "title": "Health Educator",
+   "pathway": "Health Informatics",
+   "pathways": [
+    "Health Informatics"
+   ],
+   "tier": 1,
+   "twin": null,
+   "url": "https://healthcare-career-explorer.vercel.app/#career-map/healtheducator",
+   "pay": {
+    "amount": 64070,
+    "display": "$64,070 annual median",
+    "scope": "Health Education Specialists across settings and experience levels."
+   },
+   "growth": null,
+   "edu": {
+    "level": 3,
+    "quote": "A bachelor’s degree is typical; some roles seek graduate education or additional experience."
+   },
+   "duties": [
+    {
+     "label": "Program design and delivery",
+     "text": "Create materials, classes, campaigns, or staff training suited to the audience",
+     "quote": "Create materials, classes, campaigns, or staff training suited to the audience."
+    }
+   ]
+  },
+  "healthinformationadministrator": {
+   "title": "Health Information Administrator",
+   "pathway": "Health Informatics",
+   "pathways": [
+    "Health Informatics"
+   ],
+   "tier": 1,
+   "twin": "hsm",
+   "url": "https://healthcare-career-explorer.vercel.app/#career-map/healthinformationadministrator",
+   "pay": {
+    "amount": 123860,
+    "display": "$123,860 annual median",
+    "scope": "Medical and Health Services Managers; includes health information management."
+   },
+   "growth": {
+    "pct": 24,
+    "period": "2025–2035",
+    "quote": "Employment in the category is projected to grow 24% from 2025 to 2035."
+   },
+   "edu": {
+    "level": 3,
+    "quote": "A baccalaureate health information management program is one established RHIA route."
+   },
+   "duties": []
+  },
+  "healthinformationservices": {
+   "title": "Health Information Services",
+   "pathway": "Health Informatics",
+   "pathways": [
+    "Health Informatics"
+   ],
+   "tier": 3,
+   "twin": null,
+   "url": "https://healthcare-career-explorer.vercel.app/#career-map/healthinformationservices",
+   "pay": {
+    "amount": 51140,
+    "display": "$51,140 annual median",
+    "scope": "Medical Records Specialists."
+   },
+   "growth": null,
+   "edu": null,
+   "duties": []
+  },
+  "healthinformationtechnician": {
+   "title": "Health Information Technician",
+   "pathway": "Health Informatics",
+   "pathways": [
+    "Health Informatics"
+   ],
+   "tier": 2,
+   "twin": "records",
+   "url": "https://healthcare-career-explorer.vercel.app/#career-map/healthinformationtechnician",
+   "pay": {
+    "amount": 51140,
+    "display": "$51,140 annual median",
+    "scope": "Medical Records Specialists, including technician and coding roles."
+   },
+   "growth": {
+    "pct": 8,
+    "period": "2025–2035",
+    "quote": "Employment in this occupational group is projected to grow 8% from 2025 to 2035, with about 14,000 openings per year, on average, including both growth and replacement needs."
+   },
+   "edu": null,
+   "duties": []
+  },
+  "healthcareadministrator": {
+   "title": "Healthcare Administrator",
+   "pathway": null,
+   "pathways": [
+    "Health Informatics",
+    "Support Services"
+   ],
+   "tier": 3,
+   "twin": null,
+   "url": "https://healthcare-career-explorer.vercel.app/#career-map/healthcareadministrator",
+   "pay": {
+    "amount": 123860,
+    "display": "$123,860 annual median",
+    "scope": "Medical and Health Services Managers across functions and experience levels."
+   },
+   "growth": null,
+   "edu": null,
+   "duties": []
+  },
+  "healthcareeconomist": {
+   "title": "Healthcare Economist",
+   "pathway": "Support Services",
+   "pathways": [
+    "Support Services"
+   ],
+   "tier": 2,
+   "twin": null,
+   "url": "https://healthcare-career-explorer.vercel.app/#career-map/healthcareeconomist",
+   "pay": {
+    "amount": 124720,
+    "display": "$124,720 a year",
+    "scope": "Broader economist benchmark across specialties."
+   },
+   "growth": null,
+   "edu": {
+    "level": 4,
+    "quote": "A master’s degree is typical for economists; some government roles accept relevant bachelor’s preparation, while research and academic roles may require a PhD."
+   },
+   "duties": []
+  },
+  "healthcarefinanceprofessional": {
+   "title": "Healthcare Finance Professional",
+   "pathway": "Health Informatics",
+   "pathways": [
+    "Health Informatics"
+   ],
+   "tier": 3,
+   "twin": null,
+   "url": "https://healthcare-career-explorer.vercel.app/#career-map/healthcarefinanceprofessional",
+   "pay": null,
+   "growth": null,
+   "edu": null,
+   "duties": []
+  },
+  "histotechnologist": {
+   "title": "Histotechnologist",
+   "pathway": "Diagnostic Services",
+   "pathways": [
+    "Diagnostic Services"
+   ],
+   "tier": 3,
+   "twin": null,
+   "url": "https://healthcare-career-explorer.vercel.app/#career-map/histotechnologist",
+   "pay": {
+    "amount": 62930,
+    "display": "$62,930 per year · U.S. median · 2025",
+    "scope": "Broader occupational group: clinical laboratory technologists and technicians."
+   },
+   "growth": null,
+   "edu": null,
+   "duties": []
+  },
+  "homehealthaide": {
+   "title": "Home Health Aide",
+   "pathway": "Therapeutic Services",
+   "pathways": [
+    "Therapeutic Services"
+   ],
+   "tier": 1,
+   "twin": "aide",
+   "url": "https://healthcare-career-explorer.vercel.app/#career-map/homehealthaide",
+   "pay": {
+    "amount": 35800,
+    "display": "$35,800 per year · 2025 U.S. median",
+    "scope": "Combined home-health and personal-care aide workforce."
+   },
+   "growth": {
+    "pct": 18,
+    "period": "2025–2035",
+    "quote": "Employment for this occupational group is projected to grow 18% from 2025 to 2035."
+   },
+   "edu": {
+    "level": 1,
+    "quote": "Employer or approved program training; high-school completion is typical."
+   },
+   "duties": [
+    {
+     "label": "Assist with daily care",
+     "text": "Help with bathing, dressing, grooming, eating, and safe movement according to the assigned plan",
+     "quote": "Help with bathing, dressing, grooming, eating, and safe movement according to the assigned plan."
+    }
+   ]
+  },
+  "industrialhygienist": {
+   "title": "Industrial Hygienist",
+   "pathway": "Support Services",
+   "pathways": [
+    "Support Services"
+   ],
+   "tier": 1,
+   "twin": null,
+   "url": "https://healthcare-career-explorer.vercel.app/#career-map/industrialhygienist",
+   "pay": {
+    "amount": 90150,
+    "display": "$90,150 a year",
+    "scope": "Broader occupational-health-and-safety-specialist benchmark."
+   },
+   "growth": {
+    "pct": 18,
+    "period": "2025–2035",
+    "quote": "Employment for the broader group is projected to grow 18% from 2025 to 2035."
+   },
+   "edu": {
+    "level": 3,
+    "quote": "A bachelor’s degree in science, engineering, occupational health, or a related field provides a common foundation. Graduate study can deepen industrial-hygiene expertise."
+   },
+   "duties": []
+  },
+  "informationprivacyofficer": {
+   "title": "Information Privacy Officer",
+   "pathway": "Health Informatics",
+   "pathways": [
+    "Health Informatics"
+   ],
+   "tier": 3,
+   "twin": null,
+   "url": "https://healthcare-career-explorer.vercel.app/#career-map/informationprivacyofficer",
+   "pay": {
+    "amount": 72580,
+    "display": "$72,580 annual median",
+    "scope": "Compliance Officers in healthcare and social assistance; related compliance-work comparison."
+   },
+   "growth": null,
+   "edu": null,
+   "duties": []
+  },
+  "informationsecurityofficer": {
+   "title": "Information Security Officer",
+   "pathway": "Health Informatics",
+   "pathways": [
+    "Health Informatics"
+   ],
+   "tier": 2,
+   "twin": null,
+   "url": "https://healthcare-career-explorer.vercel.app/#career-map/informationsecurityofficer",
+   "pay": {
+    "amount": 129180,
+    "display": "$129,180 annual median",
+    "scope": "Information Security Analysts across industries."
+   },
+   "growth": null,
+   "edu": null,
+   "duties": []
+  },
+  "interpreter": {
+   "title": "Interpreter",
+   "pathway": "Support Services",
+   "pathways": [
+    "Support Services"
+   ],
+   "tier": 1,
+   "twin": null,
+   "url": "https://healthcare-career-explorer.vercel.app/#career-map/interpreter",
+   "pay": {
+    "amount": 60170,
+    "display": "$60,170 a year",
+    "scope": "Interpreters and translators across industries."
+   },
+   "growth": {
+    "pct": 2,
+    "period": "2025–2035",
+    "quote": "Employment for the group is projected to grow 2% from 2025 to 2035, with about 6,000 openings a year."
+   },
+   "edu": null,
+   "duties": []
+  },
+  "kinesiotherapistkinesiologist": {
+   "title": "Kinesiotherapist/Kinesiologist",
+   "pathway": "Therapeutic Services",
+   "pathways": [
+    "Therapeutic Services"
+   ],
+   "tier": 3,
+   "twin": null,
+   "url": "https://healthcare-career-explorer.vercel.app/#career-map/kinesiotherapistkinesiologist",
+   "pay": {
+    "amount": 59460,
+    "display": "$59,460 per year · 2025 U.S. median",
+    "scope": "Broader Exercise Physiologists occupation; includes kinesiotherapy in its occupational discussion."
+   },
+   "growth": null,
+   "edu": null,
+   "duties": []
+  },
+  "laboratoryassistantgenetics": {
+   "title": "Laboratory Assistant-Genetics",
+   "pathway": "Biotechnology Research and Development",
+   "pathways": [
+    "Biotechnology Research and Development"
+   ],
+   "tier": 3,
+   "twin": null,
+   "url": "https://healthcare-career-explorer.vercel.app/#career-map/laboratoryassistantgenetics",
+   "pay": null,
+   "growth": null,
+   "edu": null,
+   "duties": []
+  },
+  "laboratorytechnician": {
+   "title": "Laboratory Technician",
+   "pathway": "Biotechnology Research and Development",
+   "pathways": [
+    "Biotechnology Research and Development"
+   ],
+   "tier": 3,
+   "twin": null,
+   "url": "https://healthcare-career-explorer.vercel.app/#career-map/laboratorytechnician",
+   "pay": {
+    "amount": 57510,
+    "display": "$57,510 per year · U.S. median · 2025",
+    "scope": "Broader occupational group: Biological Technicians."
+   },
+   "growth": null,
+   "edu": null,
+   "duties": []
+  },
+  "licensedpracticalnurse": {
+   "title": "Licensed Practical Nurse",
+   "pathway": "Therapeutic Services",
+   "pathways": [
+    "Therapeutic Services"
+   ],
+   "tier": 1,
+   "twin": null,
+   "url": "https://healthcare-career-explorer.vercel.app/#career-map/licensedpracticalnurse",
+   "pay": {
+    "amount": 64400,
+    "display": "$64,400 per year · 2025 U.S. median",
+    "scope": "Licensed practical and licensed vocational nurses combined"
+   },
+   "growth": {
+    "pct": 3,
+    "period": "2025–2035",
+    "quote": "Employment for this occupational group is projected to grow 3% from 2025 to 2035."
+   },
+   "edu": null,
+   "duties": [
+    {
+     "label": "Observation and reporting",
+     "text": "Measure vital signs, listen to concerns, document findings, and communicate changes to the supervising clinician",
+     "quote": "Measure vital signs, listen to concerns, document findings, and communicate changes to the supervising clinician."
+    }
+   ]
+  },
+  "magneticresonancemrtechnologist": {
+   "title": "Magnetic Resonance (MR) Technologist",
+   "pathway": "Diagnostic Services",
+   "pathways": [
+    "Diagnostic Services"
+   ],
+   "tier": 1,
+   "twin": null,
+   "url": "https://healthcare-career-explorer.vercel.app/#career-map/magneticresonancemrtechnologist",
+   "pay": {
+    "amount": 95480,
+    "display": "$95,480 per year · U.S. median · 2025",
+    "scope": "Occupation: magnetic resonance imaging technologists."
+   },
+   "growth": null,
+   "edu": {
+    "level": 2,
+    "quote": "Primary MRI preparation combines an associate degree or higher with an approved MRI program."
+   },
+   "duties": [
+    {
+     "label": "Image acquisition",
+     "text": "Run the examination’s imaging sequences and adjust technical choices within approved protocols",
+     "quote": "Run the examination’s imaging sequences and adjust technical choices within approved protocols."
+    }
+   ]
+  },
+  "maintenanceengineer": {
+   "title": "Maintenance Engineer",
+   "pathway": "Support Services",
+   "pathways": [
+    "Support Services"
+   ],
+   "tier": 2,
+   "twin": null,
+   "url": "https://healthcare-career-explorer.vercel.app/#career-map/maintenanceengineer",
+   "pay": {
+    "amount": 49590,
+    "display": "$49,590 a year",
+    "scope": "Broader general-maintenance-and-repair benchmark."
+   },
+   "growth": {
+    "pct": 4,
+    "period": "2025–2035",
+    "quote": "Employment is projected to grow 4% from 2025 to 2035."
+   },
+   "edu": null,
+   "duties": []
+  },
+  "mammographer": {
+   "title": "Mammographer",
+   "pathway": "Diagnostic Services",
+   "pathways": [
+    "Diagnostic Services"
+   ],
+   "tier": 2,
+   "twin": "radiography",
+   "url": "https://healthcare-career-explorer.vercel.app/#career-map/mammographer",
+   "pay": {
+    "amount": 80110,
+    "display": "$80,110 per year · U.S. median · 2025",
+    "scope": "Broader occupational group: radiologic technologists and technicians."
+   },
+   "growth": null,
+   "edu": null,
+   "duties": []
+  },
+  "managedcarecontractanalyst": {
+   "title": "Managed Care Contract Analyst",
+   "pathway": "Health Informatics",
+   "pathways": [
+    "Health Informatics"
+   ],
+   "tier": 3,
+   "twin": null,
+   "url": "https://healthcare-career-explorer.vercel.app/#career-map/managedcarecontractanalyst",
+   "pay": null,
+   "growth": null,
+   "edu": null,
+   "duties": []
+  },
+  "massagetherapist": {
+   "title": "Massage Therapist",
+   "pathway": "Therapeutic Services",
+   "pathways": [
+    "Therapeutic Services"
+   ],
+   "tier": 1,
+   "twin": null,
+   "url": "https://healthcare-career-explorer.vercel.app/#career-map/massagetherapist",
+   "pay": {
+    "amount": 58450,
+    "display": "$58,450 per year · 2025 U.S. median",
+    "scope": "Massage therapists"
+   },
+   "growth": {
+    "pct": 15,
+    "period": "2025–2035",
+    "quote": "Employment for this occupational group is projected to grow 15% from 2025 to 2035."
+   },
+   "edu": null,
+   "duties": [
+    {
+     "label": "Provide massage",
+     "text": "Apply trained techniques to muscles and other soft tissues, adjusting pressure, positioning, and approach in response to the client",
+     "quote": "Apply trained techniques to muscles and other soft tissues, adjusting pressure, positioning, and approach in response to the client."
+    }
+   ]
+  },
+  "materialsmanager": {
+   "title": "Materials Manager",
+   "pathway": "Support Services",
+   "pathways": [
+    "Support Services"
+   ],
+   "tier": 2,
+   "twin": null,
+   "url": "https://healthcare-career-explorer.vercel.app/#career-map/materialsmanager",
+   "pay": {
+    "amount": 148080,
+    "display": "$148,080 a year",
+    "scope": "Broader purchasing-manager benchmark across industries."
+   },
+   "growth": null,
+   "edu": null,
+   "duties": []
+  },
+  "medicalassistant": {
+   "title": "Medical Assistant",
+   "pathway": null,
+   "pathways": [
+    "Therapeutic Services",
+    "Health Informatics"
+   ],
+   "tier": 3,
+   "twin": null,
+   "url": "https://healthcare-career-explorer.vercel.app/#career-map/medicalassistant",
+   "pay": {
+    "amount": 45690,
+    "display": "$45,690 per year · 2025 U.S. median",
+    "scope": "Medical assistants"
+   },
+   "growth": null,
+   "edu": null,
+   "duties": []
+  },
+  "medicaleditorwriter": {
+   "title": "Medical Editor/Writer",
+   "pathway": "Biotechnology Research and Development",
+   "pathways": [
+    "Biotechnology Research and Development"
+   ],
+   "tier": 2,
+   "twin": null,
+   "url": "https://healthcare-career-explorer.vercel.app/#career-map/medicaleditorwriter",
+   "pay": {
+    "amount": 90390,
+    "display": "$90,390 per year · U.S. median · 2025",
+    "scope": "Broader occupational group: Technical Writers."
+   },
+   "growth": null,
+   "edu": null,
+   "duties": []
+  },
+  "medicalillustrator": {
+   "title": "Medical Illustrator",
+   "pathway": "Health Informatics",
+   "pathways": [
+    "Health Informatics"
+   ],
+   "tier": 2,
+   "twin": null,
+   "url": "https://healthcare-career-explorer.vercel.app/#career-map/medicalillustrator",
+   "pay": {
+    "amount": 55490,
+    "display": "$55,490 annual median",
+    "scope": "Fine Artists, Including Painters, Sculptors, and Illustrators; broader illustration/art group."
+   },
+   "growth": null,
+   "edu": null,
+   "duties": []
+  },
+  "medicalinformationtechnologist": {
+   "title": "Medical Information Technologist",
+   "pathway": "Health Informatics",
+   "pathways": [
+    "Health Informatics"
+   ],
+   "tier": 2,
+   "twin": "registrar",
+   "url": "https://healthcare-career-explorer.vercel.app/#career-map/medicalinformationtechnologist",
+   "pay": {
+    "amount": 68020,
+    "display": "$68,020 annual median",
+    "scope": "Health Information Technologists and Medical Registrars combined group."
+   },
+   "growth": {
+    "pct": 16,
+    "period": "2025–2035",
+    "quote": "Employment is projected to grow 16% from 2025 to 2035, with about 3,000 openings per year, on average."
+   },
+   "edu": null,
+   "duties": [
+    {
+     "label": "Implementation and improvement",
+     "text": "Help evaluate, test, introduce, or improve computerized healthcare systems",
+     "quote": "Help evaluate, test, introduce, or improve computerized healthcare systems."
+    }
+   ]
+  },
+  "medicallaboratoryscientist": {
+   "title": "Medical Laboratory Scientist",
+   "pathway": "Diagnostic Services",
+   "pathways": [
+    "Diagnostic Services"
+   ],
+   "tier": 1,
+   "twin": "lab",
+   "url": "https://healthcare-career-explorer.vercel.app/#career-map/medicallaboratoryscientist",
+   "pay": {
+    "amount": 62930,
+    "display": "$62,930 per year · U.S. median · 2025",
+    "scope": "Broader occupational group: clinical laboratory technologists and technicians."
+   },
+   "growth": null,
+   "edu": {
+    "level": 3,
+    "quote": "Medical laboratory scientists generally complete bachelor's-level professional and supervised clinical preparation."
+   },
+   "duties": []
+  },
+  "medicallaboratorytechnician": {
+   "title": "Medical Laboratory Technician",
+   "pathway": "Diagnostic Services",
+   "pathways": [
+    "Diagnostic Services"
+   ],
+   "tier": 1,
+   "twin": "lab",
+   "url": "https://healthcare-career-explorer.vercel.app/#career-map/medicallaboratorytechnician",
+   "pay": {
+    "amount": 62930,
+    "display": "$62,930 per year · U.S. median · 2025",
+    "scope": "Broader occupational group: clinical laboratory technologists and technicians."
+   },
+   "growth": null,
+   "edu": {
+    "level": 2,
+    "quote": "One MLT route combines an associate degree or 60 semester credits with an accredited MLT program."
+   },
+   "duties": []
+  },
+  "medicallibrarian": {
+   "title": "Medical Librarian",
+   "pathway": "Health Informatics",
+   "pathways": [
+    "Health Informatics"
+   ],
+   "tier": 1,
+   "twin": null,
+   "url": "https://healthcare-career-explorer.vercel.app/#career-map/medicallibrarian",
+   "pay": {
+    "amount": 68270,
+    "display": "$68,270 annual median",
+    "scope": "Librarians and Library Media Specialists across specialties."
+   },
+   "growth": null,
+   "edu": {
+    "level": 4,
+    "quote": "A master’s degree in library or information science is the usual professional preparation."
+   },
+   "duties": [
+    {
+     "label": "Searching and guidance",
+     "text": "Clarify questions, search relevant databases, and help users understand which sources meet their needs",
+     "quote": "Clarify questions, search relevant databases, and help users understand which sources meet their needs."
+    }
+   ]
+  },
+  "medicalrecordstechnician": {
+   "title": "Medical Records Technician",
+   "pathway": "Health Informatics",
+   "pathways": [
+    "Health Informatics"
+   ],
+   "tier": 1,
+   "twin": "records",
+   "url": "https://healthcare-career-explorer.vercel.app/#career-map/medicalrecordstechnician",
+   "pay": {
+    "amount": 51140,
+    "display": "$51,140 annual median",
+    "scope": "Medical Records Specialists, including technician and coding roles."
+   },
+   "growth": {
+    "pct": 8,
+    "period": "2025–2035",
+    "quote": "Employment in this occupational group is projected to grow 8% from 2025 to 2035, with about 14,000 openings per year, on average, including both growth and replacement needs."
+   },
+   "edu": null,
+   "duties": [
+    {
+     "label": "Record quality",
+     "text": "Check that documents are complete, correctly associated with a patient, and entered in the appropriate place",
+     "quote": "Check that documents are complete, correctly associated with a patient, and entered in the appropriate place."
+    }
+   ]
+  },
+  "medicaltranscriptionist": {
+   "title": "Medical Transcriptionist",
+   "pathway": "Health Informatics",
+   "pathways": [
+    "Health Informatics"
+   ],
+   "tier": 1,
+   "twin": null,
+   "url": "https://healthcare-career-explorer.vercel.app/#career-map/medicaltranscriptionist",
+   "pay": {
+    "amount": 40410,
+    "display": "$40,410 annual median",
+    "scope": "Medical Transcriptionists across experience levels."
+   },
+   "growth": null,
+   "edu": null,
+   "duties": [
+    {
+     "label": "Speech-recognition editing",
+     "text": "Compare an automated draft with the recording and correct errors or omissions",
+     "quote": "Compare an automated draft with the recording and correct errors or omissions."
+    }
+   ]
+  },
+  "microbiologist": {
+   "title": "Microbiologist",
+   "pathway": "Biotechnology Research and Development",
+   "pathways": [
+    "Biotechnology Research and Development"
+   ],
+   "tier": 1,
+   "twin": null,
+   "url": "https://healthcare-career-explorer.vercel.app/#career-map/microbiologist",
+   "pay": {
+    "amount": 87990,
+    "display": "$87,990 per year · U.S. median · 2025",
+    "scope": "Occupation: Microbiologists."
+   },
+   "growth": {
+    "pct": 6,
+    "period": "2025–2035",
+    "quote": "The occupation has projected 6% employment growth from 2025 to 2035, averaging about 1,500 openings per year, including replacements."
+   },
+   "edu": {
+    "level": 3,
+    "quote": "A bachelor's degree in microbiology or a related subject is a typical entry route."
+   },
+   "duties": []
+  },
+  "molecularbiologist": {
+   "title": "Molecular Biologist",
+   "pathway": "Biotechnology Research and Development",
+   "pathways": [
+    "Biotechnology Research and Development"
+   ],
+   "tier": 3,
+   "twin": null,
+   "url": "https://healthcare-career-explorer.vercel.app/#career-map/molecularbiologist",
+   "pay": {
+    "amount": 98920,
+    "display": "$98,920 per year · U.S. median · 2025",
+    "scope": "Broader occupational group: Biological Scientists, All Other."
+   },
+   "growth": null,
+   "edu": null,
+   "duties": []
+  },
+  "mortician": {
+   "title": "Mortician",
+   "pathway": "Therapeutic Services",
+   "pathways": [
+    "Therapeutic Services"
+   ],
+   "tier": 2,
+   "twin": null,
+   "url": "https://healthcare-career-explorer.vercel.app/#career-map/mortician",
+   "pay": {
+    "amount": 55010,
+    "display": "$55,010 per year · 2025 U.S. median",
+    "scope": "Morticians, undertakers, and funeral arrangers"
+   },
+   "growth": {
+    "pct": 3,
+    "period": "2025–2035",
+    "quote": "Employment for this occupational group is projected to grow 3% from 2025 to 2035."
+   },
+   "edu": {
+    "level": 2,
+    "quote": "An associate degree in funeral service or mortuary science is a common route."
+   },
+   "duties": []
+  },
+  "neurodiagnostictechnologist": {
+   "title": "Neurodiagnostic Technologist",
+   "pathway": "Diagnostic Services",
+   "pathways": [
+    "Diagnostic Services"
+   ],
+   "tier": 3,
+   "twin": null,
+   "url": "https://healthcare-career-explorer.vercel.app/#career-map/neurodiagnostictechnologist",
+   "pay": {
+    "amount": 50290,
+    "display": "$50,290 per year · U.S. median · 2025",
+    "scope": "Broader occupational group: Health Technologists and Technicians, All Other."
+   },
+   "growth": null,
+   "edu": null,
+   "duties": []
+  },
+  "nuclearmedicinetechnologist": {
+   "title": "Nuclear Medicine Technologist",
+   "pathway": "Diagnostic Services",
+   "pathways": [
+    "Diagnostic Services"
+   ],
+   "tier": 1,
+   "twin": null,
+   "url": "https://healthcare-career-explorer.vercel.app/#career-map/nuclearmedicinetechnologist",
+   "pay": {
+    "amount": 101370,
+    "display": "$101,370 per year · U.S. median · 2025",
+    "scope": "Occupation: nuclear medicine technologists."
+   },
+   "growth": null,
+   "edu": null,
+   "duties": []
+  },
+  "nursepractitioner": {
+   "title": "Nurse Practitioner",
+   "pathway": null,
+   "pathways": [
+    "Therapeutic Services",
+    "Diagnostic Services"
+   ],
+   "tier": 3,
+   "twin": null,
+   "url": "https://healthcare-career-explorer.vercel.app/#career-map/nursepractitioner",
+   "pay": {
+    "amount": 132300,
+    "display": "$132,300 per year · 2025 U.S. median",
+    "scope": "Nurse practitioners"
+   },
+   "growth": null,
+   "edu": null,
+   "duties": []
+  },
+  "nutritionistdietitian": {
+   "title": "Nutritionist/Dietitian",
+   "pathway": null,
+   "pathways": [
+    "Diagnostic Services"
+   ],
+   "tier": 3,
+   "twin": null,
+   "url": "https://healthcare-career-explorer.vercel.app/#career-map/nutritionistdietitian",
+   "pay": {
+    "amount": 76400,
+    "display": "$76,400 per year · U.S. median · 2025",
+    "scope": "Broader occupational group: dietitians and nutritionists."
+   },
+   "growth": null,
+   "edu": null,
+   "duties": []
+  },
+  "occupationaltherapist": {
+   "title": "Occupational Therapist",
+   "pathway": null,
+   "pathways": [
+    "Therapeutic Services",
+    "Diagnostic Services"
+   ],
+   "tier": 3,
+   "twin": null,
+   "url": "https://healthcare-career-explorer.vercel.app/#career-map/occupationaltherapist",
+   "pay": {
+    "amount": 100330,
+    "display": "$100,330 per year · 2025 U.S. median",
+    "scope": "Occupational therapists"
+   },
+   "growth": null,
+   "edu": null,
+   "duties": []
+  },
+  "occupationaltherapistassistant": {
+   "title": "Occupational Therapist Assistant",
+   "pathway": null,
+   "pathways": [
+    "Diagnostic Services"
+   ],
+   "tier": 3,
+   "twin": null,
+   "url": "https://healthcare-career-explorer.vercel.app/#career-map/occupationaltherapistassistant",
+   "pay": {
+    "amount": 72300,
+    "display": "$72,300 per year · U.S. median · 2025",
+    "scope": "Occupation: occupational therapy assistants."
+   },
+   "growth": null,
+   "edu": null,
+   "duties": []
+  },
+  "occupationaltherapyassistant": {
+   "title": "Occupational Therapy Assistant",
+   "pathway": null,
+   "pathways": [
+    "Therapeutic Services"
+   ],
+   "tier": 2,
+   "twin": "ota",
+   "url": "https://healthcare-career-explorer.vercel.app/#career-map/occupationaltherapyassistant",
+   "pay": {
+    "amount": 72300,
+    "display": "$72,300 per year · 2025 U.S. median",
+    "scope": "Occupational therapy assistants"
+   },
+   "growth": {
+    "pct": 21,
+    "period": "2025–2035",
+    "quote": "Employment for this occupational group is projected to grow 21% from 2025 to 2035."
+   },
+   "edu": null,
+   "duties": []
+  },
+  "ophthalmicdispensingoptician": {
+   "title": "Ophthalmic Dispensing Optician",
+   "pathway": "Diagnostic Services",
+   "pathways": [
+    "Diagnostic Services"
+   ],
+   "tier": 2,
+   "twin": null,
+   "url": "https://healthcare-career-explorer.vercel.app/#career-map/ophthalmicdispensingoptician",
+   "pay": {
+    "amount": 47260,
+    "display": "$47,260 per year · U.S. median · 2025",
+    "scope": "Occupation: dispensing opticians."
+   },
+   "growth": null,
+   "edu": null,
+   "duties": [
+    {
+     "label": "Selection and measurement",
+     "text": "Review prescriptions, measure for fit, and discuss suitable frames and lenses",
+     "quote": "Review prescriptions, measure for fit, and discuss suitable frames and lenses."
+    }
+   ]
+  },
+  "ophthalmictechnician": {
+   "title": "Ophthalmic Technician",
+   "pathway": "Therapeutic Services",
+   "pathways": [
+    "Therapeutic Services"
+   ],
+   "tier": 3,
+   "twin": null,
+   "url": "https://healthcare-career-explorer.vercel.app/#career-map/ophthalmictechnician",
+   "pay": {
+    "amount": 45570,
+    "display": "$45,570 per year · 2025 U.S. median",
+    "scope": "Ophthalmic Medical Technicians across credential levels"
+   },
+   "growth": null,
+   "edu": null,
+   "duties": []
+  },
+  "ophthalmictechniciantechnologist": {
+   "title": "Ophthalmic Technician/Technologist",
+   "pathway": "Diagnostic Services",
+   "pathways": [
+    "Diagnostic Services"
+   ],
+   "tier": 3,
+   "twin": null,
+   "url": "https://healthcare-career-explorer.vercel.app/#career-map/ophthalmictechniciantechnologist",
+   "pay": {
+    "amount": 45570,
+    "display": "$45,570 per year · U.S. median · 2025",
+    "scope": "Career component: ophthalmic medical technicians."
+   },
+   "growth": null,
+   "edu": null,
+   "duties": []
+  },
+  "optometrist": {
+   "title": "Optometrist",
+   "pathway": "Diagnostic Services",
+   "pathways": [
+    "Diagnostic Services"
+   ],
+   "tier": 1,
+   "twin": null,
+   "url": "https://healthcare-career-explorer.vercel.app/#career-map/optometrist",
+   "pay": {
+    "amount": 136570,
+    "display": "$136,570 per year · U.S. median · 2025",
+    "scope": "Occupation: optometrists."
+   },
+   "growth": null,
+   "edu": {
+    "level": 5,
+    "quote": "Doctor of Optometry study typically takes four professional years after college preparation."
+   },
+   "duties": [
+    {
+     "label": "Examination",
+     "text": "Take a history, test vision, examine the eyes, and interpret findings",
+     "quote": "Take a history, test vision, examine the eyes, and interpret findings."
+    }
+   ]
+  },
+  "orientationmobilityspecialist": {
+   "title": "Orientation & Mobility Specialist",
+   "pathway": "Therapeutic Services",
+   "pathways": [
+    "Therapeutic Services"
+   ],
+   "tier": 3,
+   "twin": null,
+   "url": "https://healthcare-career-explorer.vercel.app/#career-map/orientationmobilityspecialist",
+   "pay": null,
+   "growth": null,
+   "edu": null,
+   "duties": []
+  },
+  "orthotistprosthetist": {
+   "title": "Orthotist/Prosthetist",
+   "pathway": "Therapeutic Services",
+   "pathways": [
+    "Therapeutic Services"
+   ],
+   "tier": 2,
+   "twin": null,
+   "url": "https://healthcare-career-explorer.vercel.app/#career-map/orthotistprosthetist",
+   "pay": {
+    "amount": 81110,
+    "display": "$81,110 per year · 2025 U.S. median",
+    "scope": "Combined orthotist-and-prosthetist occupation across career stages."
+   },
+   "growth": {
+    "pct": 13,
+    "period": "2025–2035",
+    "quote": "Employment for this occupational group is projected to grow 13% from 2025 to 2035."
+   },
+   "edu": {
+    "level": 4,
+    "quote": "Bachelor's degree, specialized master's education and residency are the usual practitioner pathway."
+   },
+   "duties": [
+    {
+     "label": "Design and fitting",
+     "text": "Select or design components and check how the device fits and functions",
+     "quote": "Select or design components and check how the device fits and functions."
+    }
+   ]
+  },
+  "paramedic": {
+   "title": "Paramedic",
+   "pathway": "Therapeutic Services",
+   "pathways": [
+    "Therapeutic Services"
+   ],
+   "tier": 1,
+   "twin": "ems",
+   "url": "https://healthcare-career-explorer.vercel.app/#career-map/paramedic",
+   "pay": {
+    "amount": 60600,
+    "display": "$60,600 per year · 2025 U.S. median",
+    "scope": "Paramedics"
+   },
+   "growth": {
+    "pct": 6,
+    "period": "2025–2035",
+    "quote": "Employment for this occupational group is projected to grow 6% from 2025 to 2035."
+   },
+   "edu": null,
+   "duties": [
+    {
+     "label": "Providing emergency treatment",
+     "text": "Use basic life support and authorized advanced interventions, such as cardiac monitoring, airway management",
+     "quote": "Use basic life support and authorized advanced interventions, such as cardiac monitoring, airway management, and medication administration. Select treatment according to findings, medical protocols, and orders."
+    }
+   ]
+  },
+  "patientaccountmanager": {
+   "title": "Patient Account Manager",
+   "pathway": "Health Informatics",
+   "pathways": [
+    "Health Informatics"
+   ],
+   "tier": 3,
+   "twin": null,
+   "url": "https://healthcare-career-explorer.vercel.app/#career-map/patientaccountmanager",
+   "pay": null,
+   "growth": null,
+   "edu": null,
+   "duties": []
+  },
+  "patientaccounttechnician": {
+   "title": "Patient Account Technician",
+   "pathway": "Health Informatics",
+   "pathways": [
+    "Health Informatics"
+   ],
+   "tier": 3,
+   "twin": null,
+   "url": "https://healthcare-career-explorer.vercel.app/#career-map/patientaccounttechnician",
+   "pay": null,
+   "growth": null,
+   "edu": null,
+   "duties": []
+  },
+  "patientadvocate": {
+   "title": "Patient Advocate",
+   "pathway": "Health Informatics",
+   "pathways": [
+    "Health Informatics"
+   ],
+   "tier": 3,
+   "twin": null,
+   "url": "https://healthcare-career-explorer.vercel.app/#career-map/patientadvocate",
+   "pay": null,
+   "growth": null,
+   "edu": null,
+   "duties": []
+  },
+  "patientcaretechnicianpct": {
+   "title": "Patient Care Technician (PCT)",
+   "pathway": "Therapeutic Services",
+   "pathways": [
+    "Therapeutic Services"
+   ],
+   "tier": 3,
+   "twin": null,
+   "url": "https://healthcare-career-explorer.vercel.app/#career-map/patientcaretechnicianpct",
+   "pay": null,
+   "growth": null,
+   "edu": null,
+   "duties": []
+  },
+  "patientinformationcoordinator": {
+   "title": "Patient Information Coordinator",
+   "pathway": "Health Informatics",
+   "pathways": [
+    "Health Informatics"
+   ],
+   "tier": 3,
+   "twin": null,
+   "url": "https://healthcare-career-explorer.vercel.app/#career-map/patientinformationcoordinator",
+   "pay": null,
+   "growth": null,
+   "edu": null,
+   "duties": []
+  },
+  "patientnavigator": {
+   "title": "Patient Navigator",
+   "pathway": "Support Services",
+   "pathways": [
+    "Support Services"
+   ],
+   "tier": 3,
+   "twin": null,
+   "url": "https://healthcare-career-explorer.vercel.app/#career-map/patientnavigator",
+   "pay": null,
+   "growth": null,
+   "edu": null,
+   "duties": []
+  },
+  "pedorthist": {
+   "title": "Pedorthist",
+   "pathway": "Therapeutic Services",
+   "pathways": [
+    "Therapeutic Services"
+   ],
+   "tier": 3,
+   "twin": null,
+   "url": "https://healthcare-career-explorer.vercel.app/#career-map/pedorthist",
+   "pay": null,
+   "growth": null,
+   "edu": null,
+   "duties": []
+  },
+  "personalcareaide": {
+   "title": "Personal Care Aide",
+   "pathway": "Therapeutic Services",
+   "pathways": [
+    "Therapeutic Services"
+   ],
+   "tier": 2,
+   "twin": "aide",
+   "url": "https://healthcare-career-explorer.vercel.app/#career-map/personalcareaide",
+   "pay": {
+    "amount": 35800,
+    "display": "$35,800 per year · 2025 U.S. median",
+    "scope": "Combined home-health and personal-care aide workforce."
+   },
+   "growth": {
+    "pct": 18,
+    "period": "2025–2035",
+    "quote": "Employment for this occupational group is projected to grow 18% from 2025 to 2035."
+   },
+   "edu": {
+    "level": 1,
+    "quote": "Supervised on-the-job training or an employer course; high-school completion is typical."
+   },
+   "duties": []
+  },
+  "pharmaceuticalsalesrepresentative": {
+   "title": "Pharmaceutical Sales Representative",
+   "pathway": "Biotechnology Research and Development",
+   "pathways": [
+    "Biotechnology Research and Development"
+   ],
+   "tier": 1,
+   "twin": null,
+   "url": "https://healthcare-career-explorer.vercel.app/#career-map/pharmaceuticalsalesrepresentative",
+   "pay": {
+    "amount": 104920,
+    "display": "$104,920 per year · U.S. median · 2025",
+    "scope": "Broader occupational group: Technical/Scientific Wholesale and Manufacturing Sales Representatives."
+   },
+   "growth": null,
+   "edu": {
+    "level": 3,
+    "quote": "Scientific-and-technical sales representatives typically need at least a bachelor's degree."
+   },
+   "duties": []
+  },
+  "pharmaceuticalscientist": {
+   "title": "Pharmaceutical Scientist",
+   "pathway": "Biotechnology Research and Development",
+   "pathways": [
+    "Biotechnology Research and Development"
+   ],
+   "tier": 3,
+   "twin": null,
+   "url": "https://healthcare-career-explorer.vercel.app/#career-map/pharmaceuticalscientist",
+   "pay": {
+    "amount": 91240,
+    "display": "$91,240 per year · U.S. median · 2025",
+    "scope": "Related occupational benchmark: Chemists."
+   },
+   "growth": null,
+   "edu": null,
+   "duties": []
+  },
+  "pharmaceuticalclinicalprojectmanager": {
+   "title": "Pharmaceutical/Clinical Project Manager",
+   "pathway": "Biotechnology Research and Development",
+   "pathways": [
+    "Biotechnology Research and Development"
+   ],
+   "tier": 3,
+   "twin": null,
+   "url": "https://healthcare-career-explorer.vercel.app/#career-map/pharmaceuticalclinicalprojectmanager",
+   "pay": null,
+   "growth": null,
+   "edu": null,
+   "duties": []
+  },
+  "pharmacist": {
+   "title": "Pharmacist",
+   "pathway": "Therapeutic Services",
+   "pathways": [
+    "Therapeutic Services"
+   ],
+   "tier": 1,
+   "twin": null,
+   "url": "https://healthcare-career-explorer.vercel.app/#career-map/pharmacist",
+   "pay": {
+    "amount": 140910,
+    "display": "$140,910 per year · 2025 U.S. median",
+    "scope": "Pharmacists"
+   },
+   "growth": {
+    "pct": 5,
+    "period": "2025–2035",
+    "quote": "Employment for this occupational group is projected to grow 5% from 2025 to 2035."
+   },
+   "edu": {
+    "level": 5,
+    "quote": "Doctor of Pharmacy (PharmD) after the program's college prerequisites."
+   },
+   "duties": []
+  },
+  "pharmacologist": {
+   "title": "Pharmacologist",
+   "pathway": "Biotechnology Research and Development",
+   "pathways": [
+    "Biotechnology Research and Development"
+   ],
+   "tier": 2,
+   "twin": "medsci",
+   "url": "https://healthcare-career-explorer.vercel.app/#career-map/pharmacologist",
+   "pay": {
+    "amount": 103410,
+    "display": "$103,410 per year · U.S. median · 2025",
+    "scope": "Broader occupational group: Medical Scientists, Except Epidemiologists."
+   },
+   "growth": null,
+   "edu": null,
+   "duties": []
+  },
+  "pharmacytechnician": {
+   "title": "Pharmacy Technician",
+   "pathway": "Therapeutic Services",
+   "pathways": [
+    "Therapeutic Services"
+   ],
+   "tier": 1,
+   "twin": null,
+   "url": "https://healthcare-career-explorer.vercel.app/#career-map/pharmacytechnician",
+   "pay": {
+    "amount": 45750,
+    "display": "$45,750 per year · 2025 U.S. median",
+    "scope": "Pharmacy technicians"
+   },
+   "growth": {
+    "pct": 6,
+    "period": "2025–2035",
+    "quote": "Employment for this occupational group is projected to grow 6% from 2025 to 2035."
+   },
+   "edu": null,
+   "duties": []
+  },
+  "phlebotomist": {
+   "title": "Phlebotomist",
+   "pathway": "Diagnostic Services",
+   "pathways": [
+    "Diagnostic Services"
+   ],
+   "tier": 1,
+   "twin": null,
+   "url": "https://healthcare-career-explorer.vercel.app/#career-map/phlebotomist",
+   "pay": {
+    "amount": 45230,
+    "display": "$45,230 per year · U.S. median · 2025",
+    "scope": "Occupation: phlebotomists."
+   },
+   "growth": {
+    "pct": 7,
+    "period": "2025–2035",
+    "quote": "Projected employment growth is 7% from 2025 to 2035, with about 18,000 openings each year, on average."
+   },
+   "edu": {
+    "level": 1,
+    "quote": "Phlebotomy certificate programs usually take less than a year; some employers train workers after high school."
+   },
+   "duties": [
+    {
+     "label": "Collection",
+     "text": "Obtain the requested blood specimen using techniques learned and assessed during training",
+     "quote": "Obtain the requested blood specimen using techniques learned and assessed during training."
+    }
+   ]
+  },
+  "physicaltherapist": {
+   "title": "Physical Therapist",
+   "pathway": null,
+   "pathways": [
+    "Therapeutic Services",
+    "Diagnostic Services"
+   ],
+   "tier": 3,
+   "twin": null,
+   "url": "https://healthcare-career-explorer.vercel.app/#career-map/physicaltherapist",
+   "pay": {
+    "amount": 102760,
+    "display": "$102,760 per year · 2025 U.S. median",
+    "scope": "Physical therapists"
+   },
+   "growth": null,
+   "edu": null,
+   "duties": []
+  },
+  "physicaltherapyassistant": {
+   "title": "Physical Therapy Assistant",
+   "pathway": null,
+   "pathways": [
+    "Therapeutic Services",
+    "Diagnostic Services"
+   ],
+   "tier": 3,
+   "twin": null,
+   "url": "https://healthcare-career-explorer.vercel.app/#career-map/physicaltherapyassistant",
+   "pay": {
+    "amount": 68380,
+    "display": "$68,380 per year · 2025 U.S. median",
+    "scope": "Physical therapist assistants"
+   },
+   "growth": null,
+   "edu": null,
+   "duties": []
+  },
+  "physicianmddo": {
+   "title": "Physician (MD/DO)",
+   "pathway": "Therapeutic Services",
+   "pathways": [
+    "Therapeutic Services"
+   ],
+   "tier": 1,
+   "twin": "physician",
+   "url": "https://healthcare-career-explorer.vercel.app/#career-map/physicianmddo",
+   "pay": {
+    "amount": 275930,
+    "display": "$275,930 per year · 2025 U.S. median",
+    "scope": "Practicing physicians and surgeons combined"
+   },
+   "growth": {
+    "pct": 4,
+    "period": "2025–2035",
+    "quote": "Employment for this occupational group is projected to grow 4% from 2025 to 2035."
+   },
+   "edu": {
+    "level": 5,
+    "quote": "Undergraduate preparation, medical school and specialty residency."
+   },
+   "duties": []
+  },
+  "physicianassistant": {
+   "title": "Physician Assistant",
+   "pathway": "Therapeutic Services",
+   "pathways": [
+    "Therapeutic Services"
+   ],
+   "tier": 1,
+   "twin": null,
+   "url": "https://healthcare-career-explorer.vercel.app/#career-map/physicianassistant",
+   "pay": {
+    "amount": 135880,
+    "display": "$135,880 per year · 2025 U.S. median",
+    "scope": "Physician assistants"
+   },
+   "growth": {
+    "pct": 21,
+    "period": "2025–2035",
+    "quote": "Employment for this occupational group is projected to grow 21% from 2025 to 2035."
+   },
+   "edu": null,
+   "duties": []
+  },
+  "podiatrist": {
+   "title": "Podiatrist",
+   "pathway": "Therapeutic Services",
+   "pathways": [
+    "Therapeutic Services"
+   ],
+   "tier": 2,
+   "twin": null,
+   "url": "https://healthcare-career-explorer.vercel.app/#career-map/podiatrist",
+   "pay": {
+    "amount": 160300,
+    "display": "$160,300 per year · 2025 U.S. median",
+    "scope": "Podiatrists"
+   },
+   "growth": {
+    "pct": 2,
+    "period": "2025–2035",
+    "quote": "Employment for this occupational group is projected to grow 2% from 2025 to 2035."
+   },
+   "edu": {
+    "level": 5,
+    "quote": "College preparation, Doctor of Podiatric Medicine and residency."
+   },
+   "duties": []
+  },
+  "polysomnographictechnologist": {
+   "title": "Polysomnographic Technologist",
+   "pathway": "Diagnostic Services",
+   "pathways": [
+    "Diagnostic Services"
+   ],
+   "tier": 3,
+   "twin": null,
+   "url": "https://healthcare-career-explorer.vercel.app/#career-map/polysomnographictechnologist",
+   "pay": null,
+   "growth": null,
+   "edu": null,
+   "duties": []
+  },
+  "positronemissiontomographypettechnologist": {
+   "title": "Positron Emission Tomography (PET) Technologist",
+   "pathway": "Diagnostic Services",
+   "pathways": [
+    "Diagnostic Services"
+   ],
+   "tier": 3,
+   "twin": null,
+   "url": "https://healthcare-career-explorer.vercel.app/#career-map/positronemissiontomographypettechnologist",
+   "pay": {
+    "amount": 101370,
+    "display": "$101,370 per year · U.S. median · 2025",
+    "scope": "Broader occupational group: nuclear medicine technologists."
+   },
+   "growth": null,
+   "edu": null,
+   "duties": []
+  },
+  "processdevelopmentassociatescientist": {
+   "title": "Process Development Associate/Scientist",
+   "pathway": "Biotechnology Research and Development",
+   "pathways": [
+    "Biotechnology Research and Development"
+   ],
+   "tier": 3,
+   "twin": null,
+   "url": "https://healthcare-career-explorer.vercel.app/#career-map/processdevelopmentassociatescientist",
+   "pay": null,
+   "growth": null,
+   "edu": null,
+   "duties": []
+  },
+  "processingtechnician": {
+   "title": "Processing Technician",
+   "pathway": "Biotechnology Research and Development",
+   "pathways": [
+    "Biotechnology Research and Development"
+   ],
+   "tier": 3,
+   "twin": null,
+   "url": "https://healthcare-career-explorer.vercel.app/#career-map/processingtechnician",
+   "pay": null,
+   "growth": null,
+   "edu": null,
+   "duties": []
+  },
+  "productsafetyassociatescientist": {
+   "title": "Product Safety Associate/Scientist",
+   "pathway": "Biotechnology Research and Development",
+   "pathways": [
+    "Biotechnology Research and Development"
+   ],
+   "tier": 3,
+   "twin": null,
+   "url": "https://healthcare-career-explorer.vercel.app/#career-map/productsafetyassociatescientist",
+   "pay": null,
+   "growth": null,
+   "edu": null,
+   "duties": []
+  },
+  "projectmanager": {
+   "title": "Project Manager",
+   "pathway": "Health Informatics",
+   "pathways": [
+    "Health Informatics"
+   ],
+   "tier": 2,
+   "twin": null,
+   "url": "https://healthcare-career-explorer.vercel.app/#career-map/projectmanager",
+   "pay": {
+    "amount": 102320,
+    "display": "$102,320 annual median",
+    "scope": "Project Management Specialists across industries."
+   },
+   "growth": null,
+   "edu": null,
+   "duties": []
+  },
+  "psychiatrist": {
+   "title": "Psychiatrist",
+   "pathway": "Therapeutic Services",
+   "pathways": [
+    "Therapeutic Services"
+   ],
+   "tier": 2,
+   "twin": null,
+   "url": "https://healthcare-career-explorer.vercel.app/#career-map/psychiatrist",
+   "pay": {
+    "amount": 281870,
+    "display": "$281,870 per year · 2025 U.S. median",
+    "scope": "Psychiatrists"
+   },
+   "growth": {
+    "pct": 7,
+    "period": "2025–2035",
+    "quote": "Employment for this occupational group is projected to grow 7% from 2025 to 2035."
+   },
+   "edu": null,
+   "duties": []
+  },
+  "psychologist": {
+   "title": "Psychologist",
+   "pathway": "Therapeutic Services",
+   "pathways": [
+    "Therapeutic Services"
+   ],
+   "tier": 1,
+   "twin": null,
+   "url": "https://healthcare-career-explorer.vercel.app/#career-map/psychologist",
+   "pay": {
+    "amount": 99110,
+    "display": "$99,110 per year · 2025 U.S. median",
+    "scope": "Psychologists overall"
+   },
+   "growth": {
+    "pct": 6,
+    "period": "2025–2035",
+    "quote": "Employment for this occupational group is projected to grow 6% from 2025 to 2035."
+   },
+   "edu": {
+    "level": 5,
+    "quote": "Clinical and counseling psychology commonly require a Ph.D. or Psy.D.; other specialties have their own routes."
+   },
+   "duties": [
+    {
+     "label": "Assessment",
+     "text": "use interviews, records, observation, and appropriate tests to understand concerns and functioning",
+     "quote": "use interviews, records, observation, and appropriate tests to understand concerns and functioning."
+    }
+   ]
+  },
+  "qualityassurancetechnician": {
+   "title": "Quality Assurance Technician",
+   "pathway": "Biotechnology Research and Development",
+   "pathways": [
+    "Biotechnology Research and Development"
+   ],
+   "tier": 3,
+   "twin": null,
+   "url": "https://healthcare-career-explorer.vercel.app/#career-map/qualityassurancetechnician",
+   "pay": null,
+   "growth": null,
+   "edu": null,
+   "duties": []
+  },
+  "qualitycontroltechnician": {
+   "title": "Quality Control Technician",
+   "pathway": "Biotechnology Research and Development",
+   "pathways": [
+    "Biotechnology Research and Development"
+   ],
+   "tier": 2,
+   "twin": null,
+   "url": "https://healthcare-career-explorer.vercel.app/#career-map/qualitycontroltechnician",
+   "pay": {
+    "amount": 48570,
+    "display": "$48,570 per year · U.S. median · 2025",
+    "scope": "Broader cross-industry benchmark: Quality Control Inspectors."
+   },
+   "growth": null,
+   "edu": null,
+   "duties": []
+  },
+  "qualitydataanalyst": {
+   "title": "Quality Data Analyst",
+   "pathway": "Health Informatics",
+   "pathways": [
+    "Health Informatics"
+   ],
+   "tier": 3,
+   "twin": null,
+   "url": "https://healthcare-career-explorer.vercel.app/#career-map/qualitydataanalyst",
+   "pay": {
+    "amount": 68020,
+    "display": "$68,020 annual median",
+    "scope": "Health Information Technologists and Medical Registrars; related health-data work."
+   },
+   "growth": null,
+   "edu": null,
+   "duties": []
+  },
+  "qualitymanagementspecialist": {
+   "title": "Quality Management Specialist",
+   "pathway": "Health Informatics",
+   "pathways": [
+    "Health Informatics"
+   ],
+   "tier": 3,
+   "twin": null,
+   "url": "https://healthcare-career-explorer.vercel.app/#career-map/qualitymanagementspecialist",
+   "pay": null,
+   "growth": null,
+   "edu": null,
+   "duties": []
+  },
+  "radiationtherapist": {
+   "title": "Radiation Therapist",
+   "pathway": "Therapeutic Services",
+   "pathways": [
+    "Therapeutic Services"
+   ],
+   "tier": 2,
+   "twin": null,
+   "url": "https://healthcare-career-explorer.vercel.app/#career-map/radiationtherapist",
+   "pay": {
+    "amount": 105310,
+    "display": "$105,310 per year · 2025 U.S. median",
+    "scope": "Radiation therapists"
+   },
+   "growth": {
+    "pct": 3,
+    "period": "2025–2035",
+    "quote": "Employment for this occupational group is projected to grow 3% from 2025 to 2035."
+   },
+   "edu": null,
+   "duties": []
+  },
+  "radiologictechnician": {
+   "title": "Radiologic Technician",
+   "pathway": "Diagnostic Services",
+   "pathways": [
+    "Diagnostic Services"
+   ],
+   "tier": 1,
+   "twin": null,
+   "url": "https://healthcare-career-explorer.vercel.app/#career-map/radiologictechnician",
+   "pay": {
+    "amount": 80110,
+    "display": "$80,110 per year · U.S. median · 2025",
+    "scope": "Broader occupational group: radiologic technologists and technicians."
+   },
+   "growth": {
+    "pct": 5,
+    "period": "2025–2035",
+    "quote": "Projected employment growth for the group is 5% from 2025 to 2035."
+   },
+   "edu": {
+    "level": 2,
+    "quote": "Radiography commonly combines an associate degree or higher with an approved professional program and clinical learning."
+   },
+   "duties": [
+    {
+     "label": "Positioning and exposure",
+     "text": "Align the patient, detector, and X-ray equipment for the requested view and use the examination’s technical settings",
+     "quote": "Align the patient, detector, and X-ray equipment for the requested view and use the examination’s technical settings."
+    }
+   ]
+  },
+  "recreationaltherapist": {
+   "title": "Recreational Therapist",
+   "pathway": "Therapeutic Services",
+   "pathways": [
+    "Therapeutic Services"
+   ],
+   "tier": 2,
+   "twin": null,
+   "url": "https://healthcare-career-explorer.vercel.app/#career-map/recreationaltherapist",
+   "pay": {
+    "amount": 61960,
+    "display": "$61,960 per year · 2025 U.S. median",
+    "scope": "Recreational therapists"
+   },
+   "growth": {
+    "pct": 5,
+    "period": "2025–2035",
+    "quote": "Employment for this occupational group is projected to grow 5% from 2025 to 2035."
+   },
+   "edu": {
+    "level": 3,
+    "quote": "A bachelor's degree in recreational therapy or a related field is typical."
+   },
+   "duties": []
+  },
+  "registeredcardiacelectrophysiologyspecialistrces": {
+   "title": "Registered Cardiac Electrophysiology Specialist (RCES)",
+   "pathway": "Diagnostic Services",
+   "pathways": [
+    "Diagnostic Services"
+   ],
+   "tier": 3,
+   "twin": null,
+   "url": "https://healthcare-career-explorer.vercel.app/#career-map/registeredcardiacelectrophysiologyspecialistrces",
+   "pay": {
+    "amount": 74310,
+    "display": "$74,310 per year · U.S. median · 2025",
+    "scope": "Broader occupational group: cardiovascular technologists and technicians."
+   },
+   "growth": null,
+   "edu": null,
+   "duties": []
+  },
+  "registeredcardiacsonographerrcs": {
+   "title": "Registered Cardiac Sonographer (RCS)",
+   "pathway": "Diagnostic Services",
+   "pathways": [
+    "Diagnostic Services"
+   ],
+   "tier": 3,
+   "twin": null,
+   "url": "https://healthcare-career-explorer.vercel.app/#career-map/registeredcardiacsonographerrcs",
+   "pay": {
+    "amount": 96590,
+    "display": "$96,590 per year · U.S. median · 2025",
+    "scope": "Broader occupational group: diagnostic medical sonographers."
+   },
+   "growth": null,
+   "edu": null,
+   "duties": []
+  },
+  "registeredcardiovascularinvasivespecialistrcis": {
+   "title": "Registered Cardiovascular Invasive Specialist (RCIS)",
+   "pathway": "Diagnostic Services",
+   "pathways": [
+    "Diagnostic Services"
+   ],
+   "tier": 3,
+   "twin": null,
+   "url": "https://healthcare-career-explorer.vercel.app/#career-map/registeredcardiovascularinvasivespecialistrcis",
+   "pay": {
+    "amount": 74310,
+    "display": "$74,310 per year · U.S. median · 2025",
+    "scope": "Broader occupational group: cardiovascular technologists and technicians."
+   },
+   "growth": null,
+   "edu": null,
+   "duties": []
+  },
+  "registeredcongenitalcardiacsonographerrccs": {
+   "title": "Registered Congenital Cardiac Sonographer (RCCS)",
+   "pathway": "Diagnostic Services",
+   "pathways": [
+    "Diagnostic Services"
+   ],
+   "tier": 3,
+   "twin": null,
+   "url": "https://healthcare-career-explorer.vercel.app/#career-map/registeredcongenitalcardiacsonographerrccs",
+   "pay": {
+    "amount": 96590,
+    "display": "$96,590 per year · U.S. median · 2025",
+    "scope": "Broader occupational group: diagnostic medical sonographers."
+   },
+   "growth": null,
+   "edu": null,
+   "duties": []
+  },
+  "registerednurse": {
+   "title": "Registered Nurse",
+   "pathway": "Therapeutic Services",
+   "pathways": [
+    "Therapeutic Services"
+   ],
+   "tier": 1,
+   "twin": null,
+   "url": "https://healthcare-career-explorer.vercel.app/#career-map/registerednurse",
+   "pay": {
+    "amount": 97550,
+    "display": "$97,550 per year · 2025 U.S. median",
+    "scope": "Registered nurses"
+   },
+   "growth": {
+    "pct": 6,
+    "period": "2025–2035",
+    "quote": "Employment for this occupational group is projected to grow 6% from 2025 to 2035."
+   },
+   "edu": null,
+   "duties": [
+    {
+     "label": "Assessment and planning",
+     "text": "Gather information about symptoms, health history and daily functioning",
+     "quote": "Gather information about symptoms, health history and daily functioning; identify nursing needs and help establish a plan of care."
+    }
+   ]
+  },
+  "registeredphlebologysonographerrphs": {
+   "title": "Registered Phlebology Sonographer (RPhS)",
+   "pathway": "Diagnostic Services",
+   "pathways": [
+    "Diagnostic Services"
+   ],
+   "tier": 3,
+   "twin": null,
+   "url": "https://healthcare-career-explorer.vercel.app/#career-map/registeredphlebologysonographerrphs",
+   "pay": {
+    "amount": 96590,
+    "display": "$96,590 per year · U.S. median · 2025",
+    "scope": "Broader occupational group: diagnostic medical sonographers."
+   },
+   "growth": null,
+   "edu": null,
+   "duties": []
+  },
+  "registeredvascularspecialistrvs": {
+   "title": "Registered Vascular Specialist (RVS)",
+   "pathway": "Diagnostic Services",
+   "pathways": [
+    "Diagnostic Services"
+   ],
+   "tier": 3,
+   "twin": null,
+   "url": "https://healthcare-career-explorer.vercel.app/#career-map/registeredvascularspecialistrvs",
+   "pay": {
+    "amount": 96590,
+    "display": "$96,590 per year · U.S. median · 2025",
+    "scope": "Broader occupational group: diagnostic medical sonographers."
+   },
+   "growth": null,
+   "edu": null,
+   "duties": []
+  },
+  "regulatoryaffairsspecialist": {
+   "title": "Regulatory Affairs Specialist",
+   "pathway": "Biotechnology Research and Development",
+   "pathways": [
+    "Biotechnology Research and Development"
+   ],
+   "tier": 1,
+   "twin": null,
+   "url": "https://healthcare-career-explorer.vercel.app/#career-map/regulatoryaffairsspecialist",
+   "pay": {
+    "amount": 80730,
+    "display": "$80,730 per year · U.S. median · 2025",
+    "scope": "Broader occupational group: Compliance Officers."
+   },
+   "growth": null,
+   "edu": {
+    "level": 3,
+    "quote": "A bachelor's degree and experience relevant to the product area are common preparation."
+   },
+   "duties": []
+  },
+  "rehabilitationcounselor": {
+   "title": "Rehabilitation Counselor",
+   "pathway": "Therapeutic Services",
+   "pathways": [
+    "Therapeutic Services"
+   ],
+   "tier": 2,
+   "twin": null,
+   "url": "https://healthcare-career-explorer.vercel.app/#career-map/rehabilitationcounselor",
+   "pay": {
+    "amount": 46850,
+    "display": "$46,850 per year · 2025 U.S. median",
+    "scope": "Rehabilitation counselors"
+   },
+   "growth": {
+    "pct": 2,
+    "period": "2025–2035",
+    "quote": "Employment for this occupational group is projected to grow 2% from 2025 to 2035."
+   },
+   "edu": {
+    "level": 4,
+    "quote": "A master's degree is commonly required or preferred; some bachelor's-level positions have different responsibilities."
+   },
+   "duties": []
+  },
+  "reimbursementspecialist": {
+   "title": "Reimbursement Specialist",
+   "pathway": "Health Informatics",
+   "pathways": [
+    "Health Informatics"
+   ],
+   "tier": 3,
+   "twin": null,
+   "url": "https://healthcare-career-explorer.vercel.app/#career-map/reimbursementspecialist",
+   "pay": {
+    "amount": 48500,
+    "display": "$48,500 annual median",
+    "scope": "Billing and Posting Clerks across industries; related billing-work comparison."
+   },
+   "growth": null,
+   "edu": null,
+   "duties": []
+  },
+  "researchassistant": {
+   "title": "Research Assistant",
+   "pathway": "Biotechnology Research and Development",
+   "pathways": [
+    "Biotechnology Research and Development"
+   ],
+   "tier": 3,
+   "twin": null,
+   "url": "https://healthcare-career-explorer.vercel.app/#career-map/researchassistant",
+   "pay": {
+    "amount": 57510,
+    "display": "$57,510 per year · U.S. median · 2025",
+    "scope": "Related occupational benchmark: Biological Technicians."
+   },
+   "growth": null,
+   "edu": null,
+   "duties": []
+  },
+  "researchscientist": {
+   "title": "Research Scientist",
+   "pathway": "Biotechnology Research and Development",
+   "pathways": [
+    "Biotechnology Research and Development"
+   ],
+   "tier": 1,
+   "twin": "medsci",
+   "url": "https://healthcare-career-explorer.vercel.app/#career-map/researchscientist",
+   "pay": {
+    "amount": 103410,
+    "display": "$103,410 per year · U.S. median · 2025",
+    "scope": "Broader occupational group: Medical Scientists, Except Epidemiologists."
+   },
+   "growth": null,
+   "edu": {
+    "level": 5,
+    "quote": "Doctoral or medical degrees are typical for medical-scientist research; some positions accept a master's degree plus experience."
+   },
+   "duties": []
+  },
+  "respiratorytherapist": {
+   "title": "Respiratory Therapist",
+   "pathway": null,
+   "pathways": [
+    "Therapeutic Services",
+    "Diagnostic Services"
+   ],
+   "tier": 3,
+   "twin": null,
+   "url": "https://healthcare-career-explorer.vercel.app/#career-map/respiratorytherapist",
+   "pay": {
+    "amount": 82280,
+    "display": "$82,280 per year · 2025 U.S. median",
+    "scope": "Respiratory therapists"
+   },
+   "growth": null,
+   "edu": null,
+   "duties": []
+  },
+  "riskmanager": {
+   "title": "Risk Manager",
+   "pathway": "Health Informatics",
+   "pathways": [
+    "Health Informatics"
+   ],
+   "tier": 3,
+   "twin": null,
+   "url": "https://healthcare-career-explorer.vercel.app/#career-map/riskmanager",
+   "pay": {
+    "amount": 123860,
+    "display": "$123,860 annual median",
+    "scope": "Medical and Health Services Managers; broad management comparison."
+   },
+   "growth": null,
+   "edu": null,
+   "duties": []
+  },
+  "socialworker": {
+   "title": "Social Worker",
+   "pathway": "Therapeutic Services",
+   "pathways": [
+    "Therapeutic Services"
+   ],
+   "tier": 1,
+   "twin": null,
+   "url": "https://healthcare-career-explorer.vercel.app/#career-map/socialworker",
+   "pay": {
+    "amount": 61780,
+    "display": "$61,780 per year · 2025 U.S. median",
+    "scope": "Social workers overall"
+   },
+   "growth": {
+    "pct": 6,
+    "period": "2025–2035",
+    "quote": "Employment for this occupational group is projected to grow 6% from 2025 to 2035."
+   },
+   "edu": null,
+   "duties": []
+  },
+  "speechlanguagepathologist": {
+   "title": "Speech Language Pathologist",
+   "pathway": "Therapeutic Services",
+   "pathways": [
+    "Therapeutic Services"
+   ],
+   "tier": 1,
+   "twin": null,
+   "url": "https://healthcare-career-explorer.vercel.app/#career-map/speechlanguagepathologist",
+   "pay": {
+    "amount": 97870,
+    "display": "$97,870 per year · 2025 U.S. median",
+    "scope": "Speech-language pathologists"
+   },
+   "growth": {
+    "pct": 17,
+    "period": "2025–2035",
+    "quote": "Employment for this occupational group is projected to grow 17% from 2025 to 2035."
+   },
+   "edu": {
+    "level": 4,
+    "quote": "Undergraduate preparation followed by a speech-language pathology master's program."
+   },
+   "duties": []
+  },
+  "substanceabusecounselor": {
+   "title": "Substance Abuse Counselor",
+   "pathway": "Support Services",
+   "pathways": [
+    "Support Services"
+   ],
+   "tier": 1,
+   "twin": "counselor",
+   "url": "https://healthcare-career-explorer.vercel.app/#career-map/substanceabusecounselor",
+   "pay": {
+    "amount": 59350,
+    "display": "$59,350 a year",
+    "scope": "Substance abuse, behavioral disorder, and mental health counselors combined."
+   },
+   "growth": {
+    "pct": 18,
+    "period": "2025–2035",
+    "quote": "Employment in this group is projected to grow 18% from 2025 to 2035, with about 50,500 openings a year, including replacement needs."
+   },
+   "edu": {
+    "level": 3,
+    "quote": "A bachelor’s degree is typical, with additional education, supervised experience, and licensing requirements depending on the role and state."
+   },
+   "duties": []
+  },
+  "surgeon": {
+   "title": "Surgeon",
+   "pathway": "Therapeutic Services",
+   "pathways": [
+    "Therapeutic Services"
+   ],
+   "tier": 2,
+   "twin": "physician",
+   "url": "https://healthcare-career-explorer.vercel.app/#career-map/surgeon",
+   "pay": {
+    "amount": 275930,
+    "display": "$275,930 per year · 2025 U.S. median",
+    "scope": "Combined physicians-and-surgeons occupation across medical and surgical specialties."
+   },
+   "growth": {
+    "pct": 4,
+    "period": "2025–2035",
+    "quote": "Employment for this occupational group is projected to grow 4% from 2025 to 2035."
+   },
+   "edu": null,
+   "duties": []
+  },
+  "surgicaltechnologist": {
+   "title": "Surgical Technologist",
+   "pathway": "Therapeutic Services",
+   "pathways": [
+    "Therapeutic Services"
+   ],
+   "tier": 1,
+   "twin": null,
+   "url": "https://healthcare-career-explorer.vercel.app/#career-map/surgicaltechnologist",
+   "pay": {
+    "amount": 64650,
+    "display": "$64,650 per year · 2025 U.S. median",
+    "scope": "Surgical technologists"
+   },
+   "growth": {
+    "pct": 5,
+    "period": "2025–2035",
+    "quote": "Employment for this occupational group is projected to grow 5% from 2025 to 2035."
+   },
+   "edu": null,
+   "duties": [
+    {
+     "label": "Participating in counts",
+     "text": "Work with other team members to account for instruments and supplies so that items are not unintentionally retained in the patient",
+     "quote": "Work with other team members to account for instruments and supplies so that items are not unintentionally retained in the patient."
+    }
+   ]
+  },
+  "telehealthpresenter": {
+   "title": "Telehealth Presenter",
+   "pathway": "Support Services",
+   "pathways": [
+    "Support Services"
+   ],
+   "tier": 3,
+   "twin": null,
+   "url": "https://healthcare-career-explorer.vercel.app/#career-map/telehealthpresenter",
+   "pay": null,
+   "growth": null,
+   "edu": null,
+   "duties": []
+  },
+  "toxicologist": {
+   "title": "Toxicologist",
+   "pathway": "Biotechnology Research and Development",
+   "pathways": [
+    "Biotechnology Research and Development"
+   ],
+   "tier": 3,
+   "twin": null,
+   "url": "https://healthcare-career-explorer.vercel.app/#career-map/toxicologist",
+   "pay": {
+    "amount": 103410,
+    "display": "$103,410 per year · U.S. median · 2025",
+    "scope": "Related occupational benchmark: Medical Scientists, Except Epidemiologists."
+   },
+   "growth": null,
+   "edu": null,
+   "duties": []
+  },
+  "transporttechnician": {
+   "title": "Transport Technician",
+   "pathway": "Support Services",
+   "pathways": [
+    "Support Services"
+   ],
+   "tier": 3,
+   "twin": null,
+   "url": "https://healthcare-career-explorer.vercel.app/#career-map/transporttechnician",
+   "pay": null,
+   "growth": null,
+   "edu": null,
+   "duties": []
+  },
+  "unitcoordinator": {
+   "title": "Unit Coordinator",
+   "pathway": "Health Informatics",
+   "pathways": [
+    "Health Informatics"
+   ],
+   "tier": 2,
+   "twin": null,
+   "url": "https://healthcare-career-explorer.vercel.app/#career-map/unitcoordinator",
+   "pay": {
+    "amount": 45930,
+    "display": "$45,930 annual median",
+    "scope": "Medical Secretaries and Administrative Assistants; broader clerical category."
+   },
+   "growth": null,
+   "edu": null,
+   "duties": []
+  },
+  "utilizationmanager": {
+   "title": "Utilization Manager",
+   "pathway": "Health Informatics",
+   "pathways": [
+    "Health Informatics"
+   ],
+   "tier": 3,
+   "twin": null,
+   "url": "https://healthcare-career-explorer.vercel.app/#career-map/utilizationmanager",
+   "pay": {
+    "amount": 97550,
+    "display": "$97,550 annual median",
+    "scope": "Registered Nurses across specialties; comparison for nursing-based utilization roles."
+   },
+   "growth": null,
+   "edu": null,
+   "duties": []
+  },
+  "utilizationreviewmanager": {
+   "title": "Utilization Review Manager",
+   "pathway": "Health Informatics",
+   "pathways": [
+    "Health Informatics"
+   ],
+   "tier": 3,
+   "twin": null,
+   "url": "https://healthcare-career-explorer.vercel.app/#career-map/utilizationreviewmanager",
+   "pay": null,
+   "growth": null,
+   "edu": null,
+   "duties": []
+  },
+  "veterinarian": {
+   "title": "Veterinarian",
+   "pathway": "Therapeutic Services",
+   "pathways": [
+    "Therapeutic Services"
+   ],
+   "tier": 1,
+   "twin": null,
+   "url": "https://healthcare-career-explorer.vercel.app/#career-map/veterinarian",
+   "pay": {
+    "amount": 130100,
+    "display": "$130,100 per year · 2025 U.S. median",
+    "scope": "Veterinarians"
+   },
+   "growth": {
+    "pct": 9,
+    "period": "2025–2035",
+    "quote": "Employment for this occupational group is projected to grow 9% from 2025 to 2035."
+   },
+   "edu": {
+    "level": 5,
+    "quote": "College prerequisites followed by a DVM or equivalent professional degree."
+   },
+   "duties": []
+  },
+  "veterinariantechnician": {
+   "title": "Veterinarian Technician",
+   "pathway": "Therapeutic Services",
+   "pathways": [
+    "Therapeutic Services"
+   ],
+   "tier": 1,
+   "twin": null,
+   "url": "https://healthcare-career-explorer.vercel.app/#career-map/veterinariantechnician",
+   "pay": {
+    "amount": 47380,
+    "display": "$47,380 per year · 2025 U.S. median",
+    "scope": "Combined veterinary technologist-and-technician occupation."
+   },
+   "growth": {
+    "pct": 9,
+    "period": "2025–2035",
+    "quote": "Employment for this occupational group is projected to grow 9% from 2025 to 2035."
+   },
+   "edu": {
+    "level": 2,
+    "quote": "Veterinary technicians commonly complete an associate degree; technologists commonly complete a bachelor's degree."
+   },
+   "duties": []
+  },
+  "wellnesscoach": {
+   "title": "Wellness Coach",
+   "pathway": "Therapeutic Services",
+   "pathways": [
+    "Therapeutic Services"
+   ],
+   "tier": 3,
+   "twin": null,
+   "url": "https://healthcare-career-explorer.vercel.app/#career-map/wellnesscoach",
+   "pay": null,
+   "growth": null,
+   "edu": null,
+   "duties": []
+  },
+  "environmentalhealthinspector": {
+   "title": "Environmental Health Inspector",
+   "pathway": "Support Services",
+   "pathways": [
+    "Support Services"
+   ],
+   "tier": 3,
+   "twin": null,
+   "url": "https://healthcare-career-explorer.vercel.app/#career-map/environmentalhealthinspector",
+   "pay": null,
+   "growth": null,
+   "edu": null,
+   "duties": []
+  },
+  "occupationalhealthandsafetyspecialist": {
+   "title": "Occupational Health and Safety Specialist",
+   "pathway": "Support Services",
+   "pathways": [
+    "Support Services"
+   ],
+   "tier": 3,
+   "twin": null,
+   "url": "https://healthcare-career-explorer.vercel.app/#career-map/occupationalhealthandsafetyspecialist",
+   "pay": null,
+   "growth": null,
+   "edu": null,
+   "duties": []
+  },
+  "publichealthanalyst": {
+   "title": "Public Health Analyst",
+   "pathway": "Health Informatics",
+   "pathways": [
+    "Health Informatics"
+   ],
+   "tier": 3,
+   "twin": null,
+   "url": "https://healthcare-career-explorer.vercel.app/#career-map/publichealthanalyst",
+   "pay": null,
+   "growth": null,
+   "edu": null,
+   "duties": []
+  },
+  "emergencyresponsecoordinator": {
+   "title": "Emergency Response Coordinator",
+   "pathway": "Support Services",
+   "pathways": [
+    "Support Services"
+   ],
+   "tier": 3,
+   "twin": null,
+   "url": "https://healthcare-career-explorer.vercel.app/#career-map/emergencyresponsecoordinator",
+   "pay": null,
+   "growth": null,
+   "edu": null,
+   "duties": []
+  },
+  "mentalhealthcounselor": {
+   "title": "Mental Health Counselor",
+   "pathway": "Therapeutic Services",
+   "pathways": [
+    "Therapeutic Services"
+   ],
+   "tier": 3,
+   "twin": null,
+   "url": "https://healthcare-career-explorer.vercel.app/#career-map/mentalhealthcounselor",
+   "pay": null,
+   "growth": null,
+   "edu": null,
+   "duties": []
+  },
+  "nonprofitdevelopmentofficer": {
+   "title": "Nonprofit Development Officer",
+   "pathway": "Support Services",
+   "pathways": [
+    "Support Services"
+   ],
+   "tier": 3,
+   "twin": null,
+   "url": "https://healthcare-career-explorer.vercel.app/#career-map/nonprofitdevelopmentofficer",
+   "pay": null,
+   "growth": null,
+   "edu": null,
+   "duties": []
+  }
+ }
+}
