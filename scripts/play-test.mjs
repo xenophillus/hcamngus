@@ -25,6 +25,8 @@ const page = await ctx.newPage();
 const errors = [];
 page.on('pageerror', (e) => errors.push(e.message));
 page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
+// For a protected Vercel preview, pass its share link in SHARE_URL first.
+if (process.env.SHARE_URL) await page.goto(process.env.SHARE_URL, { waitUntil: 'networkidle' });
 const url = new URL(base);
 url.searchParams.set('crew', code);
 url.searchParams.set('playtest', '1');

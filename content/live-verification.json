@@ -1,0 +1,527 @@
+{
+ "checkedAt": "2026-12-14T21:41:20.579Z",
+ "results": [
+  {
+   "id": "admittingclerk",
+   "title": "Admitting Clerk",
+   "checked": 4,
+   "missing": []
+  },
+  {
+   "id": "athletictrainer",
+   "title": "Athletic Trainer",
+   "checked": 6,
+   "missing": []
+  },
+  {
+   "id": "audiologist",
+   "title": "Audiologist",
+   "checked": 3,
+   "missing": []
+  },
+  {
+   "id": "behavioraldisordercounselor",
+   "title": "Behavioral Disorder Counselor",
+   "checked": 5,
+   "missing": []
+  },
+  {
+   "id": "biochemist",
+   "title": "Biochemist",
+   "checked": 4,
+   "missing": []
+  },
+  {
+   "id": "bioinformaticsscientist",
+   "title": "Bioinformatics Scientist",
+   "checked": 4,
+   "missing": []
+  },
+  {
+   "id": "biomedicalchemist",
+   "title": "Biomedical Chemist",
+   "checked": 4,
+   "missing": []
+  },
+  {
+   "id": "biostatistician",
+   "title": "Biostatistician",
+   "checked": 5,
+   "missing": []
+  },
+  {
+   "id": "biotechnicianassistant",
+   "title": "Biotechnician Assistant",
+   "checked": 3,
+   "missing": []
+  },
+  {
+   "id": "cancerregistrar",
+   "title": "Cancer Registrar",
+   "checked": 5,
+   "missing": []
+  },
+  {
+   "id": "cardiovasculartechnologist",
+   "title": "Cardiovascular Technologist",
+   "checked": 3,
+   "missing": []
+  },
+  {
+   "id": "cellbiologist",
+   "title": "Cell Biologist",
+   "checked": 3,
+   "missing": []
+  },
+  {
+   "id": "centralserviceorsterileprocessingtechnician",
+   "title": "Central Service or Sterile Processing Technician",
+   "checked": 4,
+   "missing": []
+  },
+  {
+   "id": "certifiednursingassistant",
+   "title": "Certified Nursing Assistant",
+   "checked": 5,
+   "missing": []
+  },
+  {
+   "id": "chiropractor",
+   "title": "Chiropractor",
+   "checked": 5,
+   "missing": []
+  },
+  {
+   "id": "clinicalcoder",
+   "title": "Clinical Coder",
+   "checked": 3,
+   "missing": []
+  },
+  {
+   "id": "communityhealthworker",
+   "title": "Community Health Worker",
+   "checked": 6,
+   "missing": []
+  },
+  {
+   "id": "computertomographycttechnologist",
+   "title": "Computer Tomography (CT) Technologist",
+   "checked": 4,
+   "missing": []
+  },
+  {
+   "id": "dentalassistant",
+   "title": "Dental Assistant",
+   "checked": 6,
+   "missing": []
+  },
+  {
+   "id": "dentalhygienist",
+   "title": "Dental Hygienist",
+   "checked": 5,
+   "missing": []
+  },
+  {
+   "id": "dentist",
+   "title": "Dentist",
+   "checked": 5,
+   "missing": []
+  },
+  {
+   "id": "diagnosticmedicalsonographer",
+   "title": "Diagnostic Medical Sonographer",
+   "checked": 4,
+   "missing": []
+  },
+  {
+   "id": "dietarymanager",
+   "title": "Dietary Manager",
+   "checked": 4,
+   "missing": []
+  },
+  {
+   "id": "dosimetrist",
+   "title": "Dosimetrist",
+   "checked": 5,
+   "missing": []
+  },
+  {
+   "id": "emergencymedicaltechnician",
+   "title": "Emergency Medical Technician",
+   "checked": 6,
+   "missing": []
+  },
+  {
+   "id": "epidemiologist",
+   "title": "Epidemiologist",
+   "checked": 5,
+   "missing": []
+  },
+  {
+   "id": "exercisephysiologist",
+   "title": "Exercise Physiologist",
+   "checked": 5,
+   "missing": []
+  },
+  {
+   "id": "facilitiesmanager",
+   "title": "Facilities Manager",
+   "checked": 5,
+   "missing": []
+  },
+  {
+   "id": "geneticist",
+   "title": "Geneticist",
+   "checked": 3,
+   "missing": []
+  },
+  {
+   "id": "healtheducator",
+   "title": "Health Educator",
+   "checked": 5,
+   "missing": []
+  },
+  {
+   "id": "healthinformationadministrator",
+   "title": "Health Information Administrator",
+   "checked": 5,
+   "missing": []
+  },
+  {
+   "id": "healthinformationtechnician",
+   "title": "Health Information Technician",
+   "checked": 4,
+   "missing": []
+  },
+  {
+   "id": "healthcareeconomist",
+   "title": "Healthcare Economist",
+   "checked": 4,
+   "missing": []
+  },
+  {
+   "id": "homehealthaide",
+   "title": "Home Health Aide",
+   "checked": 6,
+   "missing": []
+  },
+  {
+   "id": "industrialhygienist",
+   "title": "Industrial Hygienist",
+   "checked": 5,
+   "missing": []
+  },
+  {
+   "id": "informationsecurityofficer",
+   "title": "Information Security Officer",
+   "checked": 3,
+   "missing": []
+  },
+  {
+   "id": "interpreter",
+   "title": "Interpreter",
+   "checked": 4,
+   "missing": []
+  },
+  {
+   "id": "licensedpracticalnurse",
+   "title": "Licensed Practical Nurse",
+   "checked": 5,
+   "missing": []
+  },
+  {
+   "id": "magneticresonancemrtechnologist",
+   "title": "Magnetic Resonance (MR) Technologist",
+   "checked": 5,
+   "missing": []
+  },
+  {
+   "id": "maintenanceengineer",
+   "title": "Maintenance Engineer",
+   "checked": 4,
+   "missing": []
+  },
+  {
+   "id": "mammographer",
+   "title": "Mammographer",
+   "checked": 3,
+   "missing": []
+  },
+  {
+   "id": "massagetherapist",
+   "title": "Massage Therapist",
+   "checked": 5,
+   "missing": []
+  },
+  {
+   "id": "materialsmanager",
+   "title": "Materials Manager",
+   "checked": 3,
+   "missing": []
+  },
+  {
+   "id": "medicaleditorwriter",
+   "title": "Medical Editor/Writer",
+   "checked": 3,
+   "missing": []
+  },
+  {
+   "id": "medicalillustrator",
+   "title": "Medical Illustrator",
+   "checked": 3,
+   "missing": []
+  },
+  {
+   "id": "medicalinformationtechnologist",
+   "title": "Medical Information Technologist",
+   "checked": 5,
+   "missing": []
+  },
+  {
+   "id": "medicallaboratoryscientist",
+   "title": "Medical Laboratory Scientist",
+   "checked": 4,
+   "missing": []
+  },
+  {
+   "id": "medicallaboratorytechnician",
+   "title": "Medical Laboratory Technician",
+   "checked": 4,
+   "missing": []
+  },
+  {
+   "id": "medicallibrarian",
+   "title": "Medical Librarian",
+   "checked": 5,
+   "missing": []
+  },
+  {
+   "id": "medicalrecordstechnician",
+   "title": "Medical Records Technician",
+   "checked": 5,
+   "missing": []
+  },
+  {
+   "id": "medicaltranscriptionist",
+   "title": "Medical Transcriptionist",
+   "checked": 4,
+   "missing": []
+  },
+  {
+   "id": "microbiologist",
+   "title": "Microbiologist",
+   "checked": 5,
+   "missing": []
+  },
+  {
+   "id": "mortician",
+   "title": "Mortician",
+   "checked": 5,
+   "missing": []
+  },
+  {
+   "id": "nuclearmedicinetechnologist",
+   "title": "Nuclear Medicine Technologist",
+   "checked": 3,
+   "missing": []
+  },
+  {
+   "id": "occupationaltherapyassistant",
+   "title": "Occupational Therapy Assistant",
+   "checked": 3,
+   "missing": []
+  },
+  {
+   "id": "ophthalmicdispensingoptician",
+   "title": "Ophthalmic Dispensing Optician",
+   "checked": 4,
+   "missing": []
+  },
+  {
+   "id": "optometrist",
+   "title": "Optometrist",
+   "checked": 5,
+   "missing": []
+  },
+  {
+   "id": "orthotistprosthetist",
+   "title": "Orthotist/Prosthetist",
+   "checked": 6,
+   "missing": []
+  },
+  {
+   "id": "paramedic",
+   "title": "Paramedic",
+   "checked": 5,
+   "missing": []
+  },
+  {
+   "id": "personalcareaide",
+   "title": "Personal Care Aide",
+   "checked": 5,
+   "missing": []
+  },
+  {
+   "id": "pharmaceuticalsalesrepresentative",
+   "title": "Pharmaceutical Sales Representative",
+   "checked": 4,
+   "missing": []
+  },
+  {
+   "id": "pharmacist",
+   "title": "Pharmacist",
+   "checked": 5,
+   "missing": []
+  },
+  {
+   "id": "pharmacologist",
+   "title": "Pharmacologist",
+   "checked": 3,
+   "missing": []
+  },
+  {
+   "id": "pharmacytechnician",
+   "title": "Pharmacy Technician",
+   "checked": 4,
+   "missing": []
+  },
+  {
+   "id": "phlebotomist",
+   "title": "Phlebotomist",
+   "checked": 6,
+   "missing": []
+  },
+  {
+   "id": "physicianmddo",
+   "title": "Physician (MD/DO)",
+   "checked": 5,
+   "missing": []
+  },
+  {
+   "id": "physicianassistant",
+   "title": "Physician Assistant",
+   "checked": 4,
+   "missing": []
+  },
+  {
+   "id": "podiatrist",
+   "title": "Podiatrist",
+   "checked": 5,
+   "missing": []
+  },
+  {
+   "id": "projectmanager",
+   "title": "Project Manager",
+   "checked": 3,
+   "missing": []
+  },
+  {
+   "id": "psychiatrist",
+   "title": "Psychiatrist",
+   "checked": 4,
+   "missing": []
+  },
+  {
+   "id": "psychologist",
+   "title": "Psychologist",
+   "checked": 6,
+   "missing": []
+  },
+  {
+   "id": "qualitycontroltechnician",
+   "title": "Quality Control Technician",
+   "checked": 3,
+   "missing": []
+  },
+  {
+   "id": "radiationtherapist",
+   "title": "Radiation Therapist",
+   "checked": 4,
+   "missing": []
+  },
+  {
+   "id": "radiologictechnician",
+   "title": "Radiologic Technician",
+   "checked": 6,
+   "missing": []
+  },
+  {
+   "id": "recreationaltherapist",
+   "title": "Recreational Therapist",
+   "checked": 5,
+   "missing": []
+  },
+  {
+   "id": "registerednurse",
+   "title": "Registered Nurse",
+   "checked": 5,
+   "missing": []
+  },
+  {
+   "id": "regulatoryaffairsspecialist",
+   "title": "Regulatory Affairs Specialist",
+   "checked": 4,
+   "missing": []
+  },
+  {
+   "id": "rehabilitationcounselor",
+   "title": "Rehabilitation Counselor",
+   "checked": 5,
+   "missing": []
+  },
+  {
+   "id": "researchscientist",
+   "title": "Research Scientist",
+   "checked": 4,
+   "missing": []
+  },
+  {
+   "id": "socialworker",
+   "title": "Social Worker",
+   "checked": 4,
+   "missing": []
+  },
+  {
+   "id": "speechlanguagepathologist",
+   "title": "Speech Language Pathologist",
+   "checked": 5,
+   "missing": []
+  },
+  {
+   "id": "substanceabusecounselor",
+   "title": "Substance Abuse Counselor",
+   "checked": 5,
+   "missing": []
+  },
+  {
+   "id": "surgeon",
+   "title": "Surgeon",
+   "checked": 4,
+   "missing": []
+  },
+  {
+   "id": "surgicaltechnologist",
+   "title": "Surgical Technologist",
+   "checked": 5,
+   "missing": []
+  },
+  {
+   "id": "unitcoordinator",
+   "title": "Unit Coordinator",
+   "checked": 3,
+   "missing": []
+  },
+  {
+   "id": "veterinarian",
+   "title": "Veterinarian",
+   "checked": 5,
+   "missing": []
+  },
+  {
+   "id": "veterinariantechnician",
+   "title": "Veterinarian Technician",
+   "checked": 5,
+   "missing": []
+  }
+ ]
+}
