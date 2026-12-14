@@ -719,6 +719,22 @@
    "to": [
     "public/task-assets/assets-task-native-idcode.png"
    ]
+  },
+  {
+   "file": "assets-lobby-music.mp3",
+   "size": 5953547,
+   "sha": "9402ddd0f99a01732603182acb366770a658fce0",
+   "to": [
+    "public/native-lab/assets-lobby-music.mp3"
+   ]
+  },
+  {
+   "file": "assets-lobby-atmosphere.ogg",
+   "size": 114337,
+   "sha": "441b7e5c3cba4aede9e678d89a1572e64f169d61",
+   "to": [
+    "public/native-lab/assets-lobby-atmosphere.ogg"
+   ]
   }
  ]
 }

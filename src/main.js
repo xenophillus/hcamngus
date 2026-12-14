@@ -281,7 +281,42 @@ function installFeatures(sc) {
     .setOrigin(0.5)
     .setDepth(4)
     .setVisible(false);
-  feat.light = sc.add.graphics().setDepth(20);
+  feat.vision = createVision(sc);
+}
+
+// Lights sabotage: a soft round field of view around the player that shrinks
+// when the lights go out and grows back once they are repaired.
+const VISION = { dark: 340, full: 1100, cover: 2.6, shade: 'rgba(5, 9, 20, 0.92)' };
+function createVision(sc) {
+  const size = 1024,
+    tex = sc.textures.createCanvas('vision-mask', size, size),
+    ctx = tex.getContext(),
+    c = size / 2,
+    // The texture is drawn `cover` times wider than the vision radius so it
+    // always fills the camera view; the clear area ends at 55% of the radius.
+    grad = ctx.createRadialGradient(c, c, 0, c, c, c);
+  grad.addColorStop(0, 'rgba(5, 9, 20, 0)');
+  grad.addColorStop(0.55 / VISION.cover, 'rgba(5, 9, 20, 0)');
+  grad.addColorStop(1 / VISION.cover, VISION.shade);
+  grad.addColorStop(1, VISION.shade);
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, size, size);
+  tex.refresh();
+  const image = sc.add.image(0, 0, 'vision-mask').setDepth(20).setVisible(false);
+  return { image, radius: VISION.full };
+}
+function updateVision(delta, dark) {
+  const v = feat.vision,
+    p = featureScene?.player;
+  if (!v || !p) return;
+  const target = dark ? VISION.dark : VISION.full;
+  // Ease toward the target over roughly one second, like the original game.
+  v.radius += (target - v.radius) * Math.min(1, delta / 350);
+  if (Math.abs(target - v.radius) < 1) v.radius = target;
+  const visible = v.radius < VISION.full;
+  v.image.setVisible(visible);
+  if (visible)
+    v.image.setPosition(p.x, p.y).setDisplaySize(v.radius * 2 * VISION.cover, v.radius * 2 * VISION.cover);
 }
 function dist(x, y) {
   return featureScene?.player ? Math.hypot(featureScene.player.x - x, featureScene.player.y - y) : Infinity;
@@ -537,7 +572,6 @@ function repair() {
         }
         sabotage = null;
         feat.repair.setVisible(false);
-        feat.light.clear();
         $('repairfeed').textContent = 'SYSTEM RESTORED';
         document.querySelectorAll('[data-repair]').forEach((v) => (v.disabled = true));
       }),
@@ -554,20 +588,10 @@ function featureTick(delta) {
     if (clock === 0) {
       sabotage = null;
       feat.repair.setVisible(false);
-      feat.light.clear();
       $('featurestatus').textContent = 'Repair drill timed out. Try again.';
     }
   }
-  feat.light.clear();
-  if (sabotage?.name === 'Lights' && !cameraMode && ventIndex < 0) {
-    let rad = 230;
-    let g = feat.light;
-    g.fillStyle(0x050914, 0.88);
-    g.fillRect(0, 0, 5792, Math.max(0, p.y - rad));
-    g.fillRect(0, p.y + rad, 5792, 3168);
-    g.fillRect(0, p.y - rad, Math.max(0, p.x - rad), rad * 2);
-    g.fillRect(p.x + rad, p.y - rad, 5792, rad * 2);
-  }
+  updateVision(delta, sabotage?.name === 'Lights' && !cameraMode && ventIndex < 0);
   $('fvent').disabled = locked || nearVent() < 0;
   $('fmeeting').disabled = locked || dist(3315, 800) > 150;
   $('fsecurity').disabled = cameraMode ? false : locked || dist(1830, 1180) > 160;
@@ -663,6 +687,14 @@ class Ship extends Phaser.Scene {
     refresh();
     proximity();
   }
+  // Arrow keys are captured by addKeys; Space is captured only while walking
+  // the map, so it still presses buttons inside task and repair panels.
+  captureSpace(on) {
+    if (on === this.spaceCaptured) return;
+    this.spaceCaptured = on;
+    if (on) this.input.keyboard.addCapture('SPACE');
+    else this.input.keyboard.removeCapture('SPACE');
+  }
   canWalk(x, y) {
     if (blocksDoor(x, y)) return false;
     const n = this.nav,
@@ -671,6 +703,9 @@ class Ship extends Phaser.Scene {
     return c >= 0 && r >= 0 && c < n.cols && r < n.rows && n.grid[r * n.cols + c] === '1';
   }
   update(t, delta) {
+    this.captureSpace(
+      active < 0 && !menuOpen && !document.activeElement?.closest('input, textarea, select, button, a'),
+    );
     if (featureTick(delta)) return;
     if (active >= 0) {
       this.player.setVelocity(0);
@@ -1568,7 +1603,6 @@ function restoreMapSabotage() {
   sabotage = null;
   doorClosed = false;
   feat.door.setVisible(false);
-  feat.light.clear();
   document.body.classList.remove('ship-emergency');
   $('teacherrepairstatus').textContent = 'SYSTEMS RESTORED — missions unlocked';
   $('featurestatus').textContent = 'Systems restored. Continue your missions.';
