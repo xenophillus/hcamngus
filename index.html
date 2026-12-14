@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" /><title>
+    Healthcare Crew</title
+  ><link rel="stylesheet" href="/src/styles.css" />
+  <body>
+    <main>
+      <header>
+        <div>
+          <small>HEALTHCARE CREW</small>
+          <h1>Mission control</h1>
+        </div>
+        <div><span id="count"></span><br /><progress id="progress" max="4" value="0"></progress></div>
+      </header>
+      <a href="https://healthcare-career-explorer.vercel.app/" target="_blank" rel="noopener"
+        >Career Explorer ↗</a
+      >
+      <section id="home">
+        <p>Move with WASD or arrow keys. Approach a mission to unlock it.</p>
+        <div id="game"></div>
+        <div class="row" id="rooms"></div>
+        <button id="reset">Reset progress</button>
+      </section>
+      <section id="task" hidden></section>
+      <p id="status" role="status"></p>
+      <small style="display: block; margin-top: 16px; letter-spacing: 0"
+        >The Skeld artwork © Innersloth LLC. Map and navigation data sourced from the
+        <a href="https://github.com/Infinity-DJ-Gaming/among-us-browser-game" target="_blank" rel="noopener"
+          >unofficial browser fan project</a
+        >. Classroom prototype; not affiliated with Innersloth.</small
+      >
+      <p><a href="/native-lab/" target="_blank" rel="noopener">Original Task Practice Lab ↗</a></p>
+    </main>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

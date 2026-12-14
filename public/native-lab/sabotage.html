@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" /><title>
+    Sabotage Practice Lab</title
+  ><style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #101827;
+      color: #edf5ff;
+      font: 16px system-ui;
+    }
+    main {
+      max-width: 1120px;
+      margin: auto;
+      padding: 24px;
+    }
+    a {
+      color: #8be6de;
+    }
+    h1,
+    h2 {
+      margin: 10px 0;
+    }
+    button,
+    input,
+    select {
+      font: inherit;
+    }
+    button,
+    select,
+    input {
+      background: #263b4d;
+      border: 2px solid #8298aa;
+      border-radius: 8px;
+      color: white;
+      padding: 10px;
+    }
+    button {
+      cursor: pointer;
+    }
+    button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    #controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 15px 0;
+    }
+    #state {
+      padding: 14px;
+      border: 2px solid #758a9f;
+      border-radius: 10px;
+      background: #203043;
+      font-weight: bold;
+    }
+    #state.emergency {
+      background: #652630;
+      border-color: #ff8585;
+    }
+    #panel {
+      position: relative;
+      min-height: 320px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px;
+      border: 2px solid #60798e;
+      border-radius: 14px;
+      margin-top: 12px;
+      gap: 10px;
+    }
+    #panel .close-modal {
+      position: absolute;
+      right: 8px;
+      top: 8px;
+      z-index: 10;
+    }
+    #panel canvas {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .lights-board,
+    .polus-door-board,
+    .task-board {
+      position: relative;
+      width: min(100%, 420px);
+      margin: auto;
+    }
+    .polus-door-board {
+      width: min(100%, 330px);
+    }
+    .lights-toggle,
+    .door-breaker-hit,
+    .task-hit {
+      position: absolute;
+      background: transparent;
+      border: 0;
+      padding: 0;
+      touch-action: none;
+    }
+    .lights-toggle {
+      top: 65%;
+      width: 13%;
+      height: 22%;
+    }
+    .door-breaker-hit {
+      width: 21.2%;
+      height: 10.2%;
+    }
+    .task-hit:focus-visible,
+    .lights-toggle:focus-visible,
+    .door-breaker-hit:focus-visible {
+      outline: 3px solid yellow;
+    }
+    .task-sprite,
+    .original-panel {
+      display: block;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+    .task-status,
+    .lights-status {
+      margin: 8px;
+      text-align: center;
+    }
+    .original-progress {
+      background: #202b37;
+      overflow: hidden;
+    }
+    .original-progress i {
+      display: block;
+      height: 100%;
+      background: #77f49d;
+    }
+    .scanner-grid {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .scanner {
+      width: 180px;
+      height: 200px;
+      background: #162b38;
+      border: 5px solid #788d9e;
+      touch-action: none;
+      user-select: none;
+      font-size: 24px;
+    }
+    .scanner.held {
+      background: #206743;
+      border-color: #8bffab;
+      box-shadow: 0 0 25px #4fff80;
+    }
+    .scanner span {
+      display: block;
+      font-size: 64px;
+    }
+    .native-entry-display {
+      font: bold 36px monospace;
+      letter-spacing: 6px;
+      background: #0b191d;
+      color: #a9ffa9;
+      padding: 16px;
+    }
+    .oxygen-native {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .oxygen-native input {
+      width: 100%;
+    }
+    #stations {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
+    #crew {
+      display: flex;
+      gap: 10px;
+      margin: 12px 0;
+      flex-wrap: wrap;
+    }
+    .crew {
+      border: 1px solid #60798e;
+      border-radius: 8px;
+      padding: 10px;
+      flex: 1;
+      min-width: 145px;
+    }
+    .crew b {
+      display: block;
+    }
+    .crew small {
+      color: #c1cfe0;
+    }
+    footer {
+      margin: 20px 0;
+      font-size: 12px;
+      color: #b8c7d5;
+    }
+  </style>
+  <main>
+    <a href="/native-lab/">← Original Task Practice Lab</a>
+    <h1>Sabotage Practice Lab</h1>
+    <p>
+      Teacher controls and local repair simulation. Regular missions are locked until the emergency is
+      resolved.
+    </p>
+    <div id="controls">
+      <button data-s="lights">Lights</button><button data-s="reactor">Reactor</button
+      ><button data-s="oxygen">Oxygen</button><button data-s="comms">Communications</button
+      ><button data-s="doors">Doors</button><button data-s="seismic">Seismic</button
+      ><button data-s="power">Power failure</button><button id="restore">Teacher restore</button
+      ><label
+        >Countdown
+        <select id="duration">
+          <option>45</option>
+          <option>60</option>
+          <option>90</option>
+        </select>
+        s</label
+      >
+    </div>
+    <div id="state" role="status">Systems normal</div>
+    <div id="crew">
+      <div class="crew"><b>Player 1</b><small class="missionstate">Missions available</small></div>
+      <div class="crew"><b>Player 2</b><small class="missionstate">Missions available</small></div>
+    </div>
+    <div id="stations"></div>
+    <section id="panel"><p>Choose a sabotage above.</p></section>
+    <footer>
+      Repair artwork and runtime from the imported unofficial fan project. Local simulated players only; no
+      live class or authentication.
+    </footer>
+  </main>
+  <script type="module" src="sabotage.js"></script>
+</html>

@@ -1,0 +1,106 @@
+{
+  "source": "https://raw.githubusercontent.com/Infinity-DJ-Gaming/among-us-browser-game/8d338e03fad2d13535e4573645fd4c08b5631214/",
+  "artwork": "Innersloth LLC",
+  "assets": [
+    {
+      "file": "assets-tasks-wires.png",
+      "size": 30701,
+      "sha": "286b1cdfb4cbeb59f9ef14e83c29806b6e992611"
+    },
+    {
+      "file": "assets-tasks-card.png",
+      "size": 1431,
+      "sha": "fd3f2f31f88ae3868f6c402c747871475c451c80"
+    },
+    {
+      "file": "assets-native-scan-front.png",
+      "size": 190219,
+      "sha": "efddbabbce6de6fd93aeb0c967b097bc19c38897"
+    },
+    {
+      "file": "assets-native-scan-back.png",
+      "size": 246845,
+      "sha": "1eb2617d28a245d0523a77978d51cb97137a5dc5"
+    },
+    {
+      "file": "assets-tasks-power.png",
+      "size": 9980,
+      "sha": "e03309f4b1d0da9fde9e5f389861fe4bebebf310"
+    },
+    {
+      "file": "assets-tasks-reactor.png",
+      "size": 8254,
+      "sha": "1006fb30e7276df61ed2d93028f34a20efd36806"
+    },
+    {
+      "file": "assets-tasks-steering.png",
+      "size": 34387,
+      "sha": "bad5b4a2632483691dd4666845301333375b58b2"
+    },
+    {
+      "file": "assets-task-atlas.png",
+      "size": 2694425,
+      "sha": "31ae0655e5f92c81b6123c1b98e44209ef7e1db7"
+    },
+    {
+      "file": "assets-task-atlas.json",
+      "size": 33233,
+      "sha": "8545da75c3c7ad0c7c2f35a6748a37587f54ccc8"
+    },
+    {
+      "file": "assets-task-interactions.png",
+      "size": 4815080,
+      "sha": "3e427e054b4a05e8e18b880d28b2045036da92f7"
+    },
+    {
+      "file": "assets-task-interactions.json",
+      "size": 2080385,
+      "sha": "ed0ea74fb826f979581e56d60a033cdaf177f304"
+    },
+    {
+      "file": "assets-task-motion-v7.png",
+      "size": 236915,
+      "sha": "6655d13d9d806bac35b1ed55845a7cce3af51845"
+    },
+    {
+      "file": "assets-task-ui-v7.png",
+      "size": 48385,
+      "sha": "2432989043b7ac657630eabec8b4443d0be96156"
+    },
+    {
+      "file": "assets-audio-native-tasks.flac",
+      "size": 8184046,
+      "sha": "6849590a03264748dee9e79fe80b5a0cddcc9b2d"
+    },
+    {
+      "file": "assets-native-task-panels.json",
+      "size": 59606,
+      "sha": "cae03a264fffdbdf597bf1afd188312ae5c3c2fa"
+    },
+    {
+      "file": "assets-task-progress-frame.png",
+      "size": 793,
+      "sha": "551ee2920447d13653914342d278f42ef5de7aa3"
+    },
+    {
+      "file": "assets-tasks-id.png",
+      "size": 5789,
+      "sha": "852434fba3661d318e544b09e2115513e2125937"
+    },
+    {
+      "file": "assets-sfx-scan.ogg",
+      "size": 158443,
+      "sha": "aa6558c7076f622d45b5f41c5e710c42eb026365"
+    },
+    {
+      "file": "assets-sfx-scanNative.wav",
+      "size": 1999808,
+      "sha": "003228c76316373d06c9ec2c5edb3f99c374288f"
+    },
+    {
+      "file": "assets-sfx-scanText.wav",
+      "size": 20228,
+      "sha": "db7f047044762759305c294e32019643524106eb"
+    }
+  ]
+}

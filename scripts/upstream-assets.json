@@ -1,0 +1,724 @@
+{
+ "repository": "https://github.com/Infinity-DJ-Gaming/among-us-browser-game",
+ "commit": "8d338e03fad2d13535e4573645fd4c08b5631214",
+ "note": "Artwork and audio (c) Innersloth LLC. Downloaded at build time and verified by size and git blob SHA-1; never committed.",
+ "files": [
+  {
+   "file": "assets-skeld.png",
+   "size": 6501859,
+   "sha": "188d619aacad2902e0f29ac365775de77117443c",
+   "to": [],
+   "derive": "skeld-tiles"
+  },
+  {
+   "file": "assets-tasks-wires.png",
+   "size": 30701,
+   "sha": "286b1cdfb4cbeb59f9ef14e83c29806b6e992611",
+   "to": [
+    "public/task-assets/assets-tasks-wires.png"
+   ]
+  },
+  {
+   "file": "assets-tasks-card.png",
+   "size": 1431,
+   "sha": "fd3f2f31f88ae3868f6c402c747871475c451c80",
+   "to": [
+    "public/task-assets/assets-tasks-card.png"
+   ]
+  },
+  {
+   "file": "assets-native-scan-front.png",
+   "size": 190219,
+   "sha": "efddbabbce6de6fd93aeb0c967b097bc19c38897",
+   "to": [
+    "public/task-assets/assets-native-scan-front.png"
+   ]
+  },
+  {
+   "file": "assets-native-scan-back.png",
+   "size": 246845,
+   "sha": "1eb2617d28a245d0523a77978d51cb97137a5dc5",
+   "to": [
+    "public/task-assets/assets-native-scan-back.png"
+   ]
+  },
+  {
+   "file": "assets-tasks-power.png",
+   "size": 9980,
+   "sha": "e03309f4b1d0da9fde9e5f389861fe4bebebf310",
+   "to": [
+    "public/task-assets/assets-tasks-power.png"
+   ]
+  },
+  {
+   "file": "assets-tasks-reactor.png",
+   "size": 8254,
+   "sha": "1006fb30e7276df61ed2d93028f34a20efd36806",
+   "to": [
+    "public/task-assets/assets-tasks-reactor.png"
+   ]
+  },
+  {
+   "file": "assets-tasks-steering.png",
+   "size": 34387,
+   "sha": "bad5b4a2632483691dd4666845301333375b58b2",
+   "to": [
+    "public/task-assets/assets-tasks-steering.png"
+   ]
+  },
+  {
+   "file": "assets-task-atlas.png",
+   "size": 2694425,
+   "sha": "31ae0655e5f92c81b6123c1b98e44209ef7e1db7",
+   "to": [
+    "public/task-assets/assets-task-atlas.png",
+    "public/native-lab/assets-task-atlas.png"
+   ]
+  },
+  {
+   "file": "assets-task-atlas.json",
+   "size": 33233,
+   "sha": "8545da75c3c7ad0c7c2f35a6748a37587f54ccc8",
+   "to": [
+    "public/task-assets/assets-task-atlas.json",
+    "public/native-lab/assets-task-atlas.json"
+   ]
+  },
+  {
+   "file": "assets-task-interactions.png",
+   "size": 4815080,
+   "sha": "3e427e054b4a05e8e18b880d28b2045036da92f7",
+   "to": [
+    "public/task-assets/assets-task-interactions.png",
+    "public/native-lab/assets-task-interactions.png"
+   ]
+  },
+  {
+   "file": "assets-task-interactions.json",
+   "size": 2080385,
+   "sha": "ed0ea74fb826f979581e56d60a033cdaf177f304",
+   "to": [
+    "public/task-assets/assets-task-interactions.json",
+    "public/native-lab/assets-task-interactions.json"
+   ]
+  },
+  {
+   "file": "assets-task-motion-v7.png",
+   "size": 236915,
+   "sha": "6655d13d9d806bac35b1ed55845a7cce3af51845",
+   "to": [
+    "public/task-assets/assets-task-motion-v7.png",
+    "public/native-lab/assets-task-motion-v7.png"
+   ]
+  },
+  {
+   "file": "assets-task-ui-v7.png",
+   "size": 48385,
+   "sha": "2432989043b7ac657630eabec8b4443d0be96156",
+   "to": [
+    "public/task-assets/assets-task-ui-v7.png",
+    "public/native-lab/assets-task-ui-v7.png"
+   ]
+  },
+  {
+   "file": "assets-audio-native-tasks.flac",
+   "size": 8184046,
+   "sha": "6849590a03264748dee9e79fe80b5a0cddcc9b2d",
+   "to": [
+    "public/task-assets/assets-audio-native-tasks.flac",
+    "public/native-lab/assets-audio-native-tasks.flac"
+   ]
+  },
+  {
+   "file": "assets-native-task-panels.json",
+   "size": 59606,
+   "sha": "cae03a264fffdbdf597bf1afd188312ae5c3c2fa",
+   "to": [
+    "public/task-assets/assets-native-task-panels.json"
+   ]
+  },
+  {
+   "file": "assets-task-progress-frame.png",
+   "size": 793,
+   "sha": "551ee2920447d13653914342d278f42ef5de7aa3",
+   "to": [
+    "public/task-assets/assets-task-progress-frame.png"
+   ]
+  },
+  {
+   "file": "assets-tasks-id.png",
+   "size": 5789,
+   "sha": "852434fba3661d318e544b09e2115513e2125937",
+   "to": [
+    "public/task-assets/assets-tasks-id.png"
+   ]
+  },
+  {
+   "file": "assets-sfx-scan.ogg",
+   "size": 158443,
+   "sha": "aa6558c7076f622d45b5f41c5e710c42eb026365",
+   "to": [
+    "public/task-assets/assets-sfx-scan.ogg",
+    "public/native-lab/assets-sfx-scan.ogg"
+   ]
+  },
+  {
+   "file": "assets-sfx-scanNative.wav",
+   "size": 1999808,
+   "sha": "003228c76316373d06c9ec2c5edb3f99c374288f",
+   "to": [
+    "public/task-assets/assets-sfx-scanNative.wav",
+    "public/native-lab/assets-sfx-scanNative.wav"
+   ]
+  },
+  {
+   "file": "assets-sfx-scanText.wav",
+   "size": 20228,
+   "sha": "db7f047044762759305c294e32019643524106eb",
+   "to": [
+    "public/task-assets/assets-sfx-scanText.wav",
+    "public/native-lab/assets-sfx-scanText.wav"
+   ]
+  },
+  {
+   "file": "assets-crew-banana-modern.png",
+   "size": 112416,
+   "sha": "ba0c7685b7f92ba6605a62c34eae7fe0b8b6f900",
+   "to": [
+    "public/art/crew/banana.png"
+   ],
+   "derive": "crew-idle"
+  },
+  {
+   "file": "assets-crew-black-modern.png",
+   "size": 92195,
+   "sha": "26f4c8169e068d68267ea197713154d1866b3828",
+   "to": [
+    "public/art/crew/black.png"
+   ],
+   "derive": "crew-idle"
+  },
+  {
+   "file": "assets-crew-blue-modern.png",
+   "size": 99558,
+   "sha": "6dd58c62cffd2d44f2bccc7c8735b4102bdeb746",
+   "to": [
+    "public/art/crew/blue.png"
+   ],
+   "derive": "crew-idle"
+  },
+  {
+   "file": "assets-crew-brown-modern.png",
+   "size": 97442,
+   "sha": "719b0d592e609080d7043bbb603425a05dce03bd",
+   "to": [
+    "public/art/crew/brown.png"
+   ],
+   "derive": "crew-idle"
+  },
+  {
+   "file": "assets-crew-coral-modern.png",
+   "size": 109466,
+   "sha": "17ecefb536a1bd42545afd5fa5a18d188f36b463",
+   "to": [
+    "public/art/crew/coral.png"
+   ],
+   "derive": "crew-idle"
+  },
+  {
+   "file": "assets-crew-cyan-modern.png",
+   "size": 109004,
+   "sha": "c3111534195f113e5da504482f1ff0f25bb11069",
+   "to": [
+    "public/art/crew/cyan.png"
+   ],
+   "derive": "crew-idle"
+  },
+  {
+   "file": "assets-crew-gray-modern.png",
+   "size": 102426,
+   "sha": "ec4607d6852ecd7c48da18afe0f0db441d641fed",
+   "to": [
+    "public/art/crew/gray.png"
+   ],
+   "derive": "crew-idle"
+  },
+  {
+   "file": "assets-crew-green-modern.png",
+   "size": 95824,
+   "sha": "dda81d9f8b154032911eae76397f1c7aa3e39a3c",
+   "to": [
+    "public/art/crew/green.png"
+   ],
+   "derive": "crew-idle"
+  },
+  {
+   "file": "assets-crew-lime-modern.png",
+   "size": 106837,
+   "sha": "34887aa4bf18ca4ef2238b5367f4b208728dc2d7",
+   "to": [
+    "public/art/crew/lime.png"
+   ],
+   "derive": "crew-idle"
+  },
+  {
+   "file": "assets-crew-maroon-modern.png",
+   "size": 94326,
+   "sha": "55b7dcf80c9ed0674c533d0fbccb78fc2116d299",
+   "to": [
+    "public/art/crew/maroon.png"
+   ],
+   "derive": "crew-idle"
+  },
+  {
+   "file": "assets-crew-orange-modern.png",
+   "size": 105691,
+   "sha": "50287bedf8041797583e3e0d5bf6681cf56c461e",
+   "to": [
+    "public/art/crew/orange.png"
+   ],
+   "derive": "crew-idle"
+  },
+  {
+   "file": "assets-crew-pink-modern.png",
+   "size": 110168,
+   "sha": "6d1701d434d2e294d93b4386f71ad38dae4e57a5",
+   "to": [
+    "public/art/crew/pink.png"
+   ],
+   "derive": "crew-idle"
+  },
+  {
+   "file": "assets-crew-purple-modern.png",
+   "size": 102439,
+   "sha": "3b039cdb46fda37735de972cb8172eec3057be2f",
+   "to": [
+    "public/art/crew/purple.png"
+   ],
+   "derive": "crew-idle"
+  },
+  {
+   "file": "assets-crew-red-modern.png",
+   "size": 100097,
+   "sha": "609b400d764d380ef93270a3958f2c45a1f31d10",
+   "to": [
+    "public/art/crew/red.png"
+   ],
+   "derive": "crew-idle"
+  },
+  {
+   "file": "assets-crew-rose-modern.png",
+   "size": 113579,
+   "sha": "6ccc0be1593a4a9ff0648eb3baa45edfc01a6528",
+   "to": [
+    "public/art/crew/rose.png"
+   ],
+   "derive": "crew-idle"
+  },
+  {
+   "file": "assets-crew-tan-modern.png",
+   "size": 102219,
+   "sha": "6e1a8ccb6a2d563da02173cc43cd4f1f61dc80c9",
+   "to": [
+    "public/art/crew/tan.png"
+   ],
+   "derive": "crew-idle"
+  },
+  {
+   "file": "assets-crew-white-modern.png",
+   "size": 110843,
+   "sha": "dd220f11fa876d993b2969c8f7c043deebf70486",
+   "to": [
+    "public/art/crew/white.png"
+   ],
+   "derive": "crew-idle"
+  },
+  {
+   "file": "assets-crew-yellow-modern.png",
+   "size": 111270,
+   "sha": "cd5fd30b2de5076ffc90fad5cfdcb1932bc9c5c0",
+   "to": [
+    "public/art/crew/yellow.png"
+   ],
+   "derive": "crew-idle"
+  },
+  {
+   "file": "BARLOW-OFL.txt",
+   "size": 4377,
+   "sha": "2f22ba6ca4dbc12145ae40b14c3368f387cba0e2",
+   "to": [
+    "public/native-lab/BARLOW-OFL.txt"
+   ]
+  },
+  {
+   "file": "THIRD_PARTY_NOTICES.md",
+   "size": 9411,
+   "sha": "2af2c7f78c0b4e1eabd0dea1f888c86b1ffb94be",
+   "to": [
+    "public/native-lab/THIRD_PARTY_NOTICES.md"
+   ]
+  },
+  {
+   "file": "assets-audio-v4-actions.flac",
+   "size": 3496154,
+   "sha": "aa75d65c53a7e7d0f127a2a942448b6f92c54a37",
+   "to": [
+    "public/native-lab/assets-audio-v4-actions.flac"
+   ]
+  },
+  {
+   "file": "assets-audio-v4.json",
+   "size": 58341,
+   "sha": "da4e4f1230cb000fc47bb9b987530dc7f4ac3282",
+   "to": [
+    "public/native-lab/assets-audio-v4.json"
+   ]
+  },
+  {
+   "file": "assets-fuel-mask.png",
+   "size": 20554,
+   "sha": "b631e1efe3e1436b3f3b2da050aff08b54c4a0c5",
+   "to": [
+    "public/native-lab/assets-fuel-mask.png"
+   ]
+  },
+  {
+   "file": "assets-lobby-copy.wav",
+   "size": 796388,
+   "sha": "7132f53c208dc3dd0123eabfaa9b2af0053b4b67",
+   "to": [
+    "public/native-lab/assets-lobby-copy.wav"
+   ]
+  },
+  {
+   "file": "assets-lobby-leave.ogg",
+   "size": 5332,
+   "sha": "c3580607978ec5b3aa629feee2d095a800e4a3b6",
+   "to": [
+    "public/native-lab/assets-lobby-leave.ogg"
+   ]
+  },
+  {
+   "file": "assets-lobby-options.wav",
+   "size": 547900,
+   "sha": "92ab7d55a49c9ab247f66c6772e5705df6cec1dd",
+   "to": [
+    "public/native-lab/assets-lobby-options.wav"
+   ]
+  },
+  {
+   "file": "assets-lobby-spawn.json",
+   "size": 9991,
+   "sha": "57472936617d36107c4de1fa4ad622936de0e891",
+   "to": [
+    "public/native-lab/assets-lobby-spawn.json"
+   ]
+  },
+  {
+   "file": "assets-lobby-spawn.ogg",
+   "size": 25709,
+   "sha": "dd8fcb59f4c114ef58b68475447e9cd7d8b03b23",
+   "to": [
+    "public/native-lab/assets-lobby-spawn.ogg"
+   ]
+  },
+  {
+   "file": "assets-lobby-spawn.png",
+   "size": 489329,
+   "sha": "917058402486824d4f7b4c5bb19e92cce127aa32",
+   "to": [
+    "public/native-lab/assets-lobby-spawn.png"
+   ]
+  },
+  {
+   "file": "assets-lobby-timeout.wav",
+   "size": 415864,
+   "sha": "b45741df3ea326faf318e60a804d2f35f4ae30e6",
+   "to": [
+    "public/native-lab/assets-lobby-timeout.wav"
+   ]
+  },
+  {
+   "file": "assets-sfx-acid1.ogg",
+   "size": 15042,
+   "sha": "dd290cdbe8f3f40d1fc3039db6bea76f84753e33",
+   "to": [
+    "public/native-lab/assets-sfx-acid1.ogg"
+   ]
+  },
+  {
+   "file": "assets-sfx-acid2.ogg",
+   "size": 11024,
+   "sha": "9632f8103152df61ae2382ae605af99179f035e8",
+   "to": [
+    "public/native-lab/assets-sfx-acid2.ogg"
+   ]
+  },
+  {
+   "file": "assets-sfx-ladderDown.wav",
+   "size": 72356,
+   "sha": "4a4e30d8b45b506cb796187b72a43720f6e029a7",
+   "to": [
+    "public/native-lab/assets-sfx-ladderDown.wav"
+   ]
+  },
+  {
+   "file": "assets-sfx-ladderUp.wav",
+   "size": 462538,
+   "sha": "39374982ed003704b0adfbfaa93edfaadae6a4f0",
+   "to": [
+    "public/native-lab/assets-sfx-ladderUp.wav"
+   ]
+  },
+  {
+   "file": "assets-sfx-platformMove.wav",
+   "size": 869172,
+   "sha": "0a94859b8975b26dd9d828b62fca3eb3e98e933d",
+   "to": [
+    "public/native-lab/assets-sfx-platformMove.wav"
+   ]
+  },
+  {
+   "file": "assets-sfx-roleImpostor.ogg",
+   "size": 147385,
+   "sha": "cdac2204440c2ccd67dbbbac1395a53382542228",
+   "to": [
+    "public/native-lab/assets-sfx-roleImpostor.ogg"
+   ]
+  },
+  {
+   "file": "assets-sfx-roleScientist.ogg",
+   "size": 73798,
+   "sha": "66b7528ebe8f3bd79d2067f9776968af3cde7b76",
+   "to": [
+    "public/native-lab/assets-sfx-roleScientist.ogg"
+   ]
+  },
+  {
+   "file": "assets-sfx-roleShapeshifter.ogg",
+   "size": 134525,
+   "sha": "daed01a30a1bce41361ca74f85b1a1556a09f208",
+   "to": [
+    "public/native-lab/assets-sfx-roleShapeshifter.ogg"
+   ]
+  },
+  {
+   "file": "assets-sfx.json",
+   "size": 19430,
+   "sha": "db9300c3ea37f7d9aef74e78c5169c97738f2427",
+   "to": [
+    "public/native-lab/assets-sfx.json"
+   ]
+  },
+  {
+   "file": "assets-sfx.wav",
+   "size": 7683418,
+   "sha": "19262d5bc37d1d96e7fd76f900f1c81503bf5435",
+   "to": [
+    "public/native-lab/assets-sfx.wav"
+   ]
+  },
+  {
+   "file": "assets-user-scanReference.mp3",
+   "size": 205835,
+   "sha": "87679ff80d20b2ae80cb86d431fb5d7d281b8da0",
+   "to": [
+    "public/native-lab/assets-user-scanReference.mp3"
+   ]
+  },
+  {
+   "file": "audio.js",
+   "size": 10013,
+   "sha": "9a3b54802d3a018d2d971cf594ef121788d16584",
+   "to": [
+    "public/native-lab/audio.js"
+   ]
+  },
+  {
+   "file": "native-controls-core.js",
+   "size": 15142,
+   "sha": "41956df285dc82483b9f1fcfac5b2ff946a52471",
+   "to": [
+    "public/native-lab/native-controls-core.js"
+   ]
+  },
+  {
+   "file": "native-controls-more.js",
+   "size": 21120,
+   "sha": "869fcb5a08679e3241b395f09df47a99fca857bc",
+   "to": [
+    "public/native-lab/native-controls-more.js"
+   ]
+  },
+  {
+   "file": "native-controls-refined.js",
+   "size": 16793,
+   "sha": "3e45e75cdb9c3e14b8df166249c89cea8f59a674",
+   "to": [
+    "public/native-lab/native-controls-refined.js"
+   ]
+  },
+  {
+   "file": "native-task-runtime.js",
+   "size": 2701,
+   "sha": "c77c452b9cc2e8082ae4e873931b6be98c0955f9",
+   "to": [
+    "public/native-lab/native-task-runtime.js"
+   ]
+  },
+  {
+   "file": "native-task-view.js",
+   "size": 9732,
+   "sha": "159d13abf1ee8157231ee45ce1a1932821bc0678",
+   "to": [
+    "public/native-lab/native-task-view.js"
+   ]
+  },
+  {
+   "file": "styles.css",
+   "size": 30162,
+   "sha": "14cf75657567178cbaede6421e6dbaf8da35ed4d",
+   "to": [
+    "public/native-lab/styles.css"
+   ]
+  },
+  {
+   "file": "task-geometry.js",
+   "size": 810,
+   "sha": "1656825fee2226c4222a23bf295a9476b5927037",
+   "to": [
+    "public/native-lab/task-geometry.js"
+   ]
+  },
+  {
+   "file": "task-panels.js",
+   "size": 21724,
+   "sha": "3eced7f2a057bfaf4add2e514bae1858178cae5b",
+   "to": [
+    "public/native-lab/task-panels.js"
+   ]
+  },
+  {
+   "file": "v10.css",
+   "size": 1478,
+   "sha": "bd70470647ec2091b94f6e7fc0a05aa81623ce19",
+   "to": [
+    "public/native-lab/v10.css"
+   ]
+  },
+  {
+   "file": "v2.css",
+   "size": 8503,
+   "sha": "e3f1571b11f0c7315e195ad19ce1c254b5be4593",
+   "to": [
+    "public/native-lab/v2.css"
+   ]
+  },
+  {
+   "file": "v3.css",
+   "size": 21613,
+   "sha": "bd1a4cecad146eeb9ee4d0d37f92d690cfffabba",
+   "to": [
+    "public/native-lab/v3.css"
+   ]
+  },
+  {
+   "file": "v4.css",
+   "size": 11787,
+   "sha": "502cda08a3f3cec1e602da21af33dd4c5f6a38e0",
+   "to": [
+    "public/native-lab/v4.css"
+   ]
+  },
+  {
+   "file": "v5.css",
+   "size": 9063,
+   "sha": "9193e9d12b08bd3cdb38691b93ebdf173c580991",
+   "to": [
+    "public/native-lab/v5.css"
+   ]
+  },
+  {
+   "file": "v6.css",
+   "size": 16538,
+   "sha": "95810a98f09afe1b6000fae684528dd8bb55b995",
+   "to": [
+    "public/native-lab/v6.css"
+   ]
+  },
+  {
+   "file": "v9.css",
+   "size": 3231,
+   "sha": "e4fd174ab29eda351f849616a55c6fa9102f0d31",
+   "to": [
+    "public/native-lab/v9.css"
+   ]
+  },
+  {
+   "file": "assets-lights-v4.json",
+   "size": 2983,
+   "sha": "eb8e2442994b4843f317b8674bdf3c4170f95922",
+   "to": [
+    "public/native-lab/assets-lights-v4.json"
+   ]
+  },
+  {
+   "file": "assets-lights-v4.png",
+   "size": 43044,
+   "sha": "fbd4703c652c6e7fa5738ed4a869e23ed64c45db",
+   "to": [
+    "public/native-lab/assets-lights-v4.png"
+   ]
+  },
+  {
+   "file": "assets-polus-door-breaker.png",
+   "size": 1657,
+   "sha": "c0df5c572c8b30275f65216dd6b6280a3a1f3ad5",
+   "to": [
+    "public/native-lab/assets-polus-door-breaker.png"
+   ]
+  },
+  {
+   "file": "assets-polus-door-panel.png",
+   "size": 36385,
+   "sha": "180f2fd6e45b1e1652995a15ff584a027f133727",
+   "to": [
+    "public/native-lab/assets-polus-door-panel.png"
+   ]
+  },
+  {
+   "file": "code-repair.js",
+   "size": 1532,
+   "sha": "295b6197fdf9ca185fb33273785fc9af9a689a88",
+   "to": [
+    "public/native-lab/code-repair.js"
+   ]
+  },
+  {
+   "file": "doors.js",
+   "size": 1533,
+   "sha": "cdababe442aef85306b874c481b7f241c1fa32f3",
+   "to": [
+    "public/native-lab/doors.js"
+   ],
+   "patch": "absolute-lab-paths"
+  },
+  {
+   "file": "lights.js",
+   "size": 2253,
+   "sha": "06c396ab40919e983e6e834451e8e2bdf7758bd4",
+   "to": [
+    "public/native-lab/lights.js"
+   ],
+   "patch": "absolute-lab-paths"
+  },
+  {
+   "file": "assets-task-native-idcode.png",
+   "size": 90164,
+   "sha": "1dc669768d8222c9b4efce1b94bb865098d6d6c0",
+   "to": [
+    "public/task-assets/assets-task-native-idcode.png"
+   ]
+  }
+ ]
+}

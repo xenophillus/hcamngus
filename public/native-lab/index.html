@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" /><title>
+    Healthcare Crew • Native Task Lab</title
+  ><link rel="stylesheet" href="styles.css" /><link rel="stylesheet" href="v10.css" /><link
+    rel="stylesheet"
+    href="v2.css"
+  /><link rel="stylesheet" href="v3.css" /><link rel="stylesheet" href="v4.css" /><link
+    rel="stylesheet"
+    href="v5.css"
+  /><link rel="stylesheet" href="v6.css" /><link rel="stylesheet" href="v9.css" /><style>
+    html,
+    body {
+      height: auto !important;
+      min-height: 100%;
+      overflow: auto !important;
+      margin: 0;
+      background: #101827;
+      color: #edf5ff;
+      font: 16px system-ui;
+    }
+    #lab {
+      max-width: 1150px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+    #lab header {
+      position: static !important;
+      display: block !important;
+      background: none !important;
+      padding: 0 !important;
+    }
+    #lab h1 {
+      font-size: 29px;
+      margin: 12px 0;
+    }
+    #lab p {
+      line-height: 1.5;
+    }
+    #lab a {
+      color: #91e9df;
+    }
+    #labcontrols {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+      margin: 14px 0;
+    }
+    #labcontrols button,
+    #labcontrols select {
+      font: inherit;
+      color: white;
+      background: #2a4255;
+      border: 2px solid #7a97ad;
+      border-radius: 8px;
+      padding: 10px;
+    }
+    #labcontrols select {
+      max-width: 100%;
+    }
+    #taskroot {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 440px;
+      padding: 15px;
+      border: 2px solid #60798e;
+      border-radius: 14px;
+      background: #111927;
+      overflow: visible;
+    }
+    #taskroot h2 {
+      margin: 10px 0;
+      color: white;
+      font-size: 24px;
+    }
+    #taskroot .close-modal {
+      position: absolute;
+      top: 5px;
+      right: 5px;
+      z-index: 100;
+    }
+    #taskroot .native-interaction-board,
+    #taskroot .task-board {
+      position: relative;
+      margin: auto;
+      max-width: 100%;
+      flex: none;
+    }
+    #taskroot .task-hit {
+      position: absolute;
+      touch-action: none;
+      cursor: pointer;
+      background: transparent;
+      border: 0;
+      padding: 0;
+      margin: 0;
+      box-shadow: none;
+      transform: none;
+    }
+    #taskroot .task-hit:focus-visible {
+      outline: 2px solid #ffec9e;
+    }
+    #taskroot .task-sprite {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      pointer-events: none;
+    }
+    #taskroot .original-panel {
+      display: block;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+    #taskroot .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      clip-path: inset(50%);
+      overflow: hidden;
+    }
+    #labstatus {
+      min-height: 24px;
+      color: #a1f7b7;
+      font-weight: bold;
+    }
+    #taskroot .authentic-task canvas {
+      max-width: 100%;
+    }
+    #taskroot .task-status {
+      position: static !important;
+      margin-top: 12px;
+      text-align: center;
+    }
+    #taskroot .wire-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+    #taskroot .native-interaction-board canvas {
+      display: block;
+    }
+    #taskroot button {
+      box-sizing: border-box;
+    }
+    #taskroot .native-art-hit {
+      color: transparent;
+    }
+    #taskroot .close-modal {
+      background: #263d50;
+      color: #fff;
+      border: 1px solid #9aafbd;
+      border-radius: 6px;
+      width: 32px;
+      height: 32px;
+      font: 24px Arial;
+    }
+    #taskroot .task-board {
+      width: 100%;
+    }
+    #labfooter {
+      font-size: 12px;
+      color: #adbdcd;
+      margin: 16px 0;
+    }
+    #taskroot .task-hit.native-art-hit {
+      opacity: 1;
+    }
+  </style>
+  <main id="lab">
+    <header>
+      <a href="/">← Healthcare Crew</a>
+      <p><a href="sabotage.html">Open Sabotage Practice Lab →</a></p>
+      <h1>Original Task Practice Lab</h1>
+      <p>
+        Test the imported mini-games in their original form before we adapt them to healthcare careers. Select
+        a task and interact with the actual equipment.
+      </p>
+    </header>
+    <div id="labcontrols">
+      <label for="taskselect">Task</label
+      ><select id="taskselect"></select
+      ><button id="launch">Open task</button><button id="replay">Restart</button
+      ><label><input id="sound" type="checkbox" checked /> Sound</label>
+    </div>
+    <p id="labstatus" role="status">Loading original task assets…</p>
+    <section id="taskroot"></section>
+    <footer id="labfooter">
+      Original artwork and audio © Innersloth LLC. Runtime adapted from
+      <a href="https://github.com/Infinity-DJ-Gaming/among-us-browser-game"
+        >Infinity-DJ-Gaming's unofficial fan project</a
+      >, pinned to 8d338e03. Offline task practice only; no accounts, matchmaking, or student data.
+    </footer>
+  </main>
+  <script type="module" src="lab.js"></script>
+</html>
