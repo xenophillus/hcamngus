@@ -1,19 +1,21 @@
 import Phaser from 'phaser';
-import Sortable from 'sortablejs';
+import bank from './content/career-bank.json';
+import { createMissionEngine, checkAnswer, newCrewCode, normalizeCrewCode } from './content/missions.js';
+import { renderMission } from './content/render.js';
 const $ = (id) => document.getElementById(id),
   rooms = [
-    ['MEDBAY', 'Identity scan', 2370, 1250],
-    ['ELECTRICAL', 'Reconnect records', 2430, 2150],
-    ['ADMIN', 'Personnel assignment', 3880, 1700],
-    ['COMMS', 'Emergency meeting', 3890, 2650],
-    ['ADMIN · ID READER', 'Swipe Card', 4112, 1648],
-    ['STORAGE', 'Download Data', 3152, 2608],
-    ['WEAPONS', 'Unlock Manifolds', 4528, 752],
-    ['ELECTRICAL · POWER', 'Divert Power', 2480, 1776],
-    ['NAVIGATION', 'Chart Course', 5456, 1424],
-    ['O2', 'Enter Code', 4240, 1264],
-    ['REACTOR', 'Start Reactor', 944, 1072],
-    ['UPPER ENGINE', 'Inspect Sample', 1456, 912],
+    ['MEDBAY', 'Crack the pay vault', 2370, 1250],
+    ['ELECTRICAL', 'Connect IV lines', 2430, 2150],
+    ['ADMIN', 'Sort supply packages', 3880, 1700],
+    ['COMMS', 'Set the growth throttle', 3890, 2650],
+    ['ADMIN · ID READER', 'Scan crew badges', 4112, 1648],
+    ['STORAGE', 'Grab sample capsules', 3152, 2608],
+    ['WEAPONS', 'Stack the cargo', 4528, 752],
+    ['ELECTRICAL · POWER', 'Catch supply drops', 2480, 1776],
+    ['NAVIGATION', 'Launch the shuttles', 5456, 1424],
+    ['O2', 'Set the pressure valves', 4240, 1264],
+    ['REACTOR', 'Clear the asteroid field', 944, 1072],
+    ['UPPER ENGINE', 'Set the engine throttle', 1456, 912],
   ];
 const crewColors = [
   'banana',
@@ -41,20 +43,45 @@ try {
   if (crewColors.includes(saved)) crewColor = saved;
 } catch {}
 const RANGE = 150;
-let done = [];
+// Crew code: from ?crew= (a teacher can hand one out) or saved in this
+// browser, otherwise new. The code alone decides the student's missions.
+const STORE = 'healthcrew-v2';
+const params = new URLSearchParams(location.search);
+let progress = {};
 try {
-  done = JSON.parse(localStorage.getItem('healthcrew-v1') || '[]').filter(
-    (v, i, a) => Number.isInteger(v) && v >= 0 && v < 12 && a.indexOf(v) === i,
-  );
+  progress = JSON.parse(localStorage.getItem(STORE) || '{}') || {};
 } catch {}
+const level = params.get('level') === 'challenge' ? 'challenge' : 'standard';
+const urlCode = normalizeCrewCode(params.get('crew'));
+if (urlCode && urlCode !== progress.code) progress = { code: urlCode };
+if (!normalizeCrewCode(progress.code)) progress = { code: newCrewCode() };
+if (progress.level !== level) progress = { code: progress.code, level };
+progress.mistakes ||= {};
+const missionSet = createMissionEngine(bank).generate(progress.code, level);
+const missionByStation = Object.fromEntries(missionSet.missions.map((m) => [m.station, m]));
+const assigned = missionSet.missions.map((m) => m.station);
+let done = (Array.isArray(progress.done) ? progress.done : []).filter(
+  (v, i, a) => assigned.includes(v) && a.indexOf(v) === i,
+);
+function saveProgress() {
+  progress.done = done;
+  try {
+    localStorage.setItem(STORE, JSON.stringify(progress));
+  } catch {}
+}
+saveProgress();
 let scene,
   active = -1,
-  sorters = [],
-  choice = -1,
-  pairs = {},
-  drag = null,
-  near = -1,
-  wireCleanup = () => {};
+  near = -1;
+// Automated play-tests (scripts/play-test.mjs) jump the crewmate to a station.
+if (params.has('playtest'))
+  window.healthCrewPlaytest = {
+    missions: () => missionSet,
+    goTo(i) {
+      scene.player.setPosition(rooms[i][2], rooms[i][3] + 40);
+      proximity();
+    },
+  };
 function inRange(i) {
   return (
     !!scene?.player &&
@@ -62,12 +89,13 @@ function inRange(i) {
   );
 }
 function refresh() {
-  $('count').textContent = done.length + ' / ' + rooms.length + ' TASKS COMPLETE';
-  $('progress').max = rooms.length;
+  $('count').textContent = done.length + ' / ' + assigned.length + ' TASKS COMPLETE';
+  $('progress').max = assigned.length;
   $('progress').value = done.length;
-  $('status').textContent = done.length === rooms.length ? 'VICTORY — all systems restored!' : '';
+  $('status').textContent = done.length === assigned.length ? 'VICTORY — all missions complete!' : '';
   scene?.markers?.forEach((t, i) =>
     t
+      .setVisible(assigned.includes(i))
       .setText(done.includes(i) ? '✓' : '!')
       .setColor(done.includes(i) ? '#8ff5a5' : inRange(i) ? '#fff59d' : '#b0b6bf'),
   );
@@ -79,7 +107,7 @@ function proximity() {
         i,
         d: scene?.player ? Math.hypot(scene.player.x - r[2], scene.player.y - r[3]) : Infinity,
       }))
-      .filter((r) => r.d <= RANGE)
+      .filter((r) => r.d <= RANGE && assigned.includes(r.i))
       .sort((a, b) => a.d - b.d)[0]?.i ?? -1;
   if (n === near) return;
   near = n;
@@ -138,33 +166,21 @@ const shipData = {
       name: 'Lights',
       x: 2490,
       y: 1775,
-      question: 'Which professional specializes in diagnostic medical images?',
-      options: ['Radiologic Technologist', 'Physical Therapist', 'Pharmacist'],
-      correct: 0,
     },
     {
       name: 'Reactor',
       x: 950,
       y: 1070,
-      question: 'Which pathway includes the development of new medical treatments?',
-      options: ['Support Services', 'Biotechnology Research & Development', 'Health Informatics'],
-      correct: 1,
     },
     {
       name: 'Oxygen',
       x: 4250,
       y: 1260,
-      question: 'Which professional manages mechanical ventilation?',
-      options: ['Dietitian', 'Pharmacist', 'Respiratory Therapist'],
-      correct: 2,
     },
     {
       name: 'Communications',
       x: 3900,
       y: 2600,
-      question: 'Which pathway is responsible for healthcare information management?',
-      options: ['Health Informatics', 'Diagnostic Services', 'Therapeutic Services'],
-      correct: 0,
     },
   ],
 };
@@ -188,7 +204,7 @@ function installFeatures(sc) {
   const tools = document.createElement('div');
   tools.id = 'shiptools';
   tools.innerHTML =
-    '<button id="fmap">Map [M]</button><button id="fvent" disabled>Vent [V]</button><button id="fmeeting" disabled>Emergency [R]</button><button id="fsecurity" disabled>Security [C]</button><button id="fdoor" disabled>Door [D]</button><button id="fsab">Sabotage drill [F]</button><button id="frepair" disabled>Repair [G]</button>';
+    '<button id="fmap">Map [M]</button><button id="fvent" disabled>Vent [V]</button><button id="fmeeting" disabled>Crew Briefing [R]</button><button id="fsecurity" disabled>Security [C]</button><button id="fdoor" disabled>Door [D]</button><button id="fsab">Sabotage drill [F]</button><button id="frepair" disabled>Repair [G]</button>';
   $('game').after(tools);
   const st = document.createElement('p');
   st.id = 'featurestatus';
@@ -286,7 +302,12 @@ function installFeatures(sc) {
 
 // Lights sabotage: a soft round field of view around the player that shrinks
 // when the lights go out and grows back once they are repaired.
-const VISION = { dark: 340, full: 1100, cover: 2.6, shade: 'rgba(5, 9, 20, 0.92)' };
+const VISION = {
+  dark: 340,
+  full: 1100,
+  cover: 2.6,
+  shade: 'rgba(5, 9, 20, 0.92)',
+};
 function createVision(sc) {
   const size = 1024,
     tex = sc.textures.createCanvas('vision-mask', size, size),
@@ -368,15 +389,16 @@ function showMap() {
       '%" alt="">',
   ).join('');
   let marks = rooms
-    .map(
-      (r, i) =>
-        '<span class="taskdot" style="left:' +
-        (r[2] / 5792) * 100 +
-        '%;top:' +
-        (r[3] / 3168) * 100 +
-        '%">' +
-        (done.includes(i) ? '✓' : '!') +
-        '</span>',
+    .map((r, i) =>
+      !assigned.includes(i)
+        ? ''
+        : '<span class="taskdot" style="left:' +
+          (r[2] / 5792) * 100 +
+          '%;top:' +
+          (r[3] / 3168) * 100 +
+          '%">' +
+          (done.includes(i) ? '✓' : '!') +
+          '</span>',
     )
     .join('');
   if (emergencyState) {
@@ -462,29 +484,15 @@ function exitVent() {
 function emergency() {
   if (dist(3315, 800) > 150 || menuOpen || cameraMode || ventIndex >= 0) return;
   meeting = true;
-  let statements = [
-    'Health Informatics manages health information.',
-    'Diagnostic Services produces information used in diagnosis.',
-    'Pharmacists primarily perform diagnostic imaging.',
-    'Therapeutic Services provides patient care and treatment.',
-  ];
+  // Crew Briefing: a pause to review the mission list. No voting, no impostors.
   openOverlay(
-    '<h2 style="color:#ff9b9b">EMERGENCY MEETING</h2><p>Practice vote: identify the inaccurate statement.</p>' +
-      statements
-        .map(
-          (s, i) => '<button data-vote="' + i + '" style="display:block;text-align:left">' + s + '</button>',
-        )
+    '<h2 style="color:#ffe59a">CREW BRIEFING</h2><p>Crew code <strong>' +
+      missionSet.code +
+      '</strong>. Your missions, and which are complete:</p><ul>' +
+      assigned
+        .map((i) => '<li>' + (done.includes(i) ? '✓ ' : '○ ') + rooms[i][0] + ' · ' + rooms[i][1] + '</li>')
         .join('') +
-      '<p id="votefeed" role="status"></p><button id="closef">Return to ship</button>',
-  );
-  document.querySelectorAll('[data-vote]').forEach(
-    (b) =>
-      (b.onclick = () => {
-        $('votefeed').textContent =
-          +b.dataset.vote === 2
-            ? 'Correct. That crewmate was the impostor.'
-            : 'Incorrect. Review the career descriptions.';
-      }),
+      '</ul><p>Every mission needs a fact from the Career Explorer. Plan your route, then return to your stations.</p><button id="closef">Return to ship</button>',
   );
   $('closef').onclick = closeOverlay;
 }
@@ -550,34 +558,8 @@ function startSabotage() {
   );
   $('closef').onclick = closeOverlay;
 }
-function repair() {
-  return;
-  if (!sabotage || dist(sabotage.x, sabotage.y) > 160 || menuOpen || cameraMode || ventIndex >= 0) return;
-  let s = sabotage;
-  openOverlay(
-    '<h2>Repair ' +
-      s.name +
-      '</h2><p>' +
-      s.question +
-      '</p>' +
-      s.options.map((v, i) => '<button data-repair="' + i + '">' + v + '</button>').join('') +
-      '<p id="repairfeed" role="status"></p><button id="closef">Back</button>',
-  );
-  document.querySelectorAll('[data-repair]').forEach(
-    (b) =>
-      (b.onclick = () => {
-        if (+b.dataset.repair !== s.correct) {
-          $('repairfeed').textContent = 'Incorrect. Investigate and try again.';
-          return;
-        }
-        sabotage = null;
-        feat.repair.setVisible(false);
-        $('repairfeed').textContent = 'SYSTEM RESTORED';
-        document.querySelectorAll('[data-repair]').forEach((v) => (v.disabled = true));
-      }),
-  );
-  $('closef').onclick = closeOverlay;
-}
+// The drill's repair key is handled by the map sabotage system (see repairMap).
+function repair() {}
 function featureTick(delta) {
   if (!featureScene) return false;
   let s = featureScene,
@@ -609,7 +591,7 @@ function featureTick(delta) {
         : nearVent() >= 0
           ? 'Vent available [V]'
           : dist(3315, 800) <= 150
-            ? 'Emergency button available [R]'
+            ? 'Crew Briefing available [R]'
             : dist(1830, 1180) <= 160
               ? 'Security available [C]'
               : 'Explore the ship. Press M for map.';
@@ -632,7 +614,10 @@ class Ship extends Phaser.Scene {
     for (let i = 0; i < 4; i++) this.load.image('skeld' + i, '/art/skeld-' + i + '.png');
     this.load.json('nav', '/art/skeld-nav.json');
     for (const c of crewColors)
-      this.load.spritesheet('native-' + c, '/art/crew/' + c + '.png', { frameWidth: 96, frameHeight: 112 });
+      this.load.spritesheet('native-' + c, '/art/crew/' + c + '.png', {
+        frameWidth: 96,
+        frameHeight: 112,
+      });
   }
   create() {
     scene = this;
@@ -674,7 +659,10 @@ class Ship extends Phaser.Scene {
     for (const c of crewColors)
       this.anims.create({
         key: 'walk-' + c,
-        frames: this.anims.generateFrameNumbers('native-' + c, { start: 1, end: 12 }),
+        frames: this.anims.generateFrameNumbers('native-' + c, {
+          start: 1,
+          end: 12,
+        }),
         frameRate: 24,
         repeat: -1,
       });
@@ -734,10 +722,16 @@ class Ship extends Phaser.Scene {
     if (Phaser.Input.Keyboard.JustDown(k.E) && near >= 0) open(near);
   }
 }
-$('rooms').innerHTML = rooms
+$('rooms').innerHTML = assigned
   .map(
-    (r, i) =>
-      '<button disabled style="opacity:.4;cursor:not-allowed" data-room="' + i + '">' + r[0] + '</button>',
+    (i) =>
+      '<button disabled style="opacity:.4;cursor:not-allowed" data-room="' +
+      i +
+      '">' +
+      rooms[i][0] +
+      ' · ' +
+      rooms[i][1] +
+      '</button>',
   )
   .join('');
 document.querySelectorAll('[data-room]').forEach((b) => (b.onclick = () => open(+b.dataset.room)));
@@ -803,664 +797,117 @@ new Phaser.Game({
   scene: Ship,
   backgroundColor: '#101427',
 });
-const careers = ['Radiologic Technologist', 'Physical Therapist', 'Pharmacist', 'Respiratory Therapist'],
-  duties = [
-    'Helps patients breathe',
-    'Dispenses medications',
-    'Produces diagnostic images',
-    'Restores physical movement',
-  ],
-  right = [2, 3, 1, 0],
-  paths = [
-    'Diagnostic Services',
-    'Therapeutic Services',
-    'Health Informatics',
-    'Support Services',
-    'Biotechnology Research & Development',
-  ],
-  jobs = [
-    'Radiologic Technologist',
-    'Physical Therapist',
-    'Medical Records Specialist',
-    'Sterile Processing Technician',
-    'Biomedical Researcher',
-  ],
-  colors = ['#e94242', '#427bea', '#e9cc42', '#e56bbe'];
 document.head.insertAdjacentHTML(
   'beforeend',
   '<style>#cablepanel{position:relative;display:grid;grid-template-columns:minmax(100px,36%) 1fr minmax(100px,36%);gap:0;padding:18px 12px;background:#202632;border:6px solid #82909e;border-radius:15px;box-shadow:inset 0 0 0 4px #101722;margin:20px 0;touch-action:none;user-select:none}#cablepanel .column{display:grid;gap:16px;z-index:2}#cablepanel .terminal{position:relative;min-height:72px;background:#101b2a;border:2px solid #5f7386;border-radius:8px;display:flex;align-items:center;padding:8px 18px;font-weight:600;font-size:clamp(11px,1.5vw,15px);color:#eef6ff}#cablepanel .left .terminal{padding-right:25px}#cablepanel .right .terminal{padding-left:25px}#cablepanel .plug,#cablepanel .socket{position:absolute;top:50%;transform:translateY(-50%);width:24px;height:24px;display:block;border-radius:50%;margin:0;padding:0;box-shadow:0 0 0 2px #111720;touch-action:none}#cablepanel .plug{right:-12px;border:4px solid #131923;background:var(--wire);cursor:grab}#cablepanel .plug:active{cursor:grabbing}#cablepanel .socket{left:-12px;background:#0a1019;border:4px solid #95a6b5;pointer-events:none}#cablepanel .socket.target{border-color:#e9ffcf;box-shadow:0 0 9px #e9ffcf}#cablepanel .socket.connected{background:#9bb9aa}#cablepanel svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3;overflow:visible}</style>',
 );
-let wireLeft = [0, 1, 2, 3],
-  wireRight = [0, 1, 2, 3];
-function shuffle(a) {
-  for (let i = a.length - 1; i > 0; i--) {
-    let j = Math.floor(Math.random() * (i + 1));
-    [a[i], a[j]] = [a[j], a[i]];
-  }
-  return a;
-}
-function wireMarkup() {
-  wireLeft = shuffle([0, 1, 2, 3]);
-  wireRight = shuffle([0, 1, 2, 3]);
+
+// ---- Missions --------------------------------------------------------------
+// Each station draws its content from the career bank through the mission
+// engine (src/content/). Every student gets 8 of the 12 stations, with their
+// own careers and answers, derived from their crew code.
+function missionPanelHead(i, m) {
   return (
-    '<div id="cablepanel"><div class="column left">' +
-    wireLeft
-      .map(
-        (i) =>
-          '<div class="terminal">' +
-          careers[i] +
-          '<button type="button" class="plug" data-plug="' +
-          i +
-          '" aria-label="Hold and drag cable for ' +
-          c +
-          '" style="--wire:' +
-          colors[i] +
-          '"></button></div>',
-      )
-      .join('') +
-    '</div><div></div><div class="column right">' +
-    wireRight
-      .map(
-        (i) =>
-          '<div class="terminal"><span class="socket" data-socket="' + i + '"></span>' + duties[i] + '</div>',
-      )
-      .join('') +
-    '</div><svg id="lines" aria-hidden="true"></svg></div><button id="clear">Clear wires</button><p id="wirehint" role="status">Hold a colored plug and drag it to a matching socket.</p>'
+    '<button id="back">← Ship map</button><div class="native-career-head"><div><small>CAREER MISSION • ' +
+    rooms[i][0] +
+    '</small><h2>' +
+    rooms[i][1] +
+    '</h2></div></div><p id="career-prompt"></p><a href="https://healthcare-career-explorer.vercel.app/" target="_blank" rel="noopener">Investigate Career Explorer ↗</a>'
   );
 }
-function center(el) {
-  let b = el.getBoundingClientRect();
-  return { x: b.left + b.width / 2, y: b.top + b.height / 2, r: b.width / 2 };
-}
-function targetAt(x, y) {
-  return [...document.querySelectorAll('[data-socket]')].find((el) => {
-    let p = center(el);
-    return Math.hypot(p.x - x, p.y - y) <= Math.min(p.r, 12);
-  });
-}
-function paint() {
-  if (!$('cablepanel')) return;
-  let b = $('cablepanel').getBoundingClientRect(),
-    svg = $('lines');
-  let sb = svg.getBoundingClientRect();
-  svg.setAttribute('viewBox', '0 0 ' + sb.width + ' ' + sb.height);
-  function path(i, p, loose) {
-    let a = center(document.querySelector('[data-plug="' + i + '"]')),
-      x = a.x - sb.left,
-      y = a.y - sb.top,
-      X = p.x - sb.left,
-      Y = p.y - sb.top,
-      m = (x + X) / 2,
-      d = 'M' + x + ' ' + y + ' C' + m + ' ' + y + ',' + m + ' ' + Y + ',' + X + ' ' + Y;
-    return (
-      '<path d="' +
-      d +
-      '" fill="none" stroke="#101622" stroke-width="12" stroke-linecap="round"/><path d="' +
-      d +
-      '" fill="none" stroke="' +
-      colors[i] +
-      '" stroke-width="7" stroke-linecap="round"/>' +
-      (loose
-        ? '<circle cx="' +
-          X +
-          '" cy="' +
-          Y +
-          '" r="8" fill="' +
-          colors[i] +
-          '" stroke="#101622" stroke-width="3"/>'
-        : '')
-    );
-  }
-  svg.innerHTML =
-    Object.entries(pairs)
-      .map(([i, j]) => path(i, center(document.querySelector('[data-socket="' + j + '"]')), false))
-      .join('') + (drag ? path(drag.i, drag, true) : '');
-  let target = drag ? targetAt(drag.x, drag.y) : null;
-  document.querySelectorAll('[data-socket]').forEach((s) => {
-    s.classList.toggle('target', s === target);
-    s.classList.toggle('connected', Object.values(pairs).includes(+s.dataset.socket));
-  });
-}
-function setupWires() {
-  let panel = $('cablepanel');
-  function cancel() {
-    if (!drag) return;
-    drag = null;
-    paint();
-    $('wirehint').textContent = 'Cable released. Hold a plug and try again.';
-  }
-  function move(e) {
-    if (!drag || e.pointerId !== drag.id) return;
-    if (e.pointerType === 'mouse' && !(e.buttons & 1)) {
-      cancel();
-      return;
-    }
-    e.preventDefault();
-    drag.x = e.clientX;
-    drag.y = e.clientY;
-    paint();
-  }
-  function release(e) {
-    if (!drag || e.pointerId !== drag.id) return;
-    let d = drag,
-      target = targetAt(e.clientX, e.clientY);
-    drag = null;
-    if (target && Math.hypot(e.clientX - d.startX, e.clientY - d.startY) > 8) {
-      let j = +target.dataset.socket;
-      Object.keys(pairs).forEach((k) => {
-        if (pairs[k] === j) delete pairs[k];
-      });
-      pairs[d.i] = j;
-      $('wirehint').textContent = 'Cable connected. ' + Object.keys(pairs).length + ' / 4 connected.';
-    } else $('wirehint').textContent = 'Missed the socket. Drag the plug directly into its center.';
-    paint();
-  }
-  panel.querySelectorAll('[data-plug]').forEach((p) => {
-    p.addEventListener('pointerdown', (e) => {
-      if (drag || !e.isPrimary || e.button !== 0) return;
-      e.preventDefault();
-      let i = +p.dataset.plug;
-      delete pairs[i];
-      drag = { i, id: e.pointerId, x: e.clientX, y: e.clientY, startX: e.clientX, startY: e.clientY };
-      p.setPointerCapture(e.pointerId);
-      $('wirehint').textContent = 'Keep holding the cable. Release inside a socket.';
-      paint();
-    });
-    p.addEventListener('pointermove', move);
-    p.addEventListener('pointerup', release);
-    p.addEventListener('pointercancel', cancel);
-    p.addEventListener('lostpointercapture', cancel);
-  });
-  window.addEventListener('blur', cancel);
-  window.addEventListener('resize', paint);
-  $('clear').onclick = () => {
-    drag = null;
-    pairs = {};
-    paint();
-    $('wirehint').textContent = 'All cables disconnected.';
-  };
-  wireCleanup = () => {
-    window.removeEventListener('blur', cancel);
-    window.removeEventListener('resize', paint);
-    drag = null;
-  };
-  paint();
-}
+let missionUI = null,
+  cooldownTimer = 0,
+  lockedUntil = 0;
 function open(i) {
   if (emergencyState) return;
   if (active >= 0 || menuOpen || cameraMode || ventIndex >= 0 || !inRange(i) || near !== i) return;
-  if (i >= 4) {
-    openCareerTask(i);
-    return;
-  }
+  const m = missionByStation[i];
+  if (!m) return;
   active = i;
+  lockedUntil = 0;
   scene.player.setVelocity(0);
-  choice = -1;
-  pairs = {};
-  drag = null;
   $('home').hidden = true;
   $('task').hidden = false;
-  let body = '',
-    prompt = '';
-  if (i === 0) {
-    prompt = 'Identify the professional who manages mechanical ventilation.';
-    body = careers.map((v, j) => '<button data-choice="' + j + '">' + v + '</button>').join('');
-  }
-  if (i === 1) {
-    prompt =
-      'Hold down a colored cable plug, drag it to the matching responsibility, and release it precisely inside the socket.';
-    body = wireMarkup();
-  }
-  if (i === 2) {
-    prompt =
-      'Drag personnel records into their correct pathways, or select a record and click a destination.';
-    body =
-      '<div class="slot"><strong>Unassigned records</strong><div class="list" id="pool">' +
-      [3, 1, 4, 0, 2]
-        .map(
-          (j) => '<div tabindex="0" role="button" class="token" data-job="' + j + '">' + jobs[j] + '</div>',
-        )
-        .join('') +
-      '</div></div>' +
-      paths
-        .map(
-          (p, j) =>
-            '<div class="slot"><button data-dest="' +
-            j +
-            '">' +
-            p +
-            '</button><div class="list" id="slot' +
-            j +
-            '" style="min-height:32px"></div></div>',
-        )
-        .join('');
-  }
-  if (i === 3) {
-    prompt = 'Vote for the impostor. Which claim is false?';
-    body = [
-      'A physical therapist restores movement.',
-      'A pharmacist manages medications.',
-      'A radiologic technologist primarily provides psychotherapy.',
-      'A respiratory therapist helps patients breathe.',
-    ]
-      .map((v, j) => '<button data-choice="' + j + '">' + v + '</button>')
-      .join('');
-  }
   $('task').innerHTML =
-    '<button id="back">← Ship map</button><h2>' +
-    rooms[i][1] +
-    '</h2><p>' +
-    prompt +
-    '</p>' +
-    body +
-    '<p><button id="verify">Verify task</button></p><p id="feedback" role="status"></p>';
+    missionPanelHead(i, m) +
+    '<div id="career-body"></div><p id="career-feedback" role="status"></p><button id="career-return" hidden>Return to ship</button>';
+  $('career-prompt').textContent = m.prompt;
   $('back').onclick = home;
-  document.querySelectorAll('[data-choice]').forEach(
-    (b) =>
-      (b.onclick = () => {
-        choice = +b.dataset.choice;
-        document.querySelectorAll('[data-choice]').forEach((x) => x.classList.toggle('selected', x === b));
-      }),
-  );
-  if (i === 1) setupWires();
-  if (i === 2) {
-    sorters = [...document.querySelectorAll('.list')].map((el) =>
-      Sortable.create(el, { group: 'personnel', animation: 180, ghostClass: 'ghost' }),
-    );
-    let token = null;
-    document.querySelectorAll('.token').forEach((t) => {
-      t.onclick = () => {
-        token = t;
-        document
-          .querySelectorAll('.token')
-          .forEach((x) => (x.style.outline = x === t ? '2px solid #8fffea' : 'none'));
-      };
-      t.onkeydown = (e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          t.click();
-        }
-      };
-    });
-    document.querySelectorAll('[data-dest]').forEach(
-      (b) =>
-        (b.onclick = () => {
-          if (token) {
-            $('slot' + b.dataset.dest).append(token);
-            token.style.outline = 'none';
-            token = null;
-          }
-        }),
-    );
+  const feedback = $('career-feedback');
+  // The mini game calls attempt() when the student finishes its action.
+  function attempt() {
+    if (active !== i || done.includes(i) || performance.now() < lockedUntil) return;
+    const response = missionUI.read();
+    if (checkAnswer(m, response)) return finishMission(i);
+    progress.mistakes[i] = (progress.mistakes[i] || 0) + 1;
+    saveProgress();
+    const body = $('career-body');
+    body.classList.remove('mission-wrong');
+    void body.offsetWidth;
+    body.classList.add('mission-wrong');
+    missionUI.reset();
+    feedback.style.color = '#ffb4a4';
+    let left = 3;
+    lockedUntil = performance.now() + 3000;
+    body.classList.add('mg-locked');
+    const tick = () => {
+      if (!feedback.isConnected) return;
+      if (left <= 0) {
+        lockedUntil = 0;
+        body.classList.remove('mg-locked');
+        feedback.textContent = 'Station reset. Check the Career Explorer and try again.';
+        return;
+      }
+      feedback.textContent = 'Incorrect — station resetting (' + left + ')…';
+      left--;
+      cooldownTimer = setTimeout(tick, 1000);
+    };
+    tick();
   }
-  $('verify').onclick = () => {
-    let ok =
-      i === 0
-        ? choice === 3
-        : i === 1
-          ? !drag && right.every((v, j) => pairs[j] === v)
-          : i === 2
-            ? jobs.every(
-                (_, j) =>
-                  $('slot' + j).children.length === 1 &&
-                  $('slot' + j).firstElementChild.dataset.job === String(j),
-              )
-            : choice === 2;
-    if (!ok) {
-      $('feedback').textContent = 'Check your research and try again.';
-      return;
-    }
-    if (!done.includes(i)) done.push(i);
-    try {
-      localStorage.setItem('healthcrew-v1', JSON.stringify(done));
-    } catch {}
-    refresh();
-    $('feedback').textContent = 'TASK COMPLETE ✓';
-    $('verify').textContent = 'Return to ship';
-    $('verify').onclick = home;
-  };
+  missionUI = renderMission($('career-body'), m, {
+    submit: attempt,
+    locked: () => active !== i || done.includes(i) || performance.now() < lockedUntil,
+  });
+  if (done.includes(i)) showComplete();
   $('back').focus();
 }
+function showComplete() {
+  $('career-feedback').textContent = 'TASK COMPLETE ✓';
+  $('career-feedback').style.color = '#8ff5a5';
+  $('career-body').classList.add('mg-done');
+  const v = $('career-return');
+  v.hidden = false;
+  // A pointer release that finished the game would otherwise count as a click on "Return".
+  const shownAt = performance.now();
+  v.onclick = () => performance.now() - shownAt > 500 && home();
+  $('career-body')
+    .querySelectorAll('button,input,select,[tabindex]')
+    .forEach((b) => (b.disabled = true));
+}
+function finishMission(i) {
+  if (!done.includes(i)) done.push(i);
+  saveProgress();
+  refresh();
+  showComplete();
+}
 function home() {
-  wireCleanup();
-  wireCleanup = () => {};
-  sorters.forEach((s) => s.destroy());
-  sorters = [];
+  clearTimeout(cooldownTimer);
+  missionUI?.cleanup();
+  missionUI = null;
   active = -1;
   $('task').hidden = true;
   $('home').hidden = false;
   refresh();
 }
 $('reset').onclick = () => {
-  if (confirm('Reset progress?')) {
+  if (confirm('Reset progress? Your missions stay the same.')) {
     done = [];
-    try {
-      localStorage.removeItem('healthcrew-v1');
-    } catch {}
+    progress.mistakes = {};
+    saveProgress();
     refresh();
   }
 };
 refresh();
-
-const extraAssets = [
-  'assets-tasks-card.png',
-  'assets-task-ui-v7.png',
-  'assets-tasks-reactor.png',
-  'assets-tasks-power.png',
-  'assets-tasks-steering.png',
-  'assets-task-native-idcode.png',
-  'assets-tasks-reactor.png',
-  'assets-native-scan-front.png',
-];
-function finishCareer(i) {
-  if (!done.includes(i)) done.push(i);
-  try {
-    localStorage.setItem('healthcrew-v1', JSON.stringify(done));
-  } catch {}
-  refresh();
-  $('career-feedback').textContent = 'TASK COMPLETE ✓';
-  $('career-feedback').style.color = '#8ff5a5';
-  $('career-verify').textContent = 'Return to ship';
-  $('career-verify').onclick = home;
-  $('career-body')
-    .querySelectorAll('button,input,select')
-    .forEach((b) => (b.disabled = true));
-}
-function openCareerTask(i) {
-  active = i;
-  scene.player.setVelocity(0);
-  $('home').hidden = true;
-  $('task').hidden = false;
-  let n = i - 4,
-    title = rooms[i][1],
-    state = {};
-  $('task').innerHTML =
-    '<button id="back">← Ship map</button><div class="native-career-head"><div><small>CAREER REVIEW • ' +
-    rooms[i][0] +
-    '</small><h2>' +
-    title +
-    '</h2></div><img src="/task-assets/' +
-    extraAssets[n] +
-    '" alt=""></div><p id="career-prompt"></p><a href="https://healthcare-career-explorer.vercel.app/" target="_blank" rel="noopener">Investigate Career Explorer ↗</a><div id="career-body"></div><button id="career-verify">Verify task</button><p id="career-feedback" role="status"></p>';
-  $('back').onclick = home;
-  const body = $('career-body'),
-    prompt = $('career-prompt'),
-    feedback = $('career-feedback');
-  const option = (a) =>
-    a
-      .map((v, j) => '<button type="button" class="career-option" data-answer="' + j + '">' + v + '</button>')
-      .join('');
-  const single = (q, a, correct) => {
-    prompt.textContent = q;
-    const order = shuffle(a.map((v, j) => ({ v, j })));
-    body.innerHTML = '<div class="career-options">' + option(order.map((o) => o.v)) + '</div>';
-    body.querySelectorAll('[data-answer]').forEach(
-      (b) =>
-        (b.onclick = () => {
-          state.answer = order[+b.dataset.answer].j;
-          body.querySelectorAll('[data-answer]').forEach((x) => x.classList.toggle('selected', x === b));
-        }),
-    );
-    return () => state.answer === correct;
-  };
-  function sequence(q, items) {
-    prompt.textContent = q;
-    let order = shuffle(items.map((v, j) => ({ v, j })));
-    state.seq = [];
-    body.innerHTML =
-      '<div class="sequence-readout" id="seqout">Sequence: —</div><div class="sequence-grid">' +
-      order.map((o, j) => '<button type="button" data-seq="' + j + '">' + o.v + '</button>').join('') +
-      '</div><button id="clearseq">Clear sequence</button>';
-    function draw() {
-      $('seqout').textContent = 'Sequence: ' + state.seq.map((k) => items[k]).join(' → ');
-      body.querySelectorAll('[data-seq]').forEach((b) => {
-        let pos = state.seq.indexOf(order[+b.dataset.seq].j);
-        b.disabled = pos >= 0;
-        b.textContent = (pos >= 0 ? pos + 1 + '. ' : '') + order[+b.dataset.seq].v;
-      });
-    }
-    body.querySelectorAll('[data-seq]').forEach(
-      (b) =>
-        (b.onclick = () => {
-          state.seq.push(order[+b.dataset.seq].j);
-          draw();
-        }),
-    );
-    $('clearseq').onclick = () => {
-      state.seq = [];
-      draw();
-    };
-    return () => items.every((_, j) => state.seq[j] === j) && state.seq.length === items.length;
-  }
-  let verify;
-  if (n === 0) {
-    prompt.textContent =
-      'Find the professional whose entry-level education is typically a Doctor of Pharmacy (PharmD). Select their ID, then hold and swipe it across the reader.';
-    const opts = shuffle([
-      'Pharmacist',
-      'Physical Therapist',
-      'Radiologic Technologist',
-      'Medical Records Specialist',
-    ]);
-    state.job = '';
-    state.swiped = false;
-    body.innerHTML =
-      '<div class="career-options">' +
-      opts.map((v) => '<button data-job="' + v + '">' + v + '</button>').join('') +
-      '</div><div id="swipe-reader"><div id="swipe-slot"><div id="swipe-card"><strong>CREW ID</strong><span id="cardname">Select a career</span></div></div><div id="swipe-meter">HOLD AND SWIPE →</div></div>';
-    const card = $('swipe-card'),
-      slot = $('swipe-slot');
-    body.querySelectorAll('[data-job]').forEach(
-      (b) =>
-        (b.onclick = () => {
-          state.job = b.dataset.job;
-          state.swiped = false;
-          card.style.transform = 'translateX(0px)';
-          $('cardname').textContent = state.job;
-          $('swipe-meter').textContent = 'HOLD AND SWIPE →';
-          body.querySelectorAll('[data-job]').forEach((x) => x.classList.toggle('selected', x === b));
-        }),
-    );
-    let drag = null;
-    card.onpointerdown = (e) => {
-      if (!state.job || e.button !== 0) return;
-      e.preventDefault();
-      drag = { id: e.pointerId, x: e.clientX, start: performance.now(), travel: 0 };
-      card.setPointerCapture(e.pointerId);
-    };
-    card.onpointermove = (e) => {
-      if (!drag || drag.id !== e.pointerId) return;
-      let max = slot.clientWidth - card.offsetWidth;
-      drag.travel = Math.max(0, Math.min(max, e.clientX - drag.x));
-      card.style.transform = 'translateX(' + drag.travel + 'px)';
-    };
-    card.onpointerup = (e) => {
-      if (!drag || drag.id !== e.pointerId) return;
-      let max = slot.clientWidth - card.offsetWidth;
-      state.swiped = max > 20 && drag.travel >= max * 0.9 && performance.now() - drag.start >= 180;
-      drag = null;
-      $('swipe-meter').textContent = state.swiped ? 'CARD READ' : 'SWIPE AGAIN';
-      if (!state.swiped) card.style.transform = 'translateX(0px)';
-    };
-    card.onpointercancel = () => {
-      drag = null;
-      state.swiped = false;
-      card.style.transform = 'translateX(0px)';
-    };
-    verify = () => state.job === 'Pharmacist' && state.swiped;
-  }
-  if (n === 1) {
-    prompt.textContent =
-      'Research the respiratory therapist career profile. Select all three duties that belong to this profession, then hold Download until the transfer completes.';
-    const records = shuffle([
-      { v: 'Monitor mechanical ventilation', ok: true },
-      { v: 'Assess breathing and oxygenation', ok: true },
-      { v: 'Administer respiratory treatments', ok: true },
-      { v: 'Prepare dental impressions', ok: false },
-      { v: 'Dispense prescription medications', ok: false },
-    ]);
-    state.selected = new Set();
-    state.transfer = false;
-    body.innerHTML =
-      '<div class="career-options">' +
-      records.map((r, j) => '<button data-record="' + j + '">' + r.v + '</button>').join('') +
-      '</div><div class="transferbar"><div id="transferfill"></div></div><button id="download">Hold to download</button>';
-    let start = 0,
-      raf = 0;
-    const reset = () => {
-      cancelAnimationFrame(raf);
-      start = 0;
-      if (!state.transfer) $('transferfill').style.width = '0%';
-    };
-    body.querySelectorAll('[data-record]').forEach(
-      (b) =>
-        (b.onclick = () => {
-          let j = +b.dataset.record;
-          if (state.selected.has(j)) state.selected.delete(j);
-          else state.selected.add(j);
-          b.classList.toggle('selected', state.selected.has(j));
-          state.transfer = false;
-          reset();
-          $('transferfill').style.width = '0%';
-        }),
-    );
-    const dl = $('download');
-    dl.onpointerdown = (e) => {
-      if (e.button !== 0) return;
-      dl.setPointerCapture(e.pointerId);
-      start = performance.now();
-      state.transfer = false;
-      const tick = () => {
-        if (!start || !dl.isConnected) return;
-        let f = Math.min(1, (performance.now() - start) / 1200);
-        $('transferfill').style.width = f * 100 + '%';
-        if (f < 1) raf = requestAnimationFrame(tick);
-        else {
-          state.transfer = true;
-          start = 0;
-          feedback.textContent = 'Transfer complete.';
-        }
-      };
-      tick();
-    };
-    dl.onpointerup = reset;
-    dl.onpointercancel = reset;
-    dl.onlostpointercapture = reset;
-    verify = () => state.transfer && records.every((r, j) => state.selected.has(j) === r.ok);
-  }
-  if (n === 2) {
-    verify = sequence(
-      'Use the Career Explorer to compare the typical annual pay of these professions. Select them from lowest to highest. Use the same salary measure for all three.',
-      ['Nursing Assistant', 'Registered Nurse', 'Physician (Anesthesiologist)'],
-    );
-  }
-  if (n === 3) {
-    prompt.textContent =
-      'Divert power to Therapeutic Services. Turn on every switch for a career in that pathway and leave the other switches off.';
-    const records = shuffle([
-      { v: 'Physical Therapist', ok: true },
-      { v: 'Respiratory Therapist', ok: true },
-      { v: 'Pharmacist', ok: true },
-      { v: 'Radiologic Technologist', ok: false },
-      { v: 'Medical Records Specialist', ok: false },
-    ]);
-    state.on = new Set();
-    body.innerHTML =
-      '<div class="powerboard">' +
-      records
-        .map(
-          (r, j) =>
-            '<button class="power-switch" data-switch="' +
-            j +
-            '"><span class="switchtrack"><i></i></span><span>' +
-            r.v +
-            '</span><b>OFF</b></button>',
-        )
-        .join('') +
-      '</div>';
-    body.querySelectorAll('[data-switch]').forEach(
-      (b) =>
-        (b.onclick = () => {
-          let j = +b.dataset.switch;
-          if (state.on.has(j)) state.on.delete(j);
-          else state.on.add(j);
-          b.classList.toggle('on', state.on.has(j));
-          b.querySelector('b').textContent = state.on.has(j) ? 'ON' : 'OFF';
-        }),
-    );
-    verify = () => records.every((r, j) => state.on.has(j) === r.ok);
-  }
-  if (n === 4) {
-    prompt.textContent = 'Route each crewmate to the workplace most directly associated with their duties.';
-    const rec = shuffle([
-      { career: 'Dental Hygienist', place: 'Dental office' },
-      { career: 'Medical Laboratory Scientist', place: 'Clinical laboratory' },
-      { career: 'Pharmacy Technician', place: 'Pharmacy' },
-      { career: 'Emergency Medical Technician', place: 'Ambulance service' },
-    ]);
-    const places = shuffle(rec.map((r) => r.place));
-    state.routes = {};
-    body.innerHTML =
-      '<div class="routeboard">' +
-      rec
-        .map(
-          (r, j) =>
-            '<div class="route-row"><strong>' +
-            r.career +
-            '</strong><span>→</span><select data-route="' +
-            j +
-            '"><option value="">Choose destination</option>' +
-            places.map((v) => '<option>' + v + '</option>').join('') +
-            '</select></div>',
-        )
-        .join('') +
-      '</div>';
-    verify = () => rec.every((r, j) => body.querySelector('[data-route="' + j + '"]').value === r.place);
-  }
-  if (n === 5) {
-    prompt.textContent =
-      'Investigate the typical entry-level education for each career. Use the reference key to convert the three answers into a numeric code, in the listed order.';
-    body.innerHTML =
-      '<div class="codeclues"><p>1. Registered Nurse (associate-degree entry route)<br>2. Physical Therapist<br>3. Pharmacy Technician (typical minimum education)</p><p>Reference key: high school diploma = 1 · associate degree = 2 · bachelor’s degree = 3 · professional doctorate = 4</p></div><output id="codeout" class="codeout">_ _ _</output><div class="keypad">' +
-      [1, 2, 3, 4, 5, 6, 7, 8, 9, '⌫', 0, 'CLR']
-        .map((v) => '<button data-digit="' + v + '">' + v + '</button>')
-        .join('') +
-      '</div>';
-    state.code = '';
-    body.querySelectorAll('[data-digit]').forEach(
-      (b) =>
-        (b.onclick = () => {
-          let v = b.dataset.digit;
-          if (v === 'CLR') state.code = '';
-          else if (v === '⌫') state.code = state.code.slice(0, -1);
-          else if (state.code.length < 3) state.code += v;
-          $('codeout').textContent = state.code.padEnd(3, '_').split('').join(' ');
-        }),
-    );
-    verify = () => state.code === '241';
-  }
-  if (n === 6) {
-    verify = sequence(
-      'Restore the reactor by putting the common U.S. physician training milestones in chronological order.',
-      ['Complete undergraduate education', 'Complete medical school', 'Complete residency training'],
-    );
-  }
-  if (n === 7) {
-    verify = single(
-      'Inspect the candidate profiles. Which career is most directly associated with diagnostic imaging, patient positioning, and operating X-ray equipment, rather than providing rehabilitation or dispensing medications?',
-      ['Physical Therapist', 'Radiologic Technologist', 'Pharmacist', 'Respiratory Therapist'],
-      1,
-    );
-  }
-  $('career-verify').onclick = () => {
-    if (verify()) finishCareer(i);
-    else {
-      feedback.style.color = '#ffd0ae';
-      feedback.textContent = 'Task incomplete. Check your research and try again.';
-    }
-  };
-  $('back').focus();
-}
 
 const repairDefs = {
   lights: { name: 'Lights', sites: [[2490, 1775, 'Electrical']], timed: false },
@@ -1480,8 +927,16 @@ const repairDefs = {
     ],
     timed: true,
   },
-  comms: { name: 'Communications', sites: [[3888, 2608, 'Communications']], timed: false },
-  doors: { name: 'Doors', sites: [[3312, 1456, 'Cafeteria corridor']], timed: false },
+  comms: {
+    name: 'Communications',
+    sites: [[3888, 2608, 'Communications']],
+    timed: false,
+  },
+  doors: {
+    name: 'Doors',
+    sites: [[3312, 1456, 'Cafeteria corridor']],
+    timed: false,
+  },
   power: {
     name: 'Power failure',
     sites: [
@@ -1651,7 +1106,12 @@ async function repairMap() {
       }
       return false;
     };
-    const api = { getState, action, onClose: closeRepairPanel, sound: () => {} };
+    const api = {
+      getState,
+      action,
+      onClose: closeRepairPanel,
+      sound: () => {},
+    };
     if (e.type === 'lights' || e.type === 'power') {
       repairCleanup = mods.l.lightsUI(root, api);
       if (e.type === 'power' && i === 0) {
@@ -1790,8 +1250,14 @@ function mountMissionHUD() {
     }).observe(progress, { attributes: true });
   }
   hud.append(progress);
+  const code = document.createElement('small');
+  code.className = 'crew-code';
+  code.textContent = 'CREW ' + missionSet.code + (level === 'challenge' ? ' · CHALLENGE' : '');
+  hud.append(code);
   game.append(hud);
 }
 if (document.readyState === 'loading')
-  document.addEventListener('DOMContentLoaded', mountMissionHUD, { once: true });
+  document.addEventListener('DOMContentLoaded', mountMissionHUD, {
+    once: true,
+  });
 else mountMissionHUD();
