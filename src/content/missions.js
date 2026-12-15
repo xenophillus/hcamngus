@@ -2,7 +2,7 @@
 //
 // It knows nothing about the ship, its art or its stations' looks. A station
 // is just an index with a mission template; the game decides how a "kind"
-// (keypad, order, switches, sort, route, cables) is drawn. The same crew code
+// is drawn (see games.js). The same crew code
 // always produces the same missions, so a teacher can rebuild any student's
 // answer key with scripts/answer-key.mjs.
 
@@ -14,7 +14,7 @@ export const STATIONS = [
   { template: 'pathwaySort', group: 'pathwayPlace' }, // 2
   { template: 'growthEntry', group: 'growthEntry' }, // 3
   { template: 'payOrder', group: 'payOrder', kind: 'swipe' }, // 4
-  { template: 'growthOrder', group: 'growthOrder', hold: true }, // 5
+  { template: 'growthOrder', group: 'growthOrder' }, // 5
   { template: 'eduOrder', group: 'eduOrder' }, // 6
   { template: 'pathwaySwitches', group: 'pathwaySwitches' }, // 7
   { template: 'pathwayRoute', group: 'pathwayPlace' }, // 8
@@ -140,7 +140,7 @@ export function createMissionEngine(bank) {
             prompt:
               'Look up ' +
               c.title +
-              ' in the Career Explorer. Enter its U.S. median annual pay in thousands of dollars, rounded to the nearest thousand (for example, $61,240 is entered as 61).',
+              ' in the Career Explorer. Its vault opens at its U.S. median annual pay in thousands of dollars, rounded to the nearest thousand (for example, $61,240 opens at 061).',
             maxDigits: 3,
             answer: String(Math.round(c.pay.amount / 1000)),
             careers: [c],
@@ -159,7 +159,7 @@ export function createMissionEngine(bank) {
             prompt:
               'Look up ' +
               c.title +
-              ' in the Career Explorer. Enter its projected employment growth from 2025 to 2035, as a whole-number percent.',
+              ' in the Career Explorer. The engine fires at its projected employment growth from 2025 to 2035, as a whole-number percent.',
             maxDigits: 2,
             answer: String(c.growth.pct),
             careers: [c],
@@ -175,7 +175,7 @@ export function createMissionEngine(bank) {
           return {
             kind: 'keypad',
             prompt:
-              'Enter a 3-digit code: one digit for each career, in the order listed, showing the education route its Career Explorer profile describes.',
+              "Each valve feeds one career. Set it to the education route that career's Career Explorer profile describes in its Preparation summary.",
             clues: cs.map((c, i) => i + 1 + '. ' + c.title),
             key: Object.entries(bank.eduLevels).map(([d, label]) => d + ' = ' + label),
             maxDigits: 3,
@@ -200,7 +200,7 @@ export function createMissionEngine(bank) {
             kind: st.kind || 'order',
             prompt:
               "Compare the U.S. median annual pay shown on each career's Career Explorer profile. " +
-              (st.kind === 'swipe' ? 'Swipe their ID cards' : 'Select them') +
+              (st.kind === 'swipe' ? 'Scan their crew badges' : 'Blast their asteroids') +
               ' from lowest to highest pay.',
             items: shuffle(cs).map((c) => ({ id: c.id, label: c.title })),
             answer: sorted.map((c) => c.id),
@@ -224,7 +224,7 @@ export function createMissionEngine(bank) {
           return {
             kind: 'order',
             prompt:
-              "Each career's Career Explorer profile projects its employment growth from 2025 to 2035. Select the files from lowest to highest projected growth, then hold Download.",
+              "Each career's Career Explorer profile projects its employment growth from 2025 to 2035. Grab the sample capsules from lowest to highest projected growth.",
             items: shuffle(cs).map((c) => ({ id: c.id, label: c.title })),
             answer: sorted.map((c) => c.id),
             careers: cs,
@@ -242,7 +242,7 @@ export function createMissionEngine(bank) {
           return {
             kind: 'order',
             prompt:
-              "Read the Preparation summary on each career's Career Explorer profile. Unlock the manifolds from the least to the most formal education.",
+              "Read the Preparation summary on each career's Career Explorer profile. Stack the cargo from the least formal education (bottom step) to the most (top step).",
             key: Object.entries(bank.eduLevels).map(([d, label]) => d + ' = ' + label),
             items: shuffle(cs).map((c) => ({ id: c.id, label: c.title })),
             answer: sorted.map((c) => c.id),
@@ -271,11 +271,11 @@ export function createMissionEngine(bank) {
           return {
             kind: 'switches',
             prompt:
-              'Divert power to ' +
+              'Supplies are dropping for the ' +
               P +
-              ". Use the Career Explorer to check each career's pathway. Switch ON every career in " +
+              " wing. Use the Career Explorer to check each career's pathway. Catch every career in " +
               P +
-              ' and leave the others OFF.',
+              ' and let the others fall.',
             pathway: P,
             items: shuffle(cs).map((c) => ({ id: c.id, label: c.title })),
             answer: inP.map((c) => c.id).sort(),
@@ -293,7 +293,7 @@ export function createMissionEngine(bank) {
           return {
             kind: 'sort',
             prompt:
-              "File each personnel record in the drawer for its career pathway. Check each career's pathway in the Career Explorer.",
+              "Send each career's package down the chute for its career pathway. Check each career's pathway in the Career Explorer.",
             bins: PATHWAYS.map((p) => ({ id: p, label: p })),
             items: shuffle(cs).map((c) => ({ id: c.id, label: c.title })),
             answer: Object.fromEntries(cs.map((c) => [c.id, c.pathway])),
@@ -311,7 +311,7 @@ export function createMissionEngine(bank) {
           return {
             kind: 'route',
             prompt:
-              'Chart a course for each crewmate to the wing of their career pathway. Check each pathway in the Career Explorer.',
+              'Plot a course for each shuttle to the wing of its career pathway. Check each pathway in the Career Explorer.',
             options: PATHWAYS.map((p) => ({ id: p, label: short(p) })),
             items: shuffle(cs).map((c) => ({ id: c.id, label: c.title })),
             answer: Object.fromEntries(cs.map((c) => [c.id, c.pathway])),
@@ -332,7 +332,7 @@ export function createMissionEngine(bank) {
           return {
             kind: 'cables',
             prompt:
-              "Each socket is a duty quoted from a Career Explorer profile (Duties and Responsibilities). Drag each career's cable to its duty.",
+              "Each port is a duty quoted from a Career Explorer profile (Duties and Responsibilities). Connect each career's IV line to its duty.",
             left: shuffle(cs).map((c) => ({ id: c.id, label: c.title })),
             right: shuffle(cs).map((c) => ({
               id: c.id,
@@ -371,7 +371,6 @@ export function createMissionEngine(bank) {
         missions.push({
           station,
           template: st.template,
-          hold: !!st.hold,
           ...m,
           careers: m.careers.map((c) => c.id),
           pathways: [...new Set(m.careers.flatMap((c) => c.pathways))],

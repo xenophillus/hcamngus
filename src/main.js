@@ -4,18 +4,18 @@ import { createMissionEngine, checkAnswer, newCrewCode, normalizeCrewCode } from
 import { renderMission } from './content/render.js';
 const $ = (id) => document.getElementById(id),
   rooms = [
-    ['MEDBAY', 'Identity scan', 2370, 1250],
-    ['ELECTRICAL', 'Reconnect records', 2430, 2150],
-    ['ADMIN', 'Personnel assignment', 3880, 1700],
-    ['COMMS', 'Tune Transmitter', 3890, 2650],
-    ['ADMIN · ID READER', 'Swipe Card', 4112, 1648],
-    ['STORAGE', 'Download Data', 3152, 2608],
-    ['WEAPONS', 'Unlock Manifolds', 4528, 752],
-    ['ELECTRICAL · POWER', 'Divert Power', 2480, 1776],
-    ['NAVIGATION', 'Chart Course', 5456, 1424],
-    ['O2', 'Enter Code', 4240, 1264],
-    ['REACTOR', 'Start Reactor', 944, 1072],
-    ['UPPER ENGINE', 'Inspect Sample', 1456, 912],
+    ['MEDBAY', 'Crack the pay vault', 2370, 1250],
+    ['ELECTRICAL', 'Connect IV lines', 2430, 2150],
+    ['ADMIN', 'Sort supply packages', 3880, 1700],
+    ['COMMS', 'Set the growth throttle', 3890, 2650],
+    ['ADMIN · ID READER', 'Scan crew badges', 4112, 1648],
+    ['STORAGE', 'Grab sample capsules', 3152, 2608],
+    ['WEAPONS', 'Stack the cargo', 4528, 752],
+    ['ELECTRICAL · POWER', 'Catch supply drops', 2480, 1776],
+    ['NAVIGATION', 'Launch the shuttles', 5456, 1424],
+    ['O2', 'Set the pressure valves', 4240, 1264],
+    ['REACTOR', 'Clear the asteroid field', 944, 1072],
+    ['UPPER ENGINE', 'Set the engine throttle', 1456, 912],
   ];
 const crewColors = [
   'banana',
@@ -816,35 +816,27 @@ function missionPanelHead(i, m) {
   );
 }
 let missionUI = null,
-  cooldownTimer = 0;
+  cooldownTimer = 0,
+  lockedUntil = 0;
 function open(i) {
   if (emergencyState) return;
   if (active >= 0 || menuOpen || cameraMode || ventIndex >= 0 || !inRange(i) || near !== i) return;
   const m = missionByStation[i];
   if (!m) return;
   active = i;
+  lockedUntil = 0;
   scene.player.setVelocity(0);
   $('home').hidden = true;
   $('task').hidden = false;
   $('task').innerHTML =
     missionPanelHead(i, m) +
-    '<div id="career-body"></div>' +
-    (m.hold
-      ? '<div class="transferbar"><div id="transferfill"></div></div><button id="career-verify">Hold to download</button>'
-      : '<button id="career-verify">Verify task</button>') +
-    '<p id="career-feedback" role="status"></p>';
+    '<div id="career-body"></div><p id="career-feedback" role="status"></p><button id="career-return" hidden>Return to ship</button>';
   $('career-prompt').textContent = m.prompt;
   $('back').onclick = home;
-  missionUI = renderMission($('career-body'), m);
-  const feedback = $('career-feedback'),
-    verifyBtn = $('career-verify');
-  if (done.includes(i)) {
-    showComplete();
-    $('back').focus();
-    return;
-  }
+  const feedback = $('career-feedback');
+  // The mini game calls attempt() when the student finishes its action.
   function attempt() {
-    if (verifyBtn.disabled) return;
+    if (active !== i || done.includes(i) || performance.now() < lockedUntil) return;
     const response = missionUI.read();
     if (checkAnswer(m, response)) return finishMission(i);
     progress.mistakes[i] = (progress.mistakes[i] || 0) + 1;
@@ -854,14 +846,15 @@ function open(i) {
     void body.offsetWidth;
     body.classList.add('mission-wrong');
     missionUI.reset();
-    if (m.hold) $('transferfill').style.width = '0%';
     feedback.style.color = '#ffb4a4';
     let left = 3;
-    verifyBtn.disabled = true;
+    lockedUntil = performance.now() + 3000;
+    body.classList.add('mg-locked');
     const tick = () => {
-      if (!verifyBtn.isConnected) return;
+      if (!feedback.isConnected) return;
       if (left <= 0) {
-        verifyBtn.disabled = false;
+        lockedUntil = 0;
+        body.classList.remove('mg-locked');
         feedback.textContent = 'Station reset. Check the Career Explorer and try again.';
         return;
       }
@@ -871,55 +864,24 @@ function open(i) {
     };
     tick();
   }
-  if (m.hold) {
-    let start = 0,
-      raf = 0;
-    const stop = () => {
-      cancelAnimationFrame(raf);
-      if (start) $('transferfill').style.width = '0%';
-      start = 0;
-    };
-    verifyBtn.onpointerdown = (e) => {
-      if (e.button !== 0 || verifyBtn.disabled) return;
-      verifyBtn.setPointerCapture(e.pointerId);
-      start = performance.now();
-      const step = () => {
-        if (!start || !verifyBtn.isConnected) return;
-        const f = Math.min(1, (performance.now() - start) / 1200);
-        $('transferfill').style.width = f * 100 + '%';
-        if (f < 1) raf = requestAnimationFrame(step);
-        else {
-          start = 0;
-          attempt();
-        }
-      };
-      step();
-    };
-    verifyBtn.onpointerup = stop;
-    verifyBtn.onpointercancel = stop;
-    verifyBtn.onlostpointercapture = stop;
-    verifyBtn.onkeydown = (e) => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        $('transferfill').style.width = '100%';
-        attempt();
-      }
-    };
-  } else verifyBtn.onclick = attempt;
+  missionUI = renderMission($('career-body'), m, {
+    submit: attempt,
+    locked: () => active !== i || done.includes(i) || performance.now() < lockedUntil,
+  });
+  if (done.includes(i)) showComplete();
   $('back').focus();
 }
 function showComplete() {
   $('career-feedback').textContent = 'TASK COMPLETE ✓';
   $('career-feedback').style.color = '#8ff5a5';
-  const v = $('career-verify');
-  v.disabled = false;
-  v.textContent = 'Return to ship';
-  v.onpointerdown = v.onpointerup = v.onkeydown = null;
-  // A hold-to-download release would otherwise count as a click on "Return".
+  $('career-body').classList.add('mg-done');
+  const v = $('career-return');
+  v.hidden = false;
+  // A pointer release that finished the game would otherwise count as a click on "Return".
   const shownAt = performance.now();
   v.onclick = () => performance.now() - shownAt > 500 && home();
   $('career-body')
-    .querySelectorAll('button,input,select,.token')
+    .querySelectorAll('button,input,select,[tabindex]')
     .forEach((b) => (b.disabled = true));
 }
 function finishMission(i) {

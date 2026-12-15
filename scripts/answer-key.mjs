@@ -3,6 +3,7 @@
 //   npm run answer-key -- K7Q2MX challenge
 import { readFile } from 'node:fs/promises';
 import { createMissionEngine, normalizeCrewCode } from '../src/content/missions.js';
+import { GAMES, GAME_FOR } from '../src/content/games.js';
 
 const [raw, level = 'standard'] = process.argv.slice(2);
 const code = normalizeCrewCode(raw);
@@ -12,19 +13,19 @@ if (!code) {
 }
 const bank = JSON.parse(await readFile(new URL('../src/content/career-bank.json', import.meta.url), 'utf8'));
 const engine = createMissionEngine(bank);
-const STATION_NAMES = [
-  'MEDBAY · Identity scan',
-  'ELECTRICAL · Reconnect records',
-  'ADMIN · Personnel assignment',
-  'COMMS · Tune transmitter',
-  'ADMIN · Swipe Card',
-  'STORAGE · Download Data',
-  'WEAPONS · Unlock Manifolds',
-  'ELECTRICAL · Divert Power',
-  'NAVIGATION · Chart Course',
-  'O2 · Enter Code',
-  'REACTOR · Start Reactor',
-  'UPPER ENGINE · Inspect Sample',
+const ROOMS = [
+  'MEDBAY',
+  'ELECTRICAL',
+  'ADMIN',
+  'COMMS',
+  'ADMIN · ID READER',
+  'STORAGE',
+  'WEAPONS',
+  'ELECTRICAL · POWER',
+  'NAVIGATION',
+  'O2',
+  'REACTOR',
+  'UPPER ENGINE',
 ];
 const { missions } = engine.generate(code, level);
 const name = (id) => engine.careers[id].title;
@@ -36,7 +37,7 @@ for (const m of missions) {
     answer = Object.entries(answer)
       .map(([k, v]) => name(k) + ' → ' + (m.kind === 'cables' ? m.right.find((r) => r.id === v).label : v))
       .join('; ');
-  console.log('■ ' + STATION_NAMES[m.station] + ' [' + m.template + ']');
+  console.log('■ ' + ROOMS[m.station] + ' · ' + GAMES[GAME_FOR(m)] + ' [' + m.template + ']');
   console.log('  ' + m.prompt);
   if (m.clues) console.log('  ' + m.clues.join('  '));
   console.log('  ANSWER: ' + answer);

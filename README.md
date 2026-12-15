@@ -35,7 +35,8 @@ Node 22 or newer.
 | `content/curation.mjs` | Which careers and facts the missions use, and the education-level key |
 | `src/content/career-bank.json` | Generated career bank: every fact with the exact Explorer wording behind it |
 | `src/content/missions.js` | Mission engine: crew code → 8 personal missions; ship- and art-independent |
-| `src/content/render.js` | Draws a mission's controls (keypad, order, swipe, switches, sort, route, cables) |
+| `src/content/games.js` | Which mini game plays each mission template, and the games' names |
+| `src/content/render.js` | The mini games: original HTML/CSS/SVG art, real-time input, no answer buttons |
 
 Upstream files are never committed; `.gitignore` lists every destination.
 `fetch-assets.mjs` caches downloads in `node_modules/.cache/upstream-assets`.
@@ -46,6 +47,30 @@ Up to v0.16 the game was built by a chain of build-time scripts that patched a
 small original `src.js` with string replacements. v0.17 ran that chain once,
 kept the result as the source (the minified bundle was byte-identical), and
 replaced the chain with one verified asset manifest.
+
+## Mini games
+
+Every mission is a mini game. The student finishes it by doing something
+physical (pulling a handle, holding a button, catching, grabbing, shooting,
+dragging); the career fact from the Explorer decides the right move. All art is
+original; nothing is copied from another game.
+
+| Template | Mini game | What the student does |
+| --- | --- | --- |
+| payEntry | Crack the pay vault | Roll three number wheels to the pay in thousands, pull the handle |
+| growthEntry | Set the growth throttle | Push a throttle lever to the growth percent, hold Ignite |
+| eduCode | Set the pressure valves | Turn each career's valve to its education level, hold Open |
+| payOrder | Clear the asteroid field | Shoot drifting career asteroids, lowest pay first |
+| payOrder (swipe) | Scan crew badges | Slide each badge through a scanner at the right speed, lowest pay first |
+| growthOrder | Grab sample capsules | Time the claw over a moving conveyor, lowest growth first |
+| eduOrder | Stack the cargo | Drag crates onto stairs, least education on the bottom step |
+| pathwaySwitches | Catch supply drops | Steer a cargo hold under falling canisters of one pathway, seal it |
+| pathwaySort | Sort supply packages | Open the right pathway chute as each package rides past |
+| pathwayRoute | Launch the shuttles | Drag a course from each shuttle to its pathway wing, launch |
+| dutyCables | Connect IV lines | Drag each career's line to the port with its quoted duty |
+
+A wrong result resets the game with a 3-second lockout. Every game also works
+with a keyboard.
 
 ## Career content
 

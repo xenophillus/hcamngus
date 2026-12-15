@@ -54,110 +54,224 @@ async function openStation(i) {
   await page.keyboard.down('e');
   await page.waitForTimeout(120);
   await page.keyboard.up('e');
-  await page.waitForSelector('#task:not([hidden]) #career-verify', {
-    timeout: 5000,
-  });
+  await page.waitForSelector('#task:not([hidden]) #career-body .mg', { timeout: 5000 });
+  await page.waitForTimeout(300);
 }
-async function drag(fromSel, toSel, ms = 400) {
-  const a = await page.locator(fromSel).boundingBox();
-  const b = await page.locator(toSel).boundingBox();
-  await page.mouse.move(a.x + a.width / 2, a.y + a.height / 2);
+const sel = (attr, v) => '[' + attr + '="' + v.replace(/"/g, '\\"') + '"]';
+const box = (s) => page.locator(s).boundingBox();
+const mid = (b) => ({ x: b.x + b.width / 2, y: b.y + b.height / 2 });
+async function dragTo(fromSel, to, ms = 500) {
+  const a = mid(await box(fromSel));
+  const b = typeof to === 'string' ? mid(await box(to)) : to;
+  await page.mouse.move(a.x, a.y);
   await page.mouse.down();
   const steps = 20;
   for (let s = 1; s <= steps; s++) {
-    await page.mouse.move(
-      a.x + a.width / 2 + ((b.x + b.width / 2 - a.x - a.width / 2) * s) / steps,
-      a.y + a.height / 2 + ((b.y + b.height / 2 - a.y - a.height / 2) * s) / steps,
-    );
+    await page.mouse.move(a.x + ((b.x - a.x) * s) / steps, a.y + ((b.y - a.y) * s) / steps);
     await page.waitForTimeout(ms / steps);
   }
   await page.mouse.up();
 }
-const sel = (attr, v) => '[' + attr + '="' + v.replace(/"/g, '\\"') + '"]';
-async function solve(m, wrong = false) {
-  const a = m.answer;
-  if (m.kind === 'keypad') {
-    const v = wrong ? (a === '9' ? '8' : '9') : a;
-    for (const d of v) await page.click(sel('data-digit', d));
-  } else if (m.kind === 'order') {
-    const seq = wrong ? a.slice().reverse() : a;
-    for (const id of seq) await page.click(sel('data-seq', id));
-  } else if (m.kind === 'swipe') {
-    const seq = wrong ? a.slice().reverse() : a;
-    for (const id of seq) {
-      await page.click(sel('data-job', id));
-      const slot = await page.locator('#swipe-slot').boundingBox();
-      const card = await page.locator('#swipe-card').boundingBox();
+async function hold(s, ms) {
+  const c = mid(await box(s));
+  await page.mouse.move(c.x, c.y);
+  await page.mouse.down();
+  await page.waitForTimeout(ms);
+  await page.mouse.up();
+}
+// Waits until an element's center is inside a horizontal window [x0, x1].
+async function waitCenterX(s, x0, x1, timeout = 30000) {
+  await page.waitForFunction(
+    ([s, x0, x1]) => {
+      const e = document.querySelector(s);
+      if (!e) return false;
+      const r = e.getBoundingClientRect();
+      const c = r.left + r.width / 2;
+      return r.width > 0 && c >= x0 && c <= x1 && getComputedStyle(e).visibility !== 'hidden';
+    },
+    [s, x0, x1],
+    { timeout, polling: 'raf' },
+  );
+}
+const games = {
+  async lock(m, wrong) {
+    const v = (wrong ? String((+m.answer % 900) + 7) : m.answer).padStart(m.maxDigits, '0');
+    for (let i = 0; i < v.length; i++)
+      for (let k = 0; k < +v[i]; k++) await page.click(sel('data-roll', i + ':1'));
+    const track = await box('.mg-handle-track');
+    await dragTo('[data-handle]', { x: track.x + track.width / 2, y: track.y + track.height + 40 });
+  },
+  async lever(m, wrong) {
+    const v = wrong ? (+m.answer + 3) % 30 : +m.answer;
+    const slot = await box('.mg-slot');
+    await page.mouse.click(slot.x + slot.width / 2, slot.y + slot.height - (v / 30) * slot.height);
+    await hold('[data-ignite]', 1500);
+  },
+  async valves(m, wrong) {
+    for (let i = 0; i < m.maxDigits; i++) {
+      const v = wrong ? (+m.answer[i] % 5) + 1 : +m.answer[i];
+      for (let k = 0; k < v; k++) await page.click(sel('data-valve', String(i)));
+    }
+    await hold('[data-open]', 1300);
+  },
+  async blaster(m, wrong) {
+    for (const id of wrong ? m.answer.slice().reverse() : m.answer) {
+      // Aim where this asteroid is on top (they drift and bounce).
+      const c = await page.waitForFunction(
+        (id) => {
+          const e = document.querySelector('[data-rock="' + CSS.escape(id) + '"]');
+          const r = e.getBoundingClientRect();
+          const x = r.left + r.width / 2,
+            y = r.top + r.height / 2;
+          return document.elementFromPoint(x, y)?.closest('[data-rock]') === e && { x, y };
+        },
+        id,
+        { polling: 'raf' },
+      );
+      const { x, y } = await c.jsonValue();
+      await page.mouse.click(x, y);
+      await page.waitForTimeout(200);
+    }
+  },
+  async swipe(m, wrong) {
+    for (const id of wrong ? m.answer.slice().reverse() : m.answer) {
+      await page.click(sel('data-badge', id));
+      const lane = await box('[data-lane]');
+      const card = await box('[data-card]');
       await page.mouse.move(card.x + 20, card.y + card.height / 2);
       await page.mouse.down();
-      for (let s = 1; s <= 15; s++) {
-        await page.mouse.move(card.x + 20 + (slot.width * s) / 15, card.y + card.height / 2);
-        await page.waitForTimeout(25);
+      for (let s = 1; s <= 20; s++) {
+        await page.mouse.move(card.x + 20 + (lane.width * s) / 20, card.y + card.height / 2);
+        await page.waitForTimeout(35);
       }
       await page.mouse.up();
+      await page.waitForTimeout(150);
     }
-  } else if (m.kind === 'switches') {
-    const ids = wrong ? m.items.map((i) => i.id).filter((id) => !a.includes(id)) : a;
-    for (const id of ids) await page.click(sel('data-switch', id));
-  } else if (m.kind === 'sort') {
-    for (const [id, bin] of Object.entries(a)) {
-      await page.click(sel('data-item', id));
-      await page.click(sel('data-dest', wrong ? m.bins.find((b) => b.id !== bin).id : bin));
+  },
+  async claw(m, wrong) {
+    const st = await box('[data-stage]');
+    const cx = st.x + st.width / 2;
+    for (const id of wrong ? m.answer.slice().reverse() : m.answer) {
+      await waitCenterX(sel('data-capsule', id), cx - 30, cx);
+      await page.click('[data-grab]');
+      await page.waitForTimeout(650);
     }
-  } else if (m.kind === 'route') {
-    for (const [id, dest] of Object.entries(a))
-      await page.selectOption(sel('data-route', id), wrong ? m.options.find((o) => o.id !== dest).id : dest);
-  } else if (m.kind === 'cables') {
-    const ids = Object.keys(a);
+  },
+  async stack(m, wrong) {
+    const seq = wrong ? m.answer.slice().reverse() : m.answer;
+    for (let k = 0; k < seq.length; k++) await dragTo(sel('data-crate', seq[k]), sel('data-step', String(k)));
+  },
+  async catcher(m, wrong) {
+    const sky = await box('[data-sky]');
+    const want = wrong ? [m.items.map((i) => i.id).find((id) => !m.answer.includes(id))] : m.answer;
+    const held = () => page.$$eval('[data-eject]', (bs) => bs.map((b) => b.dataset.eject));
+    const t0 = Date.now();
+    for (;;) {
+      const h = await held();
+      if (want.every((id) => h.includes(id))) break;
+      if (Date.now() - t0 > 90000) throw new Error('catcher: timed out');
+      // Follow the lowest visible canister we still want.
+      const target = await page.evaluate(
+        (want) => {
+          let best = null;
+          for (const id of want) {
+            const e = document.querySelector('[data-can="' + CSS.escape(id) + '"]');
+            if (!e || getComputedStyle(e).visibility === 'hidden') continue;
+            const r = e.getBoundingClientRect();
+            if (!best || r.top > best.top) best = { top: r.top, x: r.left + r.width / 2 };
+          }
+          return best;
+        },
+        want.filter((id) => !h.includes(id)),
+      );
+      await page.mouse.move(target ? target.x : sky.x + sky.width / 2, sky.y + 60);
+      await page.waitForTimeout(40);
+    }
+    for (const id of await held()) if (!want.includes(id)) await page.click(sel('data-eject', id));
+    await page.click('[data-seal]');
+  },
+  async sorter(m, wrong) {
+    for (let n = 0; n < m.items.length; n++) {
+      await page.waitForFunction(() => document.querySelector('[data-pkg]')?.dataset.pkg, null, {
+        timeout: 5000,
+      });
+      const id = await page.$eval('[data-pkg]', (e) => e.dataset.pkg);
+      const bin = wrong ? m.bins.find((b) => b.id !== m.answer[id]).id : m.answer[id];
+      const c = await box(sel('data-chute', bin));
+      await waitCenterX('[data-pkg]', c.x + c.width * 0.3, c.x + c.width * 0.6);
+      await page.click(sel('data-chute', bin));
+      await page.waitForFunction((id) => document.querySelector('[data-pkg]')?.dataset.pkg !== id, id, {
+        timeout: 5000,
+      });
+    }
+  },
+  async route(m, wrong) {
+    for (const [id, dest] of Object.entries(m.answer)) {
+      const to = wrong ? m.options.find((o) => o.id !== dest).id : dest;
+      await dragTo(sel('data-ship', id), sel('data-planet', to));
+    }
+    await page.click('[data-launch]');
+    await page.waitForTimeout(1600);
+  },
+  async cables(m, wrong) {
+    const ids = Object.keys(m.answer);
     for (let k = 0; k < ids.length; k++) {
-      const target = wrong ? a[ids[(k + 1) % ids.length]] : a[ids[k]];
-      await drag(sel('data-plug', ids[k]), sel('data-socket', target));
+      const target = wrong ? m.answer[ids[(k + 1) % ids.length]] : m.answer[ids[k]];
+      await dragTo(sel('data-plug', ids[k]), sel('data-socket', target), 400);
     }
-  }
-}
-async function submit(m) {
-  if (m.hold) {
-    const b = await page.locator('#career-verify').boundingBox();
-    await page.mouse.move(b.x + b.width / 2, b.y + b.height / 2);
-    await page.mouse.down();
-    await page.waitForTimeout(1500);
-    await page.mouse.up();
-  } else await page.click('#career-verify');
-  await page.waitForTimeout(250);
+  },
+};
+async function solve(m, wrong = false) {
+  const game = await page.$eval('#career-body', (e) => e.dataset.game);
+  await games[game](m, wrong);
+  await page.waitForTimeout(700);
+  return game;
 }
 let ok = true;
 for (const [n, m] of expected.missions.entries()) {
   await openStation(m.station);
-  if (shots && n < 8)
-    await page.screenshot({
-      path: shots + '/station-' + m.station + '-' + m.kind + '.png',
-    });
-  if (n === 0 || m.kind === 'cables') {
-    await solve(m, true);
-    await submit(m);
-    const fb = await page.textContent('#career-feedback');
-    const resetOk = /Incorrect/.test(fb);
-    console.log(
-      '  wrong answer at station ' +
-        m.station +
-        ' (' +
-        m.kind +
-        '): "' +
-        fb +
-        '"' +
-        (resetOk ? '' : '  <-- expected a reset'),
-    );
-    ok &&= resetOk;
-    if (shots && n === 0) await page.screenshot({ path: shots + '/wrong-answer.png' });
-    await page.waitForFunction(() => !document.querySelector('#career-verify').disabled, null, {
-      timeout: 6000,
-    });
-  }
-  await solve(m);
-  await submit(m);
+  if (shots) await page.screenshot({ path: shots + '/station-' + m.station + '-' + m.template + '.png' });
+  const game = await solve(m, true);
+  await page
+    .waitForFunction(() => /Incorrect/.test(document.querySelector('#career-feedback').textContent), null, {
+      timeout: 5000,
+    })
+    .catch(() => {});
   const fb = await page.textContent('#career-feedback');
-  const pass = /TASK COMPLETE/.test(fb);
+  const resetOk = /Incorrect/.test(fb);
+  console.log(
+    '  wrong move at station ' +
+      m.station +
+      ' (' +
+      game +
+      '): "' +
+      fb +
+      '"' +
+      (resetOk ? '' : '  <-- expected a reset'),
+  );
+  ok &&= resetOk;
+  if (shots && n === 0) await page.screenshot({ path: shots + '/wrong-answer.png' });
+  await page.waitForFunction(
+    () => /Station reset/.test(document.querySelector('#career-feedback').textContent),
+    null,
+    {
+      timeout: 6000,
+    },
+  );
+  await solve(m);
+  await page
+    .waitForFunction(
+      () => /TASK COMPLETE/.test(document.querySelector('#career-feedback').textContent),
+      null,
+      {
+        timeout: 5000,
+      },
+    )
+    .catch(() => {});
+  const fb2 = await page.textContent('#career-feedback');
+  const pass = /TASK COMPLETE/.test(fb2);
   ok &&= pass;
+  if (shots) await page.screenshot({ path: shots + '/station-' + m.station + '-' + game + '-done.png' });
   console.log(
     (pass ? 'PASS ' : 'FAIL ') +
       'station ' +
@@ -165,9 +279,9 @@ for (const [n, m] of expected.missions.entries()) {
       ' ' +
       m.template +
       ' (' +
-      m.kind +
+      game +
       ')' +
-      (pass ? '' : ': ' + fb),
+      (pass ? '' : ': ' + fb2),
   );
   await page.click('#back');
 }
